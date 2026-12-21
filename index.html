@@ -138,6 +138,19 @@
   .choix-hl .option { text-align: center; padding: 10px 6px; }
   .choix-hl .option.actif { padding: 9px 5px; }
   .note { background: var(--fond); border-radius: 8px; padding: 10px 12px; font-size: .88rem; color: var(--gris); margin-top: 12px; }
+  /* Zoom sur la photo */
+  .cadre-photo img { cursor: zoom-in; }
+  .bouton-zoom { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; padding: 0; border: none; border-radius: 50%;
+    background: rgba(0, 0, 0, .45); color: white; display: flex; align-items: center; justify-content: center; }
+  .bouton-zoom svg, .visionneuse .fermer svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .cadre-photo:has(.retour) .bouton-zoom { bottom: auto; top: 40px; }   /* après la réponse, le bandeau occupe le bas */
+  .visionneuse { position: fixed; inset: 0; z-index: 50; background: rgba(10, 12, 10, .96); overflow: hidden; touch-action: none;
+    display: flex; align-items: center; justify-content: center; }
+  .visionneuse img { max-width: 100%; max-height: 100%; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; cursor: grab; will-change: transform; }
+  .visionneuse .fermer { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+    border: none; background: rgba(255, 255, 255, .16); color: white; display: flex; align-items: center; justify-content: center; z-index: 2; }
+  .visionneuse .aide-zoom { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center;
+    color: rgba(255, 255, 255, .7); font-size: .82rem; pointer-events: none; }
   .titre-section { margin: 26px 0 10px; }
   .titre-section:first-of-type { margin-top: 18px; }
   .carte.proposee { background: var(--fond-propose); border-style: dashed; }
@@ -346,7 +359,7 @@ function el(tag, attrs = {}, ...enfants) {
   return n;
 }
 let minuteurQuiz = null;
-function vider() { clearTimeout(minuteurQuiz); document.body.classList.remove('quiz-photo', 'quiz-serre', 'page-editeur'); app.replaceChildren(); window.scrollTo(0, 0); }
+function vider() { fermerVisionneuse(); clearTimeout(minuteurQuiz); document.body.classList.remove('quiz-photo', 'quiz-serre', 'page-editeur'); app.replaceChildren(); window.scrollTo(0, 0); }
 function melanger(t) { t = [...t]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; }
 function hasard(t) { return t[Math.floor(Math.random() * t.length)]; }
 // Comparaison tolérante : sans accents, sans majuscules, tirets et apostrophes ignorés
@@ -421,6 +434,7 @@ function noterEcran(etat) {
 }
 function revenir() { if (history.state && history.state.profondeur > 0) history.back(); else ecranAccueil(); }
 window.addEventListener('popstate', ev => {
+  if (visionneuseOuverte) { fermerVisionneuse(); return; }   // retour = on enlève seulement le zoom
   if (enQuiz) { history.pushState({ ecran: 'quiz', profondeur: 2 }, ''); return; }   // retour bloqué pendant un quiz
   const etat = ev.state || { ecran: 'accueil' };
   depuisHistorique = true;
@@ -534,6 +548,7 @@ function ecranJeuDuJour() {
       el('span', { text: `Jeu du jour · ${scoreJeu(partie)} pts` }), el('span', { text: `${n + 1} / ${JEU_NB}` })),
     el('div', { class: 'barre' }, el('div', { style: `width:${100 * n / JEU_NB}%` })));
   const cadre = el('div', { class: 'cadre-photo' }, el('img', { src: q.photo, alt: 'Photo à identifier' }), credit(q.photo), infosPhoto(q.photo));
+  rendreZoomable(cadre);
   const champFr = el('input', { type: 'text', placeholder: 'ex. Mésange charbonnière', autocomplete: 'off', autocapitalize: 'sentences' });
   const champLatin = el('input', { type: 'text', class: 'latin', placeholder: 'ex. Parus major', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
   const zone = el('div');
@@ -1094,6 +1109,99 @@ function infosPhoto(fichier, grand = false) {
 }
 
 // Crédit (auteur, licence) d'une photo ou d'un son, s'il est connu
+// =====================================================================
+//  ZOOM SUR UNE PHOTO (plein écran) : pincer à deux doigts, double-toucher,
+//  molette de la souris, glisser pour se déplacer. Le geste « retour »
+//  ferme seulement le zoom (le quiz continue).
+// =====================================================================
+let visionneuseOuverte = null;
+const ICONE_LOUPE = '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M10.5 7.5v6M7.5 10.5h6"/></svg>';
+function rendreZoomable(cadre) {
+  const img = cadre && cadre.querySelector('img');
+  if (!img) return;
+  img.addEventListener('click', () => ouvrirVisionneuse(img.src));
+  cadre.append(el('button', { class: 'bouton-zoom', title: 'Zoomer sur la photo', html: ICONE_LOUPE, onclick: () => ouvrirVisionneuse(img.src) }));
+}
+function ouvrirVisionneuse(src) {
+  if (visionneuseOuverte) return;
+  // Le passage automatique à la question suivante est mis en pause (bouton « Suivant » pour continuer)
+  clearTimeout(minuteurQuiz);
+  app.querySelectorAll('.compte').forEach(c => c.remove());
+  const img = el('img', { src, alt: 'Photo agrandie', draggable: 'false' });
+  const fond = el('div', { class: 'visionneuse' }, img,
+    el('button', { class: 'fermer', title: 'Fermer le zoom', html: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', onclick: () => history.back() }),
+    el('div', { class: 'aide-zoom', text: matchMedia('(hover: hover)').matches ? 'Molette ou double-clic pour zoomer · glisser pour se déplacer' : 'Pince ou touche deux fois pour zoomer' }));
+  document.body.append(fond);
+  history.pushState({ ...(history.state || {}), zoom: true }, '');
+
+  // --- zoom et déplacement ---
+  let z = 1, x = 0, y = 0;            // zoom, décalage (en pixels écran)
+  const base = () => img.getBoundingClientRect();
+  let bx = 0, by = 0, bw = 0, bh = 0; // position de l'image sans zoom
+  const mesurer = () => { img.style.transform = ''; const r = base(); bx = r.left; by = r.top; bw = r.width; bh = r.height; appliquer(); };
+  const appliquer = () => {
+    // l'image ne sort pas de l'écran plus que nécessaire
+    const W = innerWidth, H = innerHeight;
+    const lw = bw * z, lh = bh * z;
+    x = lw <= W ? (W - lw) / 2 - bx : Math.min(-bx, Math.max(W - lw - bx, x));
+    y = lh <= H ? (H - lh) / 2 - by : Math.min(-by, Math.max(H - lh - by, y));
+    img.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+  };
+  // zoomer autour d'un point de l'écran (px, py)
+  const zoomer = (nz, px, py) => {
+    nz = Math.min(6, Math.max(1, nz));
+    const ix = (px - bx - x) / z, iy = (py - by - y) / z;   // point de l'image sous le doigt
+    z = nz; x = px - bx - ix * z; y = py - by - iy * z; appliquer();
+  };
+  img.addEventListener('load', mesurer);
+  if (img.complete) mesurer();
+  const surRedim = () => { if (fond.isConnected) { z = 1; x = y = 0; mesurer(); } };
+  window.addEventListener('resize', surRedim);
+
+  const doigts = new Map();
+  let depart = null, dernierTap = 0;
+  fond.addEventListener('pointerdown', ev => {
+    if (ev.target.closest('.fermer')) return;
+    fond.setPointerCapture(ev.pointerId);
+    doigts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    depart = null;
+    if (doigts.size === 1) {
+      const maintenant = Date.now();
+      if (maintenant - dernierTap < 300) { zoomer(z > 1.2 ? 1 : 2.5, ev.clientX, ev.clientY); dernierTap = 0; }
+      else dernierTap = maintenant;
+    }
+  });
+  fond.addEventListener('pointermove', ev => {
+    if (!doigts.has(ev.pointerId)) return;
+    const avant = [...doigts.values()].map(p => ({ ...p }));
+    doigts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    const apres = [...doigts.values()];
+    if (apres.length >= 2) {
+      const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const m = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+      const d0 = d(avant[0], avant[1]), d1 = d(apres[0], apres[1]);
+      const m0 = m(avant[0], avant[1]), m1 = m(apres[0], apres[1]);
+      if (d0 > 0) zoomer(z * d1 / d0, m0.x, m0.y);
+      x += m1.x - m0.x; y += m1.y - m0.y; appliquer();
+    } else if (z > 1) {
+      const i = [...doigts.keys()].indexOf(ev.pointerId);
+      x += apres[i].x - avant[i].x; y += apres[i].y - avant[i].y; appliquer();
+    }
+  });
+  const lever = ev => { doigts.delete(ev.pointerId); };
+  fond.addEventListener('pointerup', lever);
+  fond.addEventListener('pointercancel', lever);
+  fond.addEventListener('wheel', ev => { ev.preventDefault(); zoomer(z * (ev.deltaY < 0 ? 1.25 : 0.8), ev.clientX, ev.clientY); }, { passive: false });
+  // Échap ferme ; Entrée ne passe pas à la question suivante tant que le zoom est ouvert
+  const touche = ev => { if (ev.key === 'Escape' || ev.key === 'Enter') { ev.preventDefault(); ev.stopImmediatePropagation(); if (ev.key === 'Escape') history.back(); } };
+  document.addEventListener('keydown', touche, true);
+  visionneuseOuverte = { fond, nettoyer: () => { window.removeEventListener('resize', surRedim); document.removeEventListener('keydown', touche, true); } };
+}
+function fermerVisionneuse() {
+  if (!visionneuseOuverte) return;
+  visionneuseOuverte.nettoyer(); visionneuseOuverte.fond.remove(); visionneuseOuverte = null;
+}
+
 function credit(fichier) {
   const c = DONNEES.credits && DONNEES.credits[fichier];
   if (!c) return null;
@@ -1216,6 +1324,7 @@ function questionSuivante(s) {
   // Avec une photo, le bandeau juste / faux s'affiche sur la photo ; sinon sous les réponses
   if (cadre) {
     cadre.append(retour);
+    rendreZoomable(cadre);
     app.append(el('div', { class: 'zone-reponses' + (s.mode === 'liste' ? ' avec-liste' : s.mode === 'ecrire' ? ' avec-ecrit' : '') }, el('div', { class: 'consigne-cote', text: 'Quelle est cette espèce ?' }), zoneRep, bas));
   } else app.append(zoneRep, retour, bas);
   let repondu = false;
