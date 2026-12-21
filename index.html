@@ -37,7 +37,8 @@
   .ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .petit { color: var(--gris); font-size: .9rem; }
   button { font: inherit; border-radius: 8px; border: 1px solid var(--bord); background: var(--surface); padding: 9px 14px; cursor: pointer; color: var(--texte); }
-  button:hover { border-color: var(--vert); }
+  /* survol seulement avec une souris (sur téléphone, le bouton touché resterait coloré) */
+  @media (hover: hover) { button:hover { border-color: var(--vert); } }
   button.principal { background: var(--vert); color: white; border-color: var(--vert); }
   button.principal:hover { filter: brightness(1.1); }
   button.lien { border: none; background: none; color: var(--gris); padding: 6px 8px; }
@@ -64,6 +65,10 @@
   .question .enonce.latin-q { font-style: italic; }
   .question img { max-width: 100%; max-height: 380px; border-radius: 10px; display: block; }
   .cadre-photo { position: relative; display: inline-block; max-width: 100%; }
+  /* pendant le chargement de la photo : cadre vide de la même taille, sans la carte ni le crédit */
+  .cadre-photo.en-chargement { display: block; width: 100%; background: var(--fond-photo, rgba(0,0,0,.06)); border-radius: 10px; }
+  .cadre-photo.en-chargement > :not(img) { visibility: hidden; }
+  .cadre-photo.en-chargement img { opacity: 0; }
   /* bandeau juste / faux posé en bas de la photo */
   .cadre-photo .retour { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; padding: 8px 12px; text-align: left;
     font-size: .92rem; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
@@ -88,7 +93,7 @@
   .reponses button { padding: 14px; font-size: 1rem; }
   .liste-complete { max-height: 300px; overflow-y: auto; border: 1px solid var(--bord); border-radius: 10px; }
   .liste-complete button { display: block; width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--bord); border-radius: 0; }
-  .liste-complete button:hover { background: var(--vert-clair); }
+  @media (hover: hover) { .liste-complete button:hover { background: var(--vert-clair); } }
   input.recherche { margin-bottom: 8px; }
   .bon { background: var(--vert-clair) !important; border-color: var(--vert) !important; }
   .faux { background: var(--rouge-clair) !important; border-color: var(--rouge) !important; }
@@ -404,6 +409,7 @@ if (navigator.standalone) {
 function ecranAccueil() {
   noterEcran({ ecran: 'accueil' });
   vider();
+  horsLigneAutomatique();
   const listes = chargerListes();
   app.append(el('h2', { text: 'Mes listes' }));
 
@@ -994,6 +1000,7 @@ function choisirIntrus(e, liste) {
 
 // Le quiz tient toujours dans l'écran : si ça dépasse, on rétrécit d'abord la liste
 // (jusqu'à ~4 noms), puis la photo (jusqu'à 140 px de haut), puis la liste (jusqu'à 2 noms).
+let derniereHauteurPhoto = 0;
 function ajusterQuiz() {
   const img = app.querySelector('.question img'), liste = app.querySelector('.liste-complete');
   if (document.body.classList.contains('quiz-photo') && matchMedia('(min-width: 900px)').matches) return;   // ordinateur : géré par la mise en page
@@ -1091,8 +1098,9 @@ function questionSuivante(s) {
     const delai = juste ? 1500 : 4000;
     retour.firstChild.append(el('div', { class: 'compte', style: `animation-duration:${delai}ms` }));
     // « Je ne sais pas » ne sert plus : on le cache pour laisser la place à la correction
-    const zNsp = zoneRep.querySelector('.zone-nsp'); if (zNsp) zNsp.style.display = 'none';
-    ajusterQuiz();
+    // (caché sans libérer sa place : la photo garde exactement la même taille)
+    const zNsp = zoneRep.querySelector('.zone-nsp'); if (zNsp) zNsp.style.visibility = 'hidden';
+    if (Math.ceil(app.getBoundingClientRect().bottom + window.scrollY - window.innerHeight) > 30) ajusterQuiz();
     minuteurQuiz = setTimeout(() => questionSuivante(s), delai);
     // Touche Entrée = question suivante (activée juste après, pour ne pas sauter la correction)
     setTimeout(() => {
@@ -1169,7 +1177,15 @@ function questionSuivante(s) {
   // Ajuster à la taille de l'écran (et encore une fois quand la photo est chargée)
   setTimeout(ajusterQuiz, 0);
   const image = app.querySelector('.question img');
-  if (image && !image.complete) image.addEventListener('load', ajusterQuiz, { once: true });
+  if (image && !image.complete) {
+    // Tant que la photo n'est pas arrivée : cadre vide à la hauteur de la photo précédente
+    cadre.classList.add('en-chargement');
+    cadre.style.minHeight = (derniereHauteurPhoto || 260) + 'px';
+    const pret = () => { cadre.classList.remove('en-chargement'); cadre.style.minHeight = ''; ajusterQuiz(); if (image.offsetHeight) derniereHauteurPhoto = image.offsetHeight; };
+    image.addEventListener('load', pret, { once: true });
+    image.addEventListener('error', pret, { once: true });
+  }
+  if (image) setTimeout(() => { if (image.complete && image.offsetHeight) derniereHauteurPhoto = image.offsetHeight; }, 50);
 }
 
 function finDeTour(s, arretAnticipe = false) {
@@ -1221,6 +1237,26 @@ function chargerTypesHL() { try { return JSON.parse(localStorage.getItem('oizo_h
 function typeHL(l) { return chargerTypesHL()[l.id] || 'tous'; }
 function mediasDeListe(l, type = 'tous') {
   return [...new Set(especesDeListe(l).flatMap(e => [...(type !== 'sons' ? e.photos : []), ...(type !== 'photos' ? e.sons : [])]))];
+}
+// Une liste dont tous les fichiers sont déjà sur le téléphone (grâce à d'autres listes)
+// devient disponible hors ligne toute seule, sans rien télécharger.
+function horsLigneAutomatique() {
+  if (!HORS_LIGNE_POSSIBLE) return;
+  const hl = chargerHL();
+  if (!Object.keys(hl).length) return;
+  const deja = fichiersTelecharges(hl), types = chargerTypesHL();
+  let change = false;
+  for (const l of [listeToutes(), ...chargerListes()]) {
+    for (const type of hl[l.id] ? [typeHL(l)] : ['tous', 'photos', 'sons']) {
+      const medias = mediasDeListe(l, type);
+      if (!medias.length || medias.some(f => !deja.has(f))) continue;
+      // déjà téléchargée et identique : rien à faire
+      if (hl[l.id] && hl[l.id].length === medias.length && medias.every(f => hl[l.id].includes(f))) break;
+      hl[l.id] = medias; types[l.id] = type; change = true;
+      break;
+    }
+  }
+  if (change) { sauverHL(hl); localStorage.setItem('oizo_hors_ligne_types', JSON.stringify(types)); }
 }
 function fichiersTelecharges(hl = chargerHL()) { return new Set(Object.values(hl).flat()); }
 function poidsApplication(hl = chargerHL()) { return (DONNEES.taille_base || 0) + somme([...fichiersTelecharges(hl)]); }
