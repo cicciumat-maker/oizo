@@ -247,7 +247,18 @@
   .petit-bouton.vert:hover { background: var(--vert); color: white; }
   .petit-bouton.rouge { background: var(--rouge-clair); color: var(--rouge-texte); border-color: var(--rouge); }
   .petit-bouton.rouge:hover, .petit-bouton.rouge.confirmer { background: var(--rouge); color: white; }
-  @media (max-width: 520px) { .ligne-nom { flex-wrap: wrap; } .ligne-nom input { flex-basis: 100%; } }
+  @media (max-width: 520px) { .ligne-nom { flex-wrap: wrap; } .ligne-nom input { flex: 1 1 0; min-width: 0; } .ligne-nom .petit-bouton.rouge { order: 3; } }
+  .ligne-nom input { margin: 0; }
+  .icone-liste { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--vert-clair); color: var(--vert-texte);
+    display: inline-flex; align-items: center; justify-content: center; --fond-icone: var(--vert-clair); }
+  .icone-liste svg { width: 34px; height: 34px; fill: currentColor; }
+  .tete-liste { display: flex; align-items: center; gap: 12px; }
+  .bouton-icone { position: relative; flex: none; padding: 3px; border-radius: 14px; line-height: 0; }
+  .bouton-icone .crayon { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--vert);
+    color: white; font-size: 11px; line-height: 18px; text-align: center; }
+  .grille-icones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 60vh; overflow-y: auto; }
+  .choix-icone { display: flex; flex-direction: column; align-items: center; padding: 6px; border-radius: 12px; }
+  .choix-icone.actif { border-color: var(--vert); background: var(--vert-clair); }
   .effacer-filtres { font-size: .88rem; color: var(--rouge-texte); padding: 4px 6px; }
   @media (min-width: 900px) {
     body.page-editeur main { max-width: 1180px; }
@@ -403,15 +414,57 @@ function decrireFiltres(f) {
 //  ÉCRAN 1 : ACCUEIL
 // =====================================================================
 const listeToutes = () => ({ id: 'toutes', nom: 'Toutes les espèces', type: 'criteres', filtres: { groupes: [], regions: [], habitats: [] }, fixe: true });
+// 25 petites icônes d'oiseaux (dessins faits pour OIZO), au choix pour chaque liste
+const ICONES_OISEAUX = {
+  mesange: { nom: 'Mésange', svg: `<ellipse cx="22" cy="28" rx="11" ry="9"/><circle cx="31" cy="18" r="7"/><path d="M37.5 17l5 1.5-5 1.5z"/><path d="M12 26l-10 4 11 2z"/><ellipse cx="30" cy="20.5" rx="4" ry="2.6" fill="var(--fond-icone, #fff)"/><path d="M20 36l-1 6M25 36l1 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="33" cy="16" r="1.2" fill="var(--fond-icone, #fff)"/>` },
+  merle: { nom: 'Merle', svg: `<path d="M8 30c4-9 13-13 22-12 3-5 9-5 11-1l5 1-5 2c0 6-5 12-14 13-6 1-13 0-19-3z"/><path d="M10 29L1 33l9 2z"/><path d="M22 36l-1 7M27 36l1 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="18" r="1.3" fill="var(--fond-icone, #fff)"/>` },
+  rougegorge: { nom: 'Rougegorge', svg: `<circle cx="24" cy="27" r="11"/><circle cx="31" cy="16" r="6"/><path d="M36.5 15l5 1.5-5 1.5z"/><path d="M14 27l-9 6 10 0z"/><path d="M21 37l-1 6M27 37l1 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="32.5" cy="15" r="1.3" fill="var(--fond-icone, #fff)"/>` },
+  hirondelle: { nom: 'Hirondelle', svg: `<path d="M24 14c2 0 3 2 3 4 5-6 12-9 19-9-6 3-12 9-16 15l-2 6 4 14-6-9h-4l-6 9 4-14-2-6C14 18 8 12 2 9c7 0 14 3 19 9 0-2 1-4 3-4z"/>` },
+  martinet: { nom: 'Martinet', svg: `<path d="M24 19c2 0 3 1 3 3 6-5 13-8 20-7-7 2-13 6-17 11l-1 3 3 6-5-3h-6l-5 3 3-6-1-3c-4-5-10-9-17-11 7-1 14 2 20 7 0-2 1-3 3-3z"/>` },
+  pic: { nom: 'Pic', svg: `<path d="M20 44l4-14c-5-3-7-8-6-14 1-5 5-8 9-8 3 0 5 2 6 4l10 1-10 3c0 6-2 11-6 14l-2 14z"/><path d="M12 10v34" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="29" cy="12" r="1.3" fill="var(--fond-icone, #fff)"/>` },
+  chouette: { nom: 'Chouette', svg: `<path d="M24 6c9 0 14 6 14 14v10c0 8-6 13-14 13S10 38 10 30V20c0-8 5-14 14-14z"/><circle cx="18.5" cy="19" r="4.5" fill="var(--fond-icone, #fff)"/><circle cx="29.5" cy="19" r="4.5" fill="var(--fond-icone, #fff)"/><circle cx="18.5" cy="19" r="2"/><circle cx="29.5" cy="19" r="2"/><path d="M22.5 24h3L24 28z" fill="var(--fond-icone, #fff)"/>` },
+  hibou: { nom: 'Hibou', svg: `<path d="M11 4l6 7c2-1 4-1 7-1s5 0 7 1l6-7v16 10c0 8-6 13-13 13S11 38 11 30V20z"/><circle cx="18.5" cy="20" r="4.5" fill="var(--fond-icone, #fff)"/><circle cx="29.5" cy="20" r="4.5" fill="var(--fond-icone, #fff)"/><circle cx="18.5" cy="20" r="2"/><circle cx="29.5" cy="20" r="2"/><path d="M22.5 25h3L24 29z" fill="var(--fond-icone, #fff)"/>` },
+  aigle: { nom: 'Aigle', svg: `<path d="M24 14c2 0 3 1 3 3l1 3c5-2 11-6 19-7-3 4-6 7-10 9l6 1-8 3-5 1 2 7-8-2-8 2 2-7-5-1-8-3 6-1c-4-2-7-5-10-9 8 1 14 5 19 7l1-3c0-2 1-3 3-3z"/>` },
+  faucon: { nom: 'Faucon', svg: `<path d="M24 10c2 0 3 2 3 3 5-1 12-1 19 3-6 0-12 2-17 5l-1 3 3 15h-14l3-15-1-3c-5-3-11-5-17-5 7-4 14-4 19-3 0-1 1-3 3-3z"/>` },
+  heron: { nom: 'Héron', svg: `<path d="M22 4c3 0 5 2 5 4l12 2-12 1c0 3-3 5-4 8-1 2 0 4 2 4 6 0 12 3 14 8l3 4-7-2c-3 3-7 4-11 4-5 0-8-3-8-7 0-3 2-5 4-6-3-2-4-5-3-8l3-6c-1-1-1-2-1-3 0-2 1-3 3-3z"/><path d="M22 37l-1 9M26 37l1 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>` },
+  cigogne: { nom: 'Cigogne', svg: `<path d="M17 7c3 0 4 2 4 4v8c6 0 14 3 17 9l6 3-7 0c-3 3-8 4-13 4-6 0-10-3-10-8 0-3 1-5 3-6v-9l-11 3 9-5c0-2 1-3 2-3z"/><path d="M21 34l-1 11M26 34l2 11" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>` },
+  canard: { nom: 'Canard', svg: `<path d="M30 9c4 0 7 3 7 6l6 1-6 2c-1 2-3 3-5 4 5 1 9 4 10 9-3 6-10 9-19 9-8 0-15-3-18-9l-2-8 8 4c3-3 8-5 12-5-2-2-3-4-3-6 0-4 4-7 10-7z"/><circle cx="31.5" cy="14" r="1.3" fill="var(--fond-icone, #fff)"/>` },
+  cygne: { nom: 'Cygne', svg: `<path d="M14 9c4-3 9-1 9 4 0 4-4 8-4 13 0 2 2 3 4 2 3-2 6-4 11-4 6 0 11 3 13 7-3 7-11 11-21 11-9 0-16-4-18-10 3 1 5 1 7 0 0-5 1-10 3-14 1-3 1-5-1-6-2 0-3 1-4 3L5 15c2-3 5-5 9-6z"/>` },
+  goeland: { nom: 'Goéland', svg: `<path d="M1 22c7-2 13-1 18 3l3-1c1-1 3-1 4 0l3 1c5-4 11-5 18-3-6 1-11 4-15 8l-5 2-3 3-3-3-5-2c-4-4-9-7-15-8z"/>` },
+  sterne: { nom: 'Macareux', svg: `<path d="M22 6c6 0 10 4 10 9v6c3 3 4 7 4 12 0 6-5 10-12 10s-11-4-11-10c0-5 2-9 4-12-2-2-3-5-3-7 0-5 3-8 8-8z"/><ellipse cx="22" cy="14" rx="5" ry="4.2" fill="var(--fond-icone, #fff)"/><circle cx="23" cy="13.5" r="1.4"/><path d="M30 11l11 6-11 6z"/><path d="M33 13l2 10" stroke="var(--fond-icone, #fff)" stroke-width="1.3"/><path d="M16 43h5M24 43h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>` },
+  martinpecheur: { nom: 'Martin-pêcheur', svg: `<circle cx="22" cy="18" r="8"/><path d="M28 15l18 3-18 3z"/><path d="M15 22c-3 5-3 11 1 15l-6 7 10-4c5 1 9-2 10-7 1-5-1-10-5-12z"/><circle cx="23.5" cy="16.5" r="1.4" fill="var(--fond-icone, #fff)"/>` },
+  flamant: { nom: 'Flamant', svg: `<path d="M16 6c4-1 7 2 6 6l-3 7c-1 3 1 5 4 5 6 0 13 1 16 5l3 3-7-1c-3 2-7 3-12 3-6 0-11-3-11-8 0-3 2-5 4-6l3-6c1-2 0-4-2-4-1 0-2 1-2 2l-2 3-1-4c0-3 2-5 4-5z"/><path d="M24 38v8M28 37l3 3-3 3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>` },
+  perdrix: { nom: 'Perdrix', svg: `<path d="M8 30c0-9 8-15 18-15 2-4 6-6 10-5 3 1 4 3 4 5l4 2-5 1c0 3-1 6-3 8 1 6-4 12-14 12-9 0-14-3-14-8z"/><path d="M20 38l-1 6M27 38l1 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="36" cy="14" r="1.3" fill="var(--fond-icone, #fff)"/>` },
+  pigeon: { nom: 'Pigeon', svg: `<path d="M6 30c3-8 11-12 19-12 1-5 4-8 8-8 3 0 6 2 6 5l4 2-4 1c0 3-1 5-3 7 1 7-6 13-16 13-6 0-11-3-14-8z"/><path d="M6 30L1 25l2 8z"/><path d="M21 38l-1 6M26 38l1 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="34" cy="14" r="1.3" fill="var(--fond-icone, #fff)"/>` },
+  corbeau: { nom: 'Corbeau', svg: `<path d="M4 34l9-6c3-7 10-11 18-11 2-3 5-5 8-4 2 0 4 2 4 4l4 3-6 1c-1 5-4 9-8 11-6 4-14 5-21 4z"/><path d="M20 38l-1 7M26 37l1 8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38" cy="16" r="1.3" fill="var(--fond-icone, #fff)"/>` },
+  moineau: { nom: 'Moineau', svg: `<ellipse cx="23" cy="27" rx="12" ry="9"/><circle cx="32" cy="18" r="6.5"/><path d="M38 17l4 2-4 2z"/><path d="M12 24l-9 3 9 4z"/><path d="M21 35l-1 7M26 35l1 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="33.5" cy="17" r="1.3" fill="var(--fond-icone, #fff)"/>` },
+  huppe: { nom: 'Huppe', svg: `<path d="M24 12l-4-8 6 5 1-6 3 7 4-5-1 8 5-2-4 5c1 1 1 3 0 4l10 4-10-1c-1 2-3 3-5 3 4 3 5 8 3 12-3 4-9 6-15 4l-6 3 3-6c-4-4-4-10 0-14 3-3 7-3 10-3-2-2-2-6 0-10z"/><path d="M21 40l-1 5M26 40l1 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>` },
+  becasse: { nom: 'Bécassine', svg: `<path d="M8 28c2-7 9-11 16-11 2-4 5-6 9-5l13 1-13 2c0 3-1 6-3 8 1 6-4 11-12 11-6 0-10-2-10-6z"/><path d="M8 28l-6-1 6 4z"/><path d="M20 35l-2 9M25 35l1 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>` },
+  grue: { nom: 'Grue', svg: `<path d="M30 4c2 0 3 1 3 2l6 1-6 2c-1 1-2 3-2 5 0 3-1 6-2 8 5 1 9 5 9 10-3 1-6 0-8-1-2 2-5 3-8 3-5 0-9-3-9-7 0-5 5-8 11-8 1-3 2-6 2-9 0-2 1-6 4-6z"/><path d="M22 35l-1 11M26 35l1 11" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>` },
+};
+const ICONE_DEFAUT = 'moineau';
+function iconeListe(cle, classe = '') {
+  const i = ICONES_OISEAUX[cle] || ICONES_OISEAUX[ICONE_DEFAUT];
+  return el('span', { class: 'icone-liste ' + classe, title: i.nom, html: `<svg viewBox="0 0 48 48">${i.svg}</svg>` });
+}
+// Fenêtre pour choisir l'icône d'une liste
+function choisirIcone(actuelle, quandChoisie) {
+  const f = ouvrirFenetre(el('div', {},
+    el('h3', { style: 'margin-top:0', text: 'Choisis une icône' }),
+    el('div', { class: 'grille-icones' }, Object.entries(ICONES_OISEAUX).map(([cle, i]) =>
+      el('button', { class: 'choix-icone' + (cle === actuelle ? ' actif' : ''), title: i.nom, 'aria-label': i.nom,
+        onclick: () => { f.fermer(); quandChoisie(cle); } }, iconeListe(cle)))),
+    el('div', { class: 'bas', style: 'justify-content:flex-end' }, el('button', { class: 'lien', text: 'Annuler', onclick: () => f.fermer() }))));
+}
 // Listes proposées (par ordres). Modifiables ici : nom, petite description et ordres inclus.
 const LISTES_PROPOSEES = [
-  { id: 'p-passereaux', nom: 'Passereaux', desc: 'Mésanges, fauvettes, merles, pinsons…', ordres: ['Passeriformes'] },
-  { id: 'p-rapaces', nom: 'Rapaces', desc: 'Buses, faucons, milans, chouettes et hiboux', ordres: ['Accipitriformes', 'Falconiformes', 'Strigiformes'] },
-  { id: 'p-eau', nom: 'Oiseaux d’eau', desc: 'Canards, hérons, grèbes, cormorans, foulques…',
+  { id: 'p-passereaux', icone: 'mesange', nom: 'Passereaux', desc: 'Mésanges, fauvettes, merles, pinsons…', ordres: ['Passeriformes'] },
+  { id: 'p-rapaces', icone: 'aigle', nom: 'Rapaces', desc: 'Buses, faucons, milans, chouettes et hiboux', ordres: ['Accipitriformes', 'Falconiformes', 'Strigiformes'] },
+  { id: 'p-eau', icone: 'canard', nom: 'Oiseaux d’eau', desc: 'Canards, hérons, grèbes, cormorans, foulques…',
     ordres: ['Anseriformes', 'Podicipediformes', 'Gaviiformes', 'Suliformes', 'Pelecaniformes', 'Ciconiiformes', 'Gruiformes', 'Phoenicopteriformes'] },
-  { id: 'p-limicoles', nom: 'Limicoles, goélands et sternes', desc: 'Bécasseaux, chevaliers, mouettes…', ordres: ['Charadriiformes'] },
+  { id: 'p-limicoles', icone: 'becasse', nom: 'Limicoles, goélands et sternes', desc: 'Bécasseaux, chevaliers, mouettes…', ordres: ['Charadriiformes'] },
 ];
-const listesProposees = () => [listeToutes(), ...LISTES_PROPOSEES.map(p => ({ id: p.id, nom: p.nom, desc: p.desc, type: 'criteres',
+const listesProposees = () => [{ ...listeToutes(), icone: 'moineau' }, ...LISTES_PROPOSEES.map(p => ({ id: p.id, icone: p.icone, nom: p.nom, desc: p.desc, type: 'criteres',
   filtres: { ordres: p.ordres, groupes: [], regions: [], habitats: [] }, fixe: true }))];
 const trouverListe = id => listesProposees().find(l => l.id === id) || chargerListes().find(l => l.id === id);
 
@@ -474,9 +527,9 @@ function ecranAccueil() {
     const esp = especesDeListe(l), nb = esp.length, nbPhotos = esp.filter(e => e.photos.length).length;
     const hl = etatHorsLigne(l);
     return el('div', { class: 'carte ligne' + (proposee ? ' proposee' : '') },
-      el('div', {}, el('b', { text: l.nom }), hl.telechargee ? el('span', { class: 'badge', text: '✓ Hors ligne' }) : null,
+      el('div', { class: 'tete-liste' }, iconeListe(l.icone), el('div', {}, el('b', { text: l.nom }), hl.telechargee ? el('span', { class: 'badge', text: '✓ Hors ligne' }) : null,
         l.desc ? el('div', { class: 'petit desc', text: l.desc }) : null,
-        el('div', { class: 'petit', text: `${nb} espèces · ${nbPhotos} en photo` })),
+        el('div', { class: 'petit', text: `${nb} espèces · ${nbPhotos} en photo` }))),
       el('div', { class: 'boutons' },
         // Listes créées : « Supprimer » est dans la page Modifier
         proposee ? null : el('button', { class: 'lien', text: 'Modifier', onclick: () => ecranEditeur(i) }),
@@ -610,6 +663,7 @@ function ecranEditeur(index) {
   // recherche servent seulement à trouver les espèces plus vite.
   const etat = {
     nom: existante ? existante.nom : '',
+    icone: existante && existante.icone || ICONE_DEFAUT,
     filtres: { ordres: [], groupes: [], regions: [], habitats: [] },
     minPhotos: 0, minSons: 0,
     recherche: '',
@@ -620,7 +674,11 @@ function ecranEditeur(index) {
   app.append(el('h2', { text: existante ? 'Modifier la liste' : 'Nouvelle liste' }));
   const champNom = el('input', { type: 'text', placeholder: 'Nom de la liste (ex. Mésanges de Bourgogne)', value: etat.nom,
     oninput: e => etat.nom = e.target.value });
-  if (!existante) app.append(champNom);
+  const boutonIcone = el('button', { class: 'bouton-icone', title: 'Changer l’icône de la liste' });
+  const majIcone = () => boutonIcone.replaceChildren(iconeListe(etat.icone), el('span', { class: 'crayon', text: '✎' }));
+  boutonIcone.addEventListener('click', () => choisirIcone(etat.icone, cle => { etat.icone = cle; majIcone(); }));
+  majIcone();
+  if (!existante) app.append(el('div', { class: 'ligne-nom' }, boutonIcone, champNom));
   else {
     // Liste déjà créée : bouton « Supprimer » à côté du nom
     let confirmer = false;
@@ -630,7 +688,7 @@ function ecranEditeur(index) {
       await retirerHorsLigne(existante);
       listes.splice(index, 1); sauverListes(listes); ecranAccueil();
     } });
-    app.append(el('div', { class: 'ligne-nom' }, champNom, boutonSupprimer));
+    app.append(el('div', { class: 'ligne-nom' }, boutonIcone, champNom, boutonSupprimer));
   }
 
   // --- Filtres : 2 menus déroulants + petite carte ---
@@ -862,7 +920,7 @@ function ecranEditeur(index) {
   function enregistrer() {
     const nom = etat.nom.trim();
     if (!nom) return afficher('Donne un nom à ta liste.');
-    const liste = { id: existante ? existante.id : 'l' + Date.now().toString(36), nom, type: 'main', ids: [...etat.ids] };
+    const liste = { id: existante ? existante.id : 'l' + Date.now().toString(36), nom, icone: etat.icone, type: 'main', ids: [...etat.ids] };
     if (!liste.ids.length) return afficher('Coche au moins une espèce.');
     if (existante) listes[index] = liste; else listes.push(liste);
     sauverListes(listes);
