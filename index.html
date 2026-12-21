@@ -171,6 +171,14 @@
   .champs-jeu label { display: block; font-size: .85rem; color: var(--gris); margin-bottom: 3px; }
   .champs-jeu input.latin { font-style: italic; }
   @media (min-width: 700px) { .champs-jeu, .resultat-jeu { grid-template-columns: 1fr 1fr; } .jeu-photo .cadre-photo img { max-height: max(160px, min(46vh, calc(100vh - 400px))); } }
+  /* jeu du jour sur téléphone : la photo prend toute la largeur */
+  @media (max-width: 699px) {
+    .jeu-photo { padding: 0; border: none; background: none; margin-bottom: 4px; }
+    .jeu-photo > .consigne { display: none; }
+    .jeu-photo .cadre-photo { display: block; max-width: none; margin: 0 -16px; background: #1c221b; }
+    .jeu-photo .cadre-photo img { width: 100%; height: auto; max-height: max(180px, calc(100vh - 330px)); object-fit: contain; border-radius: 0; }
+    .jeu-photo .cadre-photo.en-chargement { border-radius: 0; }
+  }
   .resultat-jeu { display: grid; gap: 6px; margin-top: 12px; }
   .resultat-jeu .ok, .resultat-jeu .ko { padding: 8px 12px; border-radius: 8px; }
   .resultat-jeu .ok { background: var(--vert-clair); color: var(--vert-texte); }
@@ -305,7 +313,7 @@
   .infos-grand .mini-carte { width: 150px; flex: none; }
   .infos-date { font-size: 1.15rem; font-weight: 600; }
   .infos-date.inconnu { color: var(--gris); font-weight: 400; font-style: italic; font-size: 1rem; }
-  @media (min-width: 900px) {
+  @media (min-width: 900px), (orientation: landscape) and (max-height: 560px) {   /* ordinateur, ou téléphone tenu à l’horizontale */
     body.quiz-photo main { max-width: none; width: 100%; margin: 0; padding: 16px 20px;
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 20px; align-items: start; }
     body.quiz-photo .zone-photo { grid-column: 1; grid-row: 1 / 4; margin: 0; padding: 0; overflow: hidden; background: #1c221b; border: none; }
@@ -335,6 +343,32 @@
   header h1 { white-space: nowrap; }
   @media (max-width: 520px) { header { padding: 12px 14px; gap: 10px; } header span { font-size: .78rem; line-height: 1.2; } }
   @media (max-width: 520px) { .reponses.deux { grid-template-columns: 1fr; } .question .enonce { font-size: 1.3rem; } }
+  /* --- quiz photo : mise en page téléphone / tablette : la photo prend toute la largeur, le reste est compact --- */
+  /* téléphone à l'horizontale : peu de hauteur, la petite carte reste sur la photo et l'en-tête est réduit */
+  @media (orientation: landscape) and (max-height: 560px) {
+    body.quiz-photo header { padding: 6px 20px; }
+    body.quiz-photo main { padding-top: 10px; padding-bottom: 10px; }
+    body.quiz-photo .zone-infos, body.quiz-photo .consigne-cote { display: none !important; }
+    body.quiz-photo .cadre-photo .infos-photo { display: block; }
+    body.quiz-photo .question img { max-height: calc(100vh - 70px); }
+    body.quiz-photo main { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+    body.quiz-photo .reponses button { padding: 10px 6px; font-size: .92rem; }
+  }
+  @media (max-width: 899px) and (not ((orientation: landscape) and (max-height: 560px))) {
+    body.quiz-photo main { padding-top: 10px; }
+    body.quiz-photo .quiz-haut { margin-bottom: 6px; }
+    body.quiz-photo .barre { margin-bottom: 8px; }
+    body.quiz-photo .question.zone-photo { margin: 0 -16px 10px; padding: 0; border: none; border-radius: 0; background: #1c221b;   /* fond sombre si la photo est plus étroite que l’écran */ }
+    body.quiz-photo .zone-photo > .consigne { display: none; }
+    body.quiz-photo .cadre-photo { display: block; width: 100%; }
+    body.quiz-photo .question img { width: 100%; height: auto; max-height: none; object-fit: contain; border-radius: 0; }
+    body.quiz-photo .cadre-photo.en-chargement { border-radius: 0; }
+    body.quiz-photo .reponses.deux { grid-template-columns: 1fr 1fr; gap: 6px; }
+    body.quiz-photo .reponses button { padding: 10px 6px; font-size: .92rem; }
+    body.quiz-photo .zone-reponses .zone-nsp { display: none; }
+    body.quiz-photo .zone-reponses .bas { position: relative; align-items: center; margin-top: 10px; min-height: 40px; }
+    body.quiz-photo .nsp-bas { display: inline-block; position: absolute; left: 50%; transform: translateX(-50%); }
+  }
 </style>
 </head>
 <body>
@@ -1322,7 +1356,7 @@ function choisirIntrus(e, liste) {
 let derniereHauteurPhoto = 0;
 function ajusterQuiz() {
   const img = app.querySelector('.question img'), liste = app.querySelector('.liste-complete');
-  if (document.body.classList.contains('quiz-photo') && matchMedia('(min-width: 900px)').matches) return;   // ordinateur : géré par la mise en page
+  if (document.body.classList.contains('quiz-photo') && matchMedia('(min-width: 900px), (orientation: landscape) and (max-height: 560px)').matches) return;   // ordinateur ou téléphone à l’horizontale : géré par la mise en page
   const trop = () => Math.ceil(app.getBoundingClientRect().bottom + window.scrollY - window.innerHeight);
   const reduire = (x, mini) => { const t = trop(); if (x && t > 0) x.style.maxHeight = Math.max(mini, x.offsetHeight - t) + 'px'; };
   for (const serre of [false, true]) {
@@ -1330,7 +1364,7 @@ function ajusterQuiz() {
     document.body.classList.toggle('quiz-serre', serre);
     if (img) img.style.maxHeight = '';
     if (liste) liste.style.maxHeight = '';
-    reduire(liste, 170);
+    reduire(liste, 130);   // la photo est prioritaire : on réduit d'abord la liste des espèces
     reduire(img, 140);
     reduire(liste, 88);
     if (trop() <= 0) return;
