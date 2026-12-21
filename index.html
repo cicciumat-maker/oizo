@@ -22,7 +22,7 @@
   :root {
     --vert: #3a6b35; --vert-clair: #e8f0e6; --rouge: #b3402f; --rouge-clair: #f8e6e3;
     --texte: #1f2a1e; --gris: #6b7468; --bord: #d9dfd6; --fond: #f7f8f5;
-    --surface: white; --vert-texte: #3a6b35; --rouge-texte: #b3402f; --voile-infos: rgba(255, 255, 255, .88);
+    --surface: white; --fond-propose: #f4f7f1; --vert-texte: #3a6b35; --rouge-texte: #b3402f; --voile-infos: rgba(255, 255, 255, .88);
     --carte-region: #e3e8e0; --carte-survol: #c9d8c4; --carte-absente: #f1f1ef; --mini-region: #cdd6c9; --mini-trait: #a3b09e; --mini-inconnu: #e4e4e1; --mini-inconnu-trait: #c4c4bf;
   }
   * { box-sizing: border-box; }
@@ -138,6 +138,32 @@
   .choix-hl .option { text-align: center; padding: 10px 6px; }
   .choix-hl .option.actif { padding: 9px 5px; }
   .note { background: var(--fond); border-radius: 8px; padding: 10px 12px; font-size: .88rem; color: var(--gris); margin-top: 12px; }
+  .titre-section { margin: 26px 0 10px; }
+  .titre-section:first-of-type { margin-top: 18px; }
+  .carte.proposee { background: var(--fond-propose); border-style: dashed; }
+  .carte.proposee .desc { margin: 2px 0; }
+  .vide-listes { text-align: center; }
+  .creer-liste { width: 100%; padding: 12px; border-style: dashed; color: var(--vert-texte); font-weight: 600; }
+  /* Jeu du jour */
+  .carte-jeu { background: linear-gradient(135deg, var(--vert) 0%, #4f8a46 100%); color: white; border: none; display: flex;
+    align-items: center; gap: 14px; padding: 16px; margin-top: 4px; }
+  .carte-jeu .icone-jeu { font-size: 2rem; }
+  .carte-jeu .texte-jeu { flex: 1; }
+  .carte-jeu b { font-size: 1.1rem; }
+  .carte-jeu .petit { color: rgba(255,255,255,.85); }
+  .carte-jeu button { background: white; color: var(--vert); border: none; font-weight: 700; padding: 10px 16px; white-space: nowrap; }
+  .jeu-photo { text-align: center; }
+  .jeu-photo .cadre-photo img { max-height: max(150px, min(46vh, calc(100vh - 485px))); }
+  .champs-jeu { display: grid; gap: 10px; margin-top: 12px; text-align: left; }
+  .champs-jeu label { display: block; font-size: .85rem; color: var(--gris); margin-bottom: 3px; }
+  .champs-jeu input.latin { font-style: italic; }
+  @media (min-width: 700px) { .champs-jeu, .resultat-jeu { grid-template-columns: 1fr 1fr; } .jeu-photo .cadre-photo img { max-height: max(160px, min(46vh, calc(100vh - 400px))); } }
+  .resultat-jeu { display: grid; gap: 6px; margin-top: 12px; }
+  .resultat-jeu .ok, .resultat-jeu .ko { padding: 8px 12px; border-radius: 8px; }
+  .resultat-jeu .ok { background: var(--vert-clair); color: var(--vert-texte); }
+  .resultat-jeu .ko { background: var(--rouge-clair); color: var(--rouge-texte); }
+  .tableau-jeu td { padding: 6px 4px; vertical-align: top; }
+  .tableau-jeu .marque { width: 22px; text-align: center; font-weight: 700; }
   .badge { display: inline-block; font-size: .75rem; background: var(--vert-clair); color: var(--vert); border-radius: 999px; padding: 2px 8px; margin-left: 6px; font-weight: 600; vertical-align: 1px; }
   /* --- écran Réviser : 3 grandes cases --- */
   .exo-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -181,7 +207,8 @@
   .deroulant.actif .resume { font-weight: 600; color: var(--vert-texte); }
   .deroulant .panneau { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface);
     border: 1px solid var(--bord); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.15); padding: 6px; max-height: 280px; overflow-y: auto; }
-  .deroulant .recherche-menu { margin-bottom: 4px; padding: 8px 10px; font-size: .92rem; }
+  .deroulant .recherche-menu { margin-bottom: 4px; padding: 8px 34px 8px 10px; font-size: .92rem;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5l5 5'/%3E%3C/svg%3E") no-repeat right 10px center / 17px; }
   .deroulant label { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 6px; cursor: pointer; }
   .deroulant label:hover { background: var(--vert-clair); }
   .deroulant .panneau .lien { width: 100%; text-align: left; font-size: .88rem; }
@@ -234,7 +261,7 @@
     color-scheme: dark;
     --vert: #3f7a39; --vert-clair: #22341f; --rouge: #c25443; --rouge-clair: #3a2220;
     --texte: #e4e8e1; --gris: #9ba596; --bord: #384036; --fond: #151915;
-    --surface: #1f251e; --vert-texte: #9fd096; --rouge-texte: #f0a395; --voile-infos: rgba(31, 37, 30, .9);
+    --surface: #1f251e; --fond-propose: #1a2019; --vert-texte: #9fd096; --rouge-texte: #f0a395; --voile-infos: rgba(31, 37, 30, .9);
     --carte-region: #3a4437; --carte-survol: #4d5c49; --carte-absente: #262c25; --mini-region: #56654f; --mini-trait: #7d8f76; --mini-inconnu: #3a3f38; --mini-inconnu-trait: #575d55;
   }
   html.nuit header { background: #1d3a1a; }
@@ -242,6 +269,7 @@
   html.nuit .cadre-photo .retour.ko { background: rgba(58, 34, 32, .95); }
   html.nuit .mini-carte text { fill: #8a9286; }
   html.nuit .score { color: var(--vert-texte); }
+  html.nuit .carte-jeu { background: linear-gradient(135deg, #24461f 0%, #2f5a2b 100%); }
   html.nuit .badge { color: var(--vert-texte); }
   html.nuit input[type=text] { background: var(--surface); color: var(--texte); }
   html.nuit .voile { background: rgba(0, 0, 0, .6); }
@@ -362,13 +390,24 @@ function decrireFiltres(f) {
 //  ÉCRAN 1 : ACCUEIL
 // =====================================================================
 const listeToutes = () => ({ id: 'toutes', nom: 'Toutes les espèces', type: 'criteres', filtres: { groupes: [], regions: [], habitats: [] }, fixe: true });
+// Listes proposées (par ordres). Modifiables ici : nom, petite description et ordres inclus.
+const LISTES_PROPOSEES = [
+  { id: 'p-passereaux', nom: 'Passereaux', desc: 'Mésanges, fauvettes, merles, pinsons…', ordres: ['Passeriformes'] },
+  { id: 'p-rapaces', nom: 'Rapaces', desc: 'Buses, faucons, milans, chouettes et hiboux', ordres: ['Accipitriformes', 'Falconiformes', 'Strigiformes'] },
+  { id: 'p-eau', nom: 'Oiseaux d’eau', desc: 'Canards, hérons, grèbes, cormorans, foulques…',
+    ordres: ['Anseriformes', 'Podicipediformes', 'Gaviiformes', 'Suliformes', 'Pelecaniformes', 'Ciconiiformes', 'Gruiformes', 'Phoenicopteriformes'] },
+  { id: 'p-limicoles', nom: 'Limicoles, goélands et sternes', desc: 'Bécasseaux, chevaliers, mouettes…', ordres: ['Charadriiformes'] },
+];
+const listesProposees = () => [listeToutes(), ...LISTES_PROPOSEES.map(p => ({ id: p.id, nom: p.nom, desc: p.desc, type: 'criteres',
+  filtres: { ordres: p.ordres, groupes: [], regions: [], habitats: [] }, fixe: true }))];
+const trouverListe = id => listesProposees().find(l => l.id === id) || chargerListes().find(l => l.id === id);
 
 // =====================================================================
 //  RETOUR EN ARRIÈRE (bouton ou geste « retour » du téléphone / navigateur)
 //  Chaque écran est noté dans l'historique du navigateur. Pendant un quiz,
 //  le retour est bloqué pour ne pas perdre la série en cours par erreur.
 // =====================================================================
-const PROFONDEUR = { accueil: 0, editeur: 1, config: 1, quiz: 2 };
+const PROFONDEUR = { accueil: 0, editeur: 1, config: 1, jeu: 1, quiz: 2 };
 let depuisHistorique = false, enQuiz = false;
 function noterEcran(etat) {
   if (depuisHistorique) return;
@@ -387,9 +426,10 @@ window.addEventListener('popstate', ev => {
   depuisHistorique = true;
   try {
     const listes = chargerListes();
-    const liste = etat.id === 'toutes' ? listeToutes() : listes.find(l => l.id === etat.id);
+    const liste = trouverListe(etat.id);
     if (etat.ecran === 'editeur' && (etat.index == null || listes[etat.index])) ecranEditeur(etat.index);
     else if (etat.ecran === 'config' && liste) ecranConfig(liste);
+    else if (etat.ecran === 'jeu') ecranJeuDuJour();
     else ecranAccueil();
   } finally { depuisHistorique = false; }
 });
@@ -411,25 +451,136 @@ function ecranAccueil() {
   vider();
   horsLigneAutomatique();
   const listes = chargerListes();
-  app.append(el('h2', { text: 'Mes listes' }));
 
-  const toutes = listeToutes();
-  for (const [i, l] of [[-1, toutes], ...listes.map((l, i) => [i, l])]) {
-    const nb = especesDeListe(l).length;
-    const info = l.fixe ? `${nb} espèces` :
-      `${nb} espèces`;
+  // --- Jeu du jour ---
+  app.append(carteJeuDuJour());
+
+  // Une ligne de liste (proposée ou personnelle)
+  const ligne = (l, i, proposee) => {
+    const esp = especesDeListe(l), nb = esp.length, nbPhotos = esp.filter(e => e.photos.length).length;
     const hl = etatHorsLigne(l);
-    app.append(el('div', { class: 'carte ligne' },
+    return el('div', { class: 'carte ligne' + (proposee ? ' proposee' : '') },
       el('div', {}, el('b', { text: l.nom }), hl.telechargee ? el('span', { class: 'badge', text: '✓ Hors ligne' }) : null,
-        el('div', { class: 'petit', text: info })),
+        l.desc ? el('div', { class: 'petit desc', text: l.desc }) : null,
+        el('div', { class: 'petit', text: `${nb} espèces · ${nbPhotos} en photo` })),
       el('div', { class: 'boutons' },
         // Listes créées : « Supprimer » est dans la page Modifier
-        l.fixe ? null : el('button', { class: 'lien', text: 'Modifier', onclick: () => ecranEditeur(i) }),
+        proposee ? null : el('button', { class: 'lien', text: 'Modifier', onclick: () => ecranEditeur(i) }),
         el('button', { class: 'lien', text: !hl.telechargee ? '⬇ Hors ligne' : hl.manquants.length ? '⬇ Mettre à jour' : 'Gérer',
           title: 'Télécharger cette liste pour l’utiliser sans réseau', onclick: () => fenetreHorsLigne(l) }),
-        el('button', { class: 'principal', text: 'Réviser', disabled: nb === 0 ? '' : false, onclick: () => ecranConfig(l) }))));
+        el('button', { class: 'principal', text: 'Réviser', disabled: nb === 0 ? '' : false, onclick: () => ecranConfig(l) })));
+  };
+
+  // --- Mes listes (faites par l'utilisateur) ---
+  app.append(el('h2', { class: 'titre-section', text: 'Mes listes' }));
+  if (!listes.length) app.append(el('div', { class: 'carte vide-listes petit', text: 'Tu n’as pas encore de liste. Crée la tienne avec les espèces de ton choix.' }));
+  listes.forEach((l, i) => app.append(ligne(l, i, false)));
+  app.append(el('button', { class: 'creer-liste', text: '+ Créer une liste', onclick: () => ecranEditeur(null) }));
+
+  // --- Listes proposées (fixes) ---
+  app.append(el('h2', { class: 'titre-section', text: 'Listes proposées' }));
+  for (const l of listesProposees()) app.append(ligne(l, -1, true));
+}
+
+// =====================================================================
+//  JEU DU JOUR : 10 photos, les mêmes pour tout le monde le même jour.
+//  Pour chaque photo : nom français (petites fautes tolérées) + nom latin
+//  (exact, seuls les accents et les majuscules sont ignorés). Score sur 20.
+//  Une seule partie par jour ; la partie en cours est gardée si on quitte.
+// =====================================================================
+const JEU_NB = 10;
+function dateDuJour() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function dateLisible(cle) { const [a, m, j] = cle.split('-').map(Number); return new Date(a, m - 1, j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); }
+// Tirage « au hasard » mais identique pour une même date
+function tirageDuJour(cle) {
+  let graine = [...cle].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const alea = () => { graine = (graine * 1664525 + 1013904223) >>> 0; return graine / 4294967296; };
+  const pool = ESPECES.filter(e => e.photos.length).sort((a, b) => a.id.localeCompare(b.id));
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.slice(0, JEU_NB).map(e => ({ id: e.id, photo: e.photos[Math.floor(alea() * e.photos.length)] }));
+}
+function chargerJeux() { try { return JSON.parse(localStorage.getItem('oizo_jeu_du_jour')) || {}; } catch { return {}; } }
+function partieDuJour() {
+  const jeux = chargerJeux(), cle = dateDuJour();
+  if (!jeux[cle]) jeux[cle] = { questions: tirageDuJour(cle), reponses: [] };
+  return { cle, partie: jeux[cle], sauver: () => { jeux[cle] = jeux[cle]; localStorage.setItem('oizo_jeu_du_jour', JSON.stringify(jeux)); } };
+}
+const scoreJeu = p => p.reponses.reduce((n, r) => n + (r.fr ? 1 : 0) + (r.latin ? 1 : 0), 0);
+// Nom latin : exact, seuls accents, majuscules et espaces en trop sont ignorés
+const latinNorm = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+function carteJeuDuJour() {
+  if (ESPECES.filter(e => e.photos.length).length < JEU_NB) return el('div');
+  const { partie } = partieDuJour();
+  const fini = partie.reponses.length >= JEU_NB, commence = partie.reponses.length > 0;
+  return el('div', { class: 'carte carte-jeu' },
+    el('div', { class: 'icone-jeu', text: '🏆' }),
+    el('div', { class: 'texte-jeu' }, el('b', { text: 'Jeu du jour' }),
+      el('div', { class: 'petit', text: fini ? `Ton score : ${scoreJeu(partie)} / ${JEU_NB * 2}. Nouveau jeu demain !`
+        : commence ? `Partie en cours : ${partie.reponses.length} / ${JEU_NB} photos` : `${JEU_NB} photos : trouve le nom français et le nom latin` })),
+    el('button', { text: fini ? 'Voir' : commence ? 'Continuer' : 'Jouer', onclick: ecranJeuDuJour }));
+}
+
+function ecranJeuDuJour() {
+  noterEcran({ ecran: 'jeu' });
+  vider();
+  const { cle, partie, sauver } = partieDuJour();
+  const n = partie.reponses.length;
+  if (n >= JEU_NB) return resultatJeu(cle, partie);
+  const q = partie.questions[n], e = parId[q.id];
+  if (!e) { partie.reponses.push({ fr: false, latin: false, saisieFr: '', saisieLatin: '' }); sauver(); return ecranJeuDuJour(); }
+
+  app.append(el('div', { class: 'quiz-haut' },
+      el('span', { text: `Jeu du jour · ${scoreJeu(partie)} pts` }), el('span', { text: `${n + 1} / ${JEU_NB}` })),
+    el('div', { class: 'barre' }, el('div', { style: `width:${100 * n / JEU_NB}%` })));
+  const cadre = el('div', { class: 'cadre-photo' }, el('img', { src: q.photo, alt: 'Photo à identifier' }), credit(q.photo), infosPhoto(q.photo));
+  const champFr = el('input', { type: 'text', placeholder: 'ex. Mésange charbonnière', autocomplete: 'off', autocapitalize: 'sentences' });
+  const champLatin = el('input', { type: 'text', class: 'latin', placeholder: 'ex. Parus major', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+  const zone = el('div');
+  let repondu = false;
+  const bouton = el('button', { class: 'principal', text: 'Valider', onclick: () => repondu ? ecranJeuDuJour() : valider() });
+  zone.append(el('div', { class: 'champs-jeu' },
+    el('div', {}, el('label', { text: 'Nom français' }), champFr),
+    el('div', {}, el('label', { text: 'Nom latin' }), champLatin)));
+  const bas = el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Accueil', onclick: revenir }), bouton);
+  app.append(el('div', { class: 'carte question jeu-photo' }, el('div', { class: 'consigne', text: 'Quelle est cette espèce ?' }), cadre, zone), bas);
+  champFr.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); champLatin.focus(); } });
+  champLatin.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); bouton.click(); } });
+  setTimeout(() => champFr.focus(), 0);
+
+  function valider() {
+    repondu = true;
+    const sFr = champFr.value.trim(), sLatin = champLatin.value.trim();
+    const okFr = !!sFr && verifierEcrit('latin2fr', e, sFr) !== 'faux';
+    const okLatin = !!sLatin && latinNorm(sLatin) === latinNorm(e.latin);
+    partie.reponses.push({ fr: okFr, latin: okLatin, saisieFr: sFr, saisieLatin: sLatin });
+    sauver();
+    champFr.disabled = champLatin.disabled = true;
+    zone.append(el('div', { class: 'resultat-jeu' },
+      el('div', { class: okFr ? 'ok' : 'ko' }, el('b', { text: okFr ? '✓ ' : '✗ ' }), e.fr,
+        okFr && normaliser(sFr) !== normaliser(e.fr) && !e.autres.some(a => normaliser(a) === normaliser(sFr)) ? el('span', { class: 'petit', text: ' (petite faute acceptée)' }) : null),
+      el('div', { class: okLatin ? 'ok' : 'ko' }, el('b', { text: okLatin ? '✓ ' : '✗ ' }), el('i', { text: e.latin }))));
+    bouton.textContent = n + 1 >= JEU_NB ? 'Voir mon score' : 'Suivant →';
+    champLatin.blur(); setTimeout(() => bouton.focus(), 0);
   }
-  app.append(el('button', { text: '+ Créer une liste', onclick: () => ecranEditeur(null) }));
+}
+
+function resultatJeu(cle, partie) {
+  const score = scoreJeu(partie), max = JEU_NB * 2;
+  app.append(el('div', { class: 'carte', style: 'text-align:center' },
+    el('div', { class: 'petit', text: 'Jeu du ' + dateLisible(cle) }),
+    el('div', { class: 'score', text: `${score} / ${max}` }),
+    el('div', { text: score === max ? '🏆 Score parfait, bravo !' : score >= max * .75 ? 'Très beau score !' : score >= max / 2 ? 'Pas mal du tout !' : 'Les oiseaux reviennent demain, avec un nouveau jeu !' }),
+    el('div', { class: 'petit', style: 'margin-top:6px', text: 'Nouveau jeu demain.' })));
+  app.append(el('h3', { text: 'Tes réponses' }), el('div', { class: 'carte' }, el('table', { class: 'tableau-jeu' }, partie.questions.map((q, i) => {
+    const e = parId[q.id], r = partie.reponses[i] || {};
+    if (!e) return null;
+    const marque = ok => el('td', { class: 'marque', style: `color:var(${ok ? '--vert-texte' : '--rouge-texte'})`, text: ok ? '✓' : '✗' });
+    return el('tr', {}, el('td', { text: `${i + 1}.` }),
+      el('td', {}, el('div', {}, el('b', { text: e.fr })), el('div', { class: 'petit' }, 'Ta réponse : ', r.saisieFr || '—')), marque(r.fr),
+      el('td', {}, el('div', {}, el('i', { text: e.latin })), el('div', { class: 'petit' }, 'Ta réponse : ', r.saisieLatin || '—')), marque(r.latin));
+  }).filter(Boolean))));
+  app.append(el('div', { class: 'bas' }, el('span'), el('button', { class: 'principal', text: 'Retour à l’accueil', onclick: revenir })));
 }
 
 // =====================================================================
@@ -551,7 +702,7 @@ function ecranEditeur(index) {
       bloc.classList.toggle('actif', t.length > 0);
     };
     // petite barre de recherche en haut du menu
-    const cherche = el('input', { type: 'text', class: 'recherche-menu', placeholder: '🔍 Rechercher…', autocomplete: 'off' });
+    const cherche = el('input', { type: 'text', class: 'recherche-menu', placeholder: 'Rechercher…', autocomplete: 'off' });
     const lignes = valeurs.map(v => {
       const c = el('input', { type: 'checkbox' });
       c.addEventListener('change', () => {
@@ -716,7 +867,9 @@ function ajusterEditeur() {
   const haut = defile.getBoundingClientRect().top + window.scrollY;
   const apres = document.documentElement.scrollHeight - (haut + defile.offsetHeight);
   const mobile = window.innerWidth < 900;
-  let place = window.innerHeight - (mobile ? 0 : haut) - apres - 12;
+  // Sur téléphone : la moitié de l'écran, pour qu'il reste de la place autour pour faire défiler la page
+  if (mobile) { defile.style.maxHeight = Math.round(window.innerHeight * 0.5) + 'px'; return; }
+  let place = window.innerHeight - haut - apres - 12;
   // Sur ordinateur : la liste descend au moins jusqu'en bas de l'encadré des filtres (à gauche)
   const filtres = app.querySelector('.filtres-editeur'), boite = defile.closest('.carte');
   if (!mobile && filtres && boite) {
@@ -1246,7 +1399,7 @@ function horsLigneAutomatique() {
   if (!Object.keys(hl).length) return;
   const deja = fichiersTelecharges(hl), types = chargerTypesHL();
   let change = false;
-  for (const l of [listeToutes(), ...chargerListes()]) {
+  for (const l of [...listesProposees(), ...chargerListes()]) {
     for (const type of hl[l.id] ? [typeHL(l)] : ['tous', 'photos', 'sons']) {
       const medias = mediasDeListe(l, type);
       if (!medias.length || medias.some(f => !deja.has(f))) continue;
