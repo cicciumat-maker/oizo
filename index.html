@@ -88,6 +88,13 @@
   .credit { font-size: .75rem; color: var(--gris); margin-top: 6px; }
   .cadre-photo .credit { position: absolute; top: 8px; right: 8px; margin: 0; padding: 2px 8px; border-radius: 6px;
     background: rgba(0, 0, 0, .45); color: white; }
+  .credit.avec-lien { display: inline-flex; align-items: center; gap: 6px; }
+  .cadre-photo .credit.avec-lien { padding-right: 3px; z-index: 2; }
+  .badge-lien { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 4px; font-size: .7rem; font-weight: 600;
+    text-decoration: none; background: #74ac00; color: white; line-height: 1.4; }
+  .badge-lien svg { width: 11px; height: 11px; }
+  .badge-lien:not(.inat) { background: var(--vert); }
+  .badge-lien::after { content: '↗'; margin-left: 1px; }
   .reponses { display: grid; gap: 8px; }
   .reponses.deux { grid-template-columns: 1fr 1fr; }
   .reponses button { padding: 14px; font-size: 1rem; }
@@ -313,7 +320,7 @@
   .infos-grand .mini-carte { width: 150px; flex: none; }
   .infos-date { font-size: 1.15rem; font-weight: 600; }
   .infos-date.inconnu { color: var(--gris); font-weight: 400; font-style: italic; font-size: 1rem; }
-  @media (min-width: 900px), (orientation: landscape) and (max-height: 560px) {   /* ordinateur, ou téléphone tenu à l’horizontale */
+  @media (min-width: 900px), (orientation: landscape) and (max-height: 560px) and (pointer: coarse) {   /* ordinateur, ou téléphone tenu à l’horizontale */
     body.quiz-photo main { max-width: none; width: 100%; margin: 0; padding: 16px 20px;
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 20px; align-items: start; }
     body.quiz-photo .zone-photo { grid-column: 1; grid-row: 1 / 4; margin: 0; padding: 0; overflow: hidden; background: #1c221b; border: none; }
@@ -345,7 +352,7 @@
   @media (max-width: 520px) { .reponses.deux { grid-template-columns: 1fr; } .question .enonce { font-size: 1.3rem; } }
   /* --- quiz photo : mise en page téléphone / tablette : la photo prend toute la largeur, le reste est compact --- */
   /* téléphone à l'horizontale : peu de hauteur, la petite carte reste sur la photo et l'en-tête est réduit */
-  @media (orientation: landscape) and (max-height: 560px) {
+  @media (orientation: landscape) and (max-height: 560px) and (pointer: coarse) {
     body.quiz-photo header { padding: 6px 20px; }
     body.quiz-photo main { padding-top: 10px; padding-bottom: 10px; }
     body.quiz-photo .zone-infos, body.quiz-photo .consigne-cote { display: none !important; }
@@ -354,7 +361,7 @@
     body.quiz-photo main { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
     body.quiz-photo .reponses button { padding: 10px 6px; font-size: .92rem; }
   }
-  @media (max-width: 899px) and (not ((orientation: landscape) and (max-height: 560px))) {
+  @media (max-width: 899px) and (not ((orientation: landscape) and (max-height: 560px) and (pointer: coarse))) {
     body.quiz-photo main { padding-top: 10px; }
     body.quiz-photo .quiz-haut { margin-bottom: 6px; }
     body.quiz-photo .barre { margin-bottom: 8px; }
@@ -652,6 +659,7 @@ function ecranJeuDuJour() {
 
   function valider() {
     repondu = true;
+    cadre.classList.add('repondu');
     const sFr = champFr.value.trim(), sLatin = champLatin.value.trim();
     const okFr = !!sFr && verifierEcrit('latin2fr', e, sFr) !== 'faux';
     const okLatin = !!sLatin && latinNorm(sLatin) === latinNorm(e.latin);
@@ -1297,7 +1305,17 @@ function fermerVisionneuse() {
 function credit(fichier) {
   const c = DONNEES.credits && DONNEES.credits[fichier];
   if (!c) return null;
-  return el('div', { class: 'credit', title: c.lien || '', text: '© ' + c.auteur + (c.licence ? ' · ' + c.licence : '') });
+  const texte = '© ' + c.auteur + (c.licence ? ' · ' + c.licence : '');
+  // Photo venant d'iNaturalist (ou autre site) : un petit badge à droite du crédit mène à l'observation.
+  if (c.lien && /^https:\/\//.test(c.lien)) {
+    const inat = /^https:\/\/([a-z]+\.)?inaturalist\.org\//.test(c.lien);
+    const a = el('a', { class: 'badge-lien' + (inat ? ' inat' : ''), href: c.lien, target: '_blank', rel: 'noopener',
+      title: inat ? 'Voir l’observation sur iNaturalist' : 'Voir la page d’origine',
+      html: inat ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10z" fill="currentColor"/><path d="M3 13l6-6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>iNaturalist' : 'source' });
+    a.addEventListener('click', ev => ev.stopPropagation());
+    return el('div', { class: 'credit avec-lien' }, el('span', { text: texte }), a);
+  }
+  return el('div', { class: 'credit', text: texte });
 }
 function enLatin(s) { return s.exo === 'fr2latin' || ((s.exo === 'photo' || s.exo === 'son') && s.langue === 'latin'); }
 
@@ -1356,7 +1374,7 @@ function choisirIntrus(e, liste) {
 let derniereHauteurPhoto = 0;
 function ajusterQuiz() {
   const img = app.querySelector('.question img'), liste = app.querySelector('.liste-complete');
-  if (document.body.classList.contains('quiz-photo') && matchMedia('(min-width: 900px), (orientation: landscape) and (max-height: 560px)').matches) return;   // ordinateur ou téléphone à l’horizontale : géré par la mise en page
+  if (document.body.classList.contains('quiz-photo') && matchMedia('(min-width: 900px), (orientation: landscape) and (max-height: 560px) and (pointer: coarse)').matches) return;   // ordinateur ou téléphone à l’horizontale : géré par la mise en page
   const trop = () => Math.ceil(app.getBoundingClientRect().bottom + window.scrollY - window.innerHeight);
   const reduire = (x, mini) => { const t = trop(); if (x && t > 0) x.style.maxHeight = Math.max(mini, x.offsetHeight - t) + 'px'; };
   for (const serre of [false, true]) {
@@ -1426,6 +1444,7 @@ function questionSuivante(s) {
   function corriger(juste, boutonClique, presque = false) {
     if (repondu) return;
     repondu = true;
+    if (cadre) cadre.classList.add('repondu');
     s.file.shift();
     if (juste) s.justes++; else s.erreurs.push(e);
     if (s.series) {
