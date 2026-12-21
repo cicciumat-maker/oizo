@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OIZO – Apprendre les oiseaux</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3a6b35">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OIZO">
+<script>
+  // Mode nuit : choix enregistré, sinon on suit le réglage du téléphone / ordinateur
+  (function () {
+    const choix = localStorage.getItem('oizo_theme');
+    const nuit = choix ? choix === 'nuit' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (nuit) document.documentElement.classList.add('nuit');
+  })();
+</script>
+<style>
+  :root {
+    --vert: #3a6b35; --vert-clair: #e8f0e6; --rouge: #b3402f; --rouge-clair: #f8e6e3;
+    --texte: #1f2a1e; --gris: #6b7468; --bord: #d9dfd6; --fond: #f7f8f5;
+    --surface: white; --vert-texte: #3a6b35; --rouge-texte: #b3402f; --voile-infos: rgba(255, 255, 255, .88);
+    --carte-region: #e3e8e0; --carte-survol: #c9d8c4; --carte-absente: #f1f1ef; --mini-region: #cdd6c9; --mini-trait: #a3b09e; --mini-inconnu: #e4e4e1; --mini-inconnu-trait: #c4c4bf;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fond); color: var(--texte); }
+  header { background: var(--vert); color: white; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+  header h1 { margin: 0; font-size: 1.3rem; letter-spacing: .5px; cursor: pointer; }
+  header span { opacity: .8; font-size: .9rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 24px; }
+  h2 { font-size: 1.2rem; margin: 8px 0 16px; }
+  h3 { font-size: 1rem; margin: 20px 0 8px; color: var(--gris); font-weight: 600; }
+  .carte { background: var(--surface); border: 1px solid var(--bord); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .petit { color: var(--gris); font-size: .9rem; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--bord); background: var(--surface); padding: 9px 14px; cursor: pointer; color: var(--texte); }
+  button:hover { border-color: var(--vert); }
+  button.principal { background: var(--vert); color: white; border-color: var(--vert); }
+  button.principal:hover { filter: brightness(1.1); }
+  button.lien { border: none; background: none; color: var(--gris); padding: 6px 8px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .boutons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .puces { display: flex; gap: 6px; flex-wrap: wrap; }
+  .puce { border-radius: 999px; padding: 6px 12px; font-size: .9rem; }
+  .puce.actif { background: var(--vert); color: white; border-color: var(--vert); }
+  .choix-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .option { text-align: left; padding: 14px; border-radius: 10px; }
+  .option.actif { border: 2px solid var(--vert); background: var(--vert-clair); padding: 13px; }
+  .option b { display: block; margin-bottom: 2px; }
+  input[type=text] { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--bord); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 8px 6px; border-bottom: 1px solid var(--bord); }
+  tr.coche { background: var(--vert-clair); }
+  .latin { font-style: italic; color: var(--gris); }
+  .quiz-haut { display: flex; justify-content: space-between; color: var(--gris); font-size: .9rem; margin-bottom: 10px; }
+  .barre { height: 6px; background: var(--bord); border-radius: 3px; overflow: hidden; margin-bottom: 18px; }
+  .barre div { height: 100%; background: var(--vert); transition: width .3s; }
+  .question { text-align: center; padding: 18px 10px; }
+  .question .consigne { color: var(--gris); font-size: .9rem; margin-bottom: 8px; }
+  .question .enonce { font-size: 1.6rem; font-weight: 600; }
+  .question .enonce.latin-q { font-style: italic; }
+  .question img { max-width: 100%; max-height: 380px; border-radius: 10px; display: block; }
+  .cadre-photo { position: relative; display: inline-block; max-width: 100%; }
+  /* bandeau juste / faux posé en bas de la photo */
+  .cadre-photo .retour { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; padding: 8px 12px; text-align: left;
+    font-size: .92rem; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+  .cadre-photo .retour.ok { background: rgba(232, 240, 230, .95); }
+  .cadre-photo .retour.ko { background: rgba(248, 230, 227, .95); }
+  .cadre-photo .retour .correction { margin-top: 2px; }
+  .cadre-photo .retour .compte { margin-top: 6px; }
+  .infos-photo { position: absolute; top: 8px; left: 8px; background: var(--voile-infos); border-radius: 8px;
+    padding: 5px 6px 4px; width: 74px; text-align: center; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  .mini-carte { display: block; width: 100%; }
+  .mini-carte path { fill: var(--mini-region); stroke: var(--mini-trait); stroke-width: 3; stroke-linejoin: round; }
+  .mini-carte .point { fill: #d2412c; stroke: white; stroke-width: 10; }
+  .mini-carte.inconnu path { fill: var(--mini-inconnu); stroke: var(--mini-inconnu-trait); }
+  .mini-carte text { font-size: 230px; font-weight: 700; fill: #9b9b95; }
+  .infos-texte { font-size: .68rem; line-height: 1.2; margin-top: 3px; color: var(--texte); font-weight: 600; }
+  .infos-texte.inconnu { color: var(--gris); font-weight: 400; font-style: italic; }
+  .credit { font-size: .75rem; color: var(--gris); margin-top: 6px; }
+  .cadre-photo .credit { position: absolute; top: 8px; right: 8px; margin: 0; padding: 2px 8px; border-radius: 6px;
+    background: rgba(0, 0, 0, .45); color: white; }
+  .reponses { display: grid; gap: 8px; }
+  .reponses.deux { grid-template-columns: 1fr 1fr; }
+  .reponses button { padding: 14px; font-size: 1rem; }
+  .liste-complete { max-height: 300px; overflow-y: auto; border: 1px solid var(--bord); border-radius: 10px; }
+  .liste-complete button { display: block; width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--bord); border-radius: 0; }
+  .liste-complete button:hover { background: var(--vert-clair); }
+  input.recherche { margin-bottom: 8px; }
+  .bon { background: var(--vert-clair) !important; border-color: var(--vert) !important; }
+  .faux { background: var(--rouge-clair) !important; border-color: var(--rouge) !important; }
+  .retour { border-radius: 10px; padding: 14px; margin-top: 14px; }
+  .retour.ok { background: var(--vert-clair); color: var(--vert-texte); }
+  .retour.ko { background: var(--rouge-clair); color: var(--rouge-texte); }
+  .retour .correction { color: var(--texte); margin-top: 6px; }
+  .bas { display: flex; justify-content: space-between; margin-top: 16px; gap: 8px; }
+  .score { font-size: 2.4rem; font-weight: 700; color: var(--vert); text-align: center; }
+  .vide { text-align: center; color: var(--gris); padding: 20px; }
+  /* --- passage automatique à la question suivante --- */
+  .compte { height: 3px; border-radius: 2px; background: currentColor; opacity: .35; margin-top: 10px; animation: decompte 2s linear forwards; }
+  @keyframes decompte { from { width: 100%; } to { width: 0; } }
+  td.medias { white-space: nowrap; text-align: right; font-size: .85rem; }
+  td.medias .media { margin-left: 8px; font-variant-numeric: tabular-nums; }
+  td.medias .media.zero { opacity: .35; }
+  /* --- carte des régions --- */
+  .carte-france { display: block; width: 100%; max-width: 360px; margin: 4px auto 6px; }
+  .carte-france path { fill: var(--carte-region); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; cursor: pointer; transition: fill .15s; }
+  .carte-france path:hover { fill: var(--carte-survol); }
+  .carte-france path.actif { fill: var(--vert); }
+  .carte-france path.actif:hover { fill: #2f5a2b; }
+  .carte-france path.absente { fill: var(--carte-absente); cursor: default; }
+  /* --- fenêtre de téléchargement hors ligne --- */
+  .voile { position: fixed; inset: 0; background: rgba(20, 30, 20, .45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .fenetre { background: var(--surface); border-radius: 16px; max-width: 440px; width: 100%; padding: 22px; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+  .fenetre h2 { margin: 0 0 4px; }
+  .poids { margin: 18px 0 10px; }
+  .poids .rangee { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; }
+  .poids .rangee .valeur { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .poids .rangee.ajout .valeur { color: var(--vert); }
+  .poids .rangee.retrait .valeur { color: var(--rouge); }
+  .poids .rangee.total { border-top: 2px solid var(--texte); margin-top: 4px; padding-top: 10px; font-size: 1.15rem; }
+  .poids .rangee.total .valeur { font-size: 1.4rem; }
+  .jauge { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--bord); margin: 6px 0 4px; }
+  .jauge .existant { background: #9aa596; }
+  .jauge .nouveau { background: var(--vert); }
+  .jauge .enleve { background: repeating-linear-gradient(45deg, var(--rouge-clair), var(--rouge-clair) 4px, #e9b8b0 4px, #e9b8b0 8px); }
+  .legende { display: flex; gap: 14px; font-size: .8rem; color: var(--gris); flex-wrap: wrap; }
+  .legende i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .choix-hl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .choix-hl .option { text-align: center; padding: 10px 6px; }
+  .choix-hl .option.actif { padding: 9px 5px; }
+  .note { background: var(--fond); border-radius: 8px; padding: 10px 12px; font-size: .88rem; color: var(--gris); margin-top: 12px; }
+  .badge { display: inline-block; font-size: .75rem; background: var(--vert-clair); color: var(--vert); border-radius: 999px; padding: 2px 8px; margin-left: 6px; font-weight: 600; vertical-align: 1px; }
+  /* --- écran Réviser : 3 grandes cases --- */
+  .exo-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .exo { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 18px 8px 14px; border-radius: 14px; }
+  .exo .icone { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px;
+    background: var(--vert-clair); color: var(--vert-texte); transition: background .15s, color .15s; }
+  .exo .icone svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .exo b { font-size: 1.05rem; }
+  .exo.actif { border: 2px solid var(--vert); background: var(--vert-clair); padding: 17px 7px 13px; }
+  .exo.actif .icone { background: var(--vert); color: white; }
+  .exo:disabled { opacity: .4; filter: grayscale(1); }
+  @media (max-width: 520px) { .exo { padding: 14px 4px 10px; } .exo.actif { padding: 13px 3px 9px; } .exo .icone { width: 46px; height: 46px; } .exo .petit { font-size: .78rem; } }
+  /* --- quiz sur petit écran : présentation compacte si ça ne tient pas --- */
+  body.quiz-serre main { padding-top: 12px; }
+  body.quiz-serre .barre { margin-bottom: 10px; }
+  body.quiz-serre .question { padding: 10px; }
+  body.quiz-serre .reponses.deux { grid-template-columns: 1fr 1fr; gap: 6px; }
+  body.quiz-serre .reponses button { padding: 10px 6px; font-size: .92rem; }
+  body.quiz-serre .zone-nsp { margin-top: 8px !important; }
+  body.quiz-serre .bas { margin-top: 8px; }
+  body.quiz-serre .retour { padding: 10px; margin-top: 8px; }
+  /* --- éditeur de liste --- */
+  .filtres-editeur { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .deroulants { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
+  .zone-mini-carte { flex: 0 1 230px; margin: 0 auto; }
+  .zone-mini-carte .carte-france { max-width: 210px; margin: 4px auto; }
+  .deroulant { position: relative; }
+  /* filtre « au moins N photos / sons » */
+  .filtre-medias { display: flex; gap: 8px; }
+  .filtre-medias label { flex: 1; min-width: 0; white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 10px;
+    border: 1px solid var(--bord); border-radius: 10px; background: var(--surface); font-size: .88rem; }
+  .filtre-medias label.actif { border-color: var(--vert); background: var(--vert-clair); color: var(--vert-texte); font-weight: 600; }
+  .filtre-medias input { width: 48px; padding: 4px 2px; text-align: center; font-size: .95rem; }
+  .deroulant summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    border: 1px solid var(--bord); border-radius: 8px; padding: 10px 12px; background: var(--surface); }
+  .deroulant summary::-webkit-details-marker { display: none; }
+  .deroulant summary::after { content: '▾'; color: var(--gris); }
+  .deroulant[open] summary::after { content: '▴'; }
+  .deroulant .resume { flex: 1; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .deroulant.actif summary { border-color: var(--vert); background: var(--vert-clair); }
+  .deroulant.actif .resume { font-weight: 600; color: var(--vert-texte); }
+  .deroulant .panneau { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface);
+    border: 1px solid var(--bord); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.15); padding: 6px; max-height: 280px; overflow-y: auto; }
+  .deroulant .recherche-menu { margin-bottom: 4px; padding: 8px 10px; font-size: .92rem; }
+  .deroulant label { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 6px; cursor: pointer; }
+  .deroulant label:hover { background: var(--vert-clair); }
+  .deroulant .panneau .lien { width: 100%; text-align: left; font-size: .88rem; }
+  input.recherche + .carte, h3 + input.recherche { margin-bottom: 8px; }
+  /* liste des espèces de l'éditeur : boîte qui défile, hauteur adaptée à l'écran (voir ajusterEditeur) */
+  .defile-especes { overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--bord); border-bottom: 1px solid var(--bord); }
+  .titre-filtres { display: flex; justify-content: flex-end; align-items: flex-end; min-height: 46px; padding-bottom: 4px; }
+  .info-filtres { flex: 1 1 100%; }
+  .bouton-info { display: block; width: 24px; height: 24px; padding: 0; border: none; color: var(--gris); }
+  .bouton-info svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .bouton-info svg .plein { fill: currentColor; stroke: none; }
+  .info-texte .exemple { color: var(--gris); }
+  .bouton-info:hover { color: var(--vert-texte); }
+  .info-texte { margin-top: 8px; font-size: .85rem; color: var(--texte); text-align: left; background: var(--fond); border-radius: 8px; padding: 10px 12px; }
+  .sans-info { margin-left: 8px; font-size: .72rem; color: var(--gris); border: 1px dashed var(--gris); border-radius: 999px; padding: 1px 7px; vertical-align: 1px; }
+  .ligne-sans-info { display: block; width: 100%; margin-top: 6px; text-align: center; font-size: .88rem; }
+  .ligne-nom { display: flex; gap: 6px; align-items: center; }
+  .ligne-nom input { flex: 1; min-width: 0; }
+  .ligne-nom button { white-space: nowrap; }
+  .petit-bouton { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: .9rem; font-weight: 600; border-radius: 8px; }
+  .petit-bouton svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .petit-bouton.vert { background: var(--vert-clair); color: var(--vert-texte); border-color: var(--vert); }
+  .petit-bouton.vert:hover { background: var(--vert); color: white; }
+  .petit-bouton.rouge { background: var(--rouge-clair); color: var(--rouge-texte); border-color: var(--rouge); }
+  .petit-bouton.rouge:hover, .petit-bouton.rouge.confirmer { background: var(--rouge); color: white; }
+  @media (max-width: 520px) { .ligne-nom { flex-wrap: wrap; } .ligne-nom input { flex-basis: 100%; } }
+  .effacer-filtres { font-size: .88rem; color: var(--rouge-texte); padding: 4px 6px; }
+  @media (min-width: 900px) {
+    body.page-editeur main { max-width: 1180px; }
+    .editeur-colonnes { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .col-gauche .filtres-editeur { flex-direction: column; align-items: stretch; }
+    .col-gauche .deroulants { flex: none; }
+    .col-gauche .zone-mini-carte { flex: none; width: 100%; }
+    .col-gauche .zone-mini-carte .carte-france { max-width: 190px; margin: 0 auto; }
+    /* un peu plus compact pour tenir dans l'écran */
+    body.page-editeur main { padding-top: 14px; }
+    body.page-editeur h2 { margin: 0 0 10px; }
+    body.page-editeur .carte { padding: 12px; }
+    .col-gauche .filtres-editeur { gap: 10px; }
+    .col-gauche .deroulants { gap: 6px; }
+    .col-gauche .deroulant summary { padding: 7px 10px; }
+    .col-gauche .zone-mini-carte .ligne .lien { padding: 2px 6px; }
+    .col-droite td { padding: 5px 6px; }
+    .col-droite h3 { margin: 12px 0 8px; }
+    .titre-filtres { min-height: 38px; }
+  }
+
+  /* --- mode nuit --- */
+  html.nuit {
+    color-scheme: dark;
+    --vert: #3f7a39; --vert-clair: #22341f; --rouge: #c25443; --rouge-clair: #3a2220;
+    --texte: #e4e8e1; --gris: #9ba596; --bord: #384036; --fond: #151915;
+    --surface: #1f251e; --vert-texte: #9fd096; --rouge-texte: #f0a395; --voile-infos: rgba(31, 37, 30, .9);
+    --carte-region: #3a4437; --carte-survol: #4d5c49; --carte-absente: #262c25; --mini-region: #56654f; --mini-trait: #7d8f76; --mini-inconnu: #3a3f38; --mini-inconnu-trait: #575d55;
+  }
+  html.nuit header { background: #1d3a1a; }
+  html.nuit .cadre-photo .retour.ok { background: rgba(34, 52, 31, .95); }
+  html.nuit .cadre-photo .retour.ko { background: rgba(58, 34, 32, .95); }
+  html.nuit .mini-carte text { fill: #8a9286; }
+  html.nuit .score { color: var(--vert-texte); }
+  html.nuit .badge { color: var(--vert-texte); }
+  html.nuit input[type=text] { background: var(--surface); color: var(--texte); }
+  html.nuit .voile { background: rgba(0, 0, 0, .6); }
+  #bouton-nuit { margin-left: auto; background: none; border: 1px solid rgba(255,255,255,.35); color: white; padding: 5px 10px; font-size: 1.05rem; line-height: 1; }
+  #bouton-nuit:hover { border-color: white; }
+  /* --- quiz photo : mise en page ordinateur --- */
+  .zone-infos, .consigne-cote, .nsp-bas { display: none; }
+  .infos-grand { display: flex; align-items: center; gap: 16px; }
+  .infos-grand .mini-carte { width: 150px; flex: none; }
+  .infos-date { font-size: 1.15rem; font-weight: 600; }
+  .infos-date.inconnu { color: var(--gris); font-weight: 400; font-style: italic; font-size: 1rem; }
+  @media (min-width: 900px) {
+    body.quiz-photo main { max-width: none; width: 100%; margin: 0; padding: 16px 20px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 20px; align-items: start; }
+    body.quiz-photo .zone-photo { grid-column: 1; grid-row: 1 / 4; margin: 0; padding: 0; overflow: hidden; background: #1c221b; border: none; }
+    body.quiz-photo .zone-photo > .consigne { display: none; }
+    body.quiz-photo .cadre-photo { display: block; width: 100%; }
+    body.quiz-photo .question img { width: 100%; height: auto; max-height: calc(100vh - 100px); object-fit: contain; border-radius: 0; }
+    body.quiz-photo .cadre-photo .infos-photo { display: none; }
+    body.quiz-photo .cadre-photo .retour { left: 50%; right: auto; transform: translateX(-50%); width: 90%; bottom: 12px; }
+    body.quiz-photo .zone-haut { grid-column: 2; grid-row: 1; }
+    body.quiz-photo .zone-infos { display: block; grid-column: 2; grid-row: 2; }
+    body.quiz-photo .zone-reponses { grid-column: 2; grid-row: 3; align-self: end; }
+    body.quiz-photo .zone-infos { margin-bottom: 12px; padding: 10px 16px; }
+    body.quiz-photo .infos-grand .mini-carte { width: 110px; }
+    body.quiz-photo .bas { margin-top: 10px; }
+    body.quiz-photo .consigne-cote { display: block; color: var(--gris); font-size: .95rem; margin-bottom: 10px; text-align: center; }
+    /* liste complète : la liste prend la hauteur qui reste à côté de la photo (et défile) */
+    body.quiz-photo .zone-reponses.avec-liste { align-self: stretch; contain: size; display: flex; flex-direction: column; }
+    body.quiz-photo .zone-reponses.avec-liste > div:has(.liste-complete) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    body.quiz-photo .liste-complete { flex: 0 1 auto; min-height: 0; max-height: none; }
+    body.quiz-photo .zone-reponses .zone-nsp { display: none; }
+    /* écrire le nom : la barre de saisie vient juste sous la carte */
+    body.quiz-photo .zone-reponses.avec-ecrit { align-self: start; }
+    body.quiz-photo .zone-reponses.avec-liste .bas { margin-top: auto; padding-top: 10px; }
+    body.quiz-photo .zone-reponses .bas { position: relative; align-items: center; }
+    body.quiz-photo .nsp-bas { display: inline-block; position: absolute; left: 50%; transform: translateX(-50%); }
+  }
+  header h1 { white-space: nowrap; }
+  @media (max-width: 520px) { header { padding: 12px 14px; gap: 10px; } header span { font-size: .78rem; line-height: 1.2; } }
+  @media (max-width: 520px) { .reponses.deux { grid-template-columns: 1fr; } .question .enonce { font-size: 1.3rem; } }
+</style>
+</head>
+<body>
+<header><h1 id="logo">🐦 OIZO</h1><span>Apprendre les oiseaux de France</span><button id="bouton-nuit" title="Mode nuit / mode jour"></button></header>
+<main id="app"></main>
+
+<script src="donnees.js"></script>
+<script>
+// =====================================================================
+//  OIZO – prototype. Tout fonctionne dans le navigateur, sans serveur.
+//  Les données viennent de donnees.js (généré depuis le tableau Excel).
+//  Les listes créées sont gardées dans le navigateur (localStorage).
+// =====================================================================
+
+const ESPECES = DONNEES.especes;
+// Contours simplifiés des 13 régions (source : france-geojson, données IGN / INSEE, Licence Ouverte)
+const CARTE_FRANCE = {"projection": {"cos": 0.688355, "minx": -3.513087, "miny": -51.088402, "echelle": 49.536514}, "w": 500, "h": 482, "regions": {"Île-de-France": "M262,100L264,98L268,100L269,99L271,100L278,99L279,98L282,99L282,103L285,107L287,106L288,108L289,107L289,110L292,111L293,111L290,115L292,116L291,120L295,122L292,125L292,127L290,127L291,128L290,129L290,134L278,135L277,138L278,140L274,145L270,147L269,145L266,147L259,147L258,146L260,143L258,140L257,140L256,137L255,138L253,136L252,138L249,136L248,138L241,139L241,133L240,133L240,130L238,131L236,130L235,126L232,124L233,123L231,123L229,120L228,118L229,116L223,101L229,100L232,92L234,95L238,95L245,93L251,96L253,94L262,100Z", "Centre-Val de Loire": "M272,177L274,181L272,187L276,190L277,199L279,202L279,210L277,213L275,212L268,217L267,215L263,220L262,219L263,225L261,226L254,227L252,231L245,232L241,230L236,231L235,230L234,230L233,233L231,231L230,233L229,232L227,233L226,231L222,235L220,232L216,234L214,233L215,231L213,230L213,227L205,223L205,221L206,218L198,207L198,204L193,202L195,205L185,206L184,200L182,199L181,200L180,199L180,197L177,196L176,194L177,188L180,184L182,172L188,174L186,172L188,171L189,172L195,169L194,167L199,162L200,161L200,158L203,156L201,149L203,149L203,146L205,146L201,143L202,142L200,137L206,133L206,129L207,127L203,124L202,120L204,118L212,116L212,114L219,115L221,114L220,112L224,110L224,107L225,106L229,116L228,118L229,120L231,123L233,123L232,124L235,126L236,130L238,131L240,130L240,133L241,133L241,139L248,138L249,136L252,138L253,136L255,138L256,137L257,140L260,142L259,145L258,146L259,147L266,147L269,145L270,147L274,145L277,146L281,154L277,158L277,164L271,165L271,167L275,171L274,173L276,174L271,175L272,177Z", "Bourgogne-Franche-Comté": "M298,215L296,215L297,216L295,217L295,218L292,220L291,217L288,218L286,217L283,218L278,215L277,213L279,210L279,202L277,199L276,190L272,187L274,181L271,176L276,174L274,173L275,171L271,167L271,165L277,164L277,158L281,154L277,146L274,145L278,140L277,138L278,135L289,135L289,133L291,135L293,135L298,140L296,144L298,144L299,146L302,145L302,146L304,148L306,152L305,154L307,153L307,156L314,157L316,155L318,156L317,154L319,156L320,157L321,155L330,154L329,153L330,152L337,153L337,155L340,156L339,157L340,158L341,157L344,162L342,164L344,166L343,168L346,167L346,169L349,170L351,169L353,174L355,173L357,173L358,169L363,169L364,168L365,169L368,169L368,163L370,162L370,160L372,161L376,156L376,154L377,156L380,153L383,152L384,155L387,156L391,155L393,156L395,158L399,156L407,162L407,162L408,164L413,166L414,169L413,172L414,173L416,173L417,176L417,178L412,178L413,180L409,184L410,185L413,184L415,185L414,186L411,188L411,190L404,197L402,201L400,203L396,204L393,206L394,208L393,212L394,213L382,224L384,225L381,229L382,230L376,238L369,239L369,237L367,235L363,239L361,239L360,236L357,235L357,233L355,232L355,230L352,229L351,227L346,228L342,227L337,243L335,243L336,240L334,239L335,238L333,237L332,239L329,237L328,239L324,237L324,241L320,244L318,242L317,243L314,242L310,243L309,242L307,241L307,237L310,236L310,229L306,228L305,226L302,225L301,222L298,215Z", "Normandie": "M136,86L137,84L142,84L146,86L160,87L166,89L171,89L178,83L186,82L178,81L176,78L181,68L194,61L212,57L221,51L224,51L224,52L232,59L235,66L232,69L234,70L232,71L234,77L233,78L235,79L232,83L235,90L235,91L232,90L229,100L224,100L225,106L223,107L224,110L220,112L221,114L217,115L212,114L212,116L204,118L202,120L203,124L207,127L206,129L206,133L204,135L201,136L201,139L202,142L200,144L196,140L192,141L191,138L187,136L187,132L184,129L180,130L176,134L172,134L172,131L169,130L169,127L167,125L165,126L165,128L157,128L152,131L151,129L149,130L150,131L148,131L145,128L141,127L140,129L133,126L131,127L127,130L123,129L120,122L124,122L127,121L121,117L119,111L121,107L119,100L120,92L118,93L116,87L112,85L110,77L111,75L111,73L111,71L108,70L108,68L119,71L122,71L126,69L131,69L132,73L130,75L129,77L134,83L134,85L136,86Z", "Hauts-de-France": "M312,83L312,86L308,83L306,83L305,85L298,88L299,93L302,95L302,96L298,96L298,99L296,102L298,101L299,103L292,111L289,110L289,107L288,108L287,106L285,107L282,103L283,100L281,98L279,98L278,99L275,100L269,99L268,100L264,98L262,100L259,98L258,97L253,94L251,96L245,93L238,95L234,95L232,90L235,91L235,90L232,83L235,79L233,78L234,77L232,71L234,70L232,69L235,66L231,58L224,52L224,51L221,51L224,48L226,44L227,43L228,45L231,45L226,40L227,37L230,36L227,34L228,27L229,27L228,26L227,19L229,16L228,11L235,7L261,0L264,7L262,8L264,14L267,14L270,18L273,20L274,17L277,16L282,15L285,19L285,21L286,28L289,30L292,27L294,28L293,29L297,29L299,31L299,36L301,39L302,37L307,38L311,36L315,40L318,41L315,47L317,47L318,50L315,53L315,55L318,56L318,58L319,59L317,65L319,66L314,72L311,73L313,75L313,77L312,78L312,83Z", "Grand Est": "M318,56L328,57L333,54L334,51L336,47L340,46L337,55L341,58L340,64L344,64L348,66L350,69L354,69L356,71L355,73L356,72L359,74L361,79L371,76L374,79L378,79L378,81L387,78L391,81L395,81L398,83L397,84L399,84L398,86L402,93L403,92L404,95L407,96L408,95L407,93L411,92L414,94L415,98L416,96L422,98L425,96L425,95L428,94L430,95L431,99L434,101L438,101L440,100L442,102L445,101L450,104L455,105L452,109L450,113L446,116L440,124L440,127L438,133L438,136L432,147L432,151L434,154L432,159L431,166L430,168L433,173L430,176L431,177L429,179L428,178L427,180L421,182L419,181L419,178L417,178L416,173L414,173L413,172L414,169L413,166L408,164L407,162L407,162L399,156L395,158L393,156L391,155L386,156L384,155L383,152L380,153L377,156L376,154L372,161L370,160L370,162L368,163L368,169L365,169L364,168L363,169L358,169L357,173L355,173L353,174L351,169L349,170L346,169L346,167L343,168L344,166L342,164L344,162L341,157L340,158L339,157L340,156L337,155L337,153L330,152L329,153L330,154L321,155L320,157L319,156L317,154L318,156L316,155L314,157L313,156L312,157L309,156L307,156L307,153L305,154L306,152L304,148L302,146L302,145L299,146L298,144L296,144L298,142L297,140L293,135L291,135L290,129L291,128L290,127L292,127L292,125L295,122L291,120L292,116L290,115L291,114L291,113L293,112L294,108L299,103L298,101L296,102L298,99L298,96L302,96L302,95L299,93L298,88L305,85L306,83L308,83L312,86L312,78L313,77L313,75L311,73L314,72L319,66L317,65L319,59L318,58L318,56Z", "Pays de la Loire": "M90,180L91,179L92,180L95,180L97,177L97,178L99,177L101,178L101,177L102,176L103,170L110,168L118,167L119,165L124,163L124,161L132,164L135,155L139,153L136,140L138,137L137,132L138,127L140,129L141,127L145,128L148,131L150,131L149,130L151,129L152,131L157,128L165,128L166,125L169,127L169,130L172,131L172,134L176,134L180,130L184,129L187,132L188,137L191,138L192,141L196,140L199,143L205,146L203,146L203,149L201,149L203,156L200,158L200,161L194,167L195,169L189,172L188,171L186,172L188,174L182,172L180,184L177,188L176,194L174,195L173,198L171,198L171,199L168,199L169,198L168,197L160,199L157,198L155,199L155,202L153,203L147,202L144,204L146,206L146,208L150,211L149,214L153,221L152,231L153,233L153,232L156,233L149,237L145,235L145,236L142,237L141,236L142,234L141,234L136,237L133,236L133,239L128,235L124,235L123,232L119,232L112,228L111,222L101,212L101,208L106,201L104,198L98,196L100,194L99,189L96,191L93,189L91,190L88,188L89,186L87,184L90,181L90,180ZM95,217L94,218L92,216L95,217ZM99,205L96,203L96,201L98,202L98,204L101,206L100,207L99,205Z", "Bretagne": "M49,120L52,120L53,116L52,114L54,112L57,113L64,110L65,112L69,110L69,112L71,112L70,114L74,116L74,117L78,121L78,124L81,125L82,128L89,123L90,121L92,121L95,120L96,120L94,122L97,121L100,124L100,123L102,123L101,122L103,121L108,126L105,121L110,118L111,119L110,121L111,122L120,122L123,129L125,130L128,130L131,127L133,126L138,128L138,137L136,140L139,153L135,155L132,164L124,161L124,163L119,165L118,167L110,168L105,169L103,171L102,176L101,177L101,178L99,177L97,178L97,177L94,180L91,179L89,181L89,178L91,178L90,177L84,176L83,178L79,178L75,176L75,175L76,176L78,175L80,176L81,174L80,171L77,172L75,174L74,173L72,174L71,174L68,174L69,179L67,179L67,174L65,171L65,169L67,168L66,166L64,171L60,166L56,168L54,165L54,160L53,165L47,163L44,164L43,163L38,158L38,160L32,160L32,159L31,163L25,163L26,160L23,155L19,152L14,152L13,150L25,148L27,149L28,146L27,143L22,141L19,145L19,141L17,140L19,136L19,139L30,138L25,136L23,137L24,134L23,133L17,136L14,135L11,137L11,133L13,125L17,124L19,122L23,122L26,119L30,121L31,119L36,119L38,117L39,121L41,120L43,122L43,119L44,118L49,119L49,120ZM0,131L0,130L2,130L0,131ZM57,172L54,171L57,171L57,172ZM65,184L70,187L68,188L66,188L63,187L63,184L65,184Z", "Nouvelle-Aquitaine": "M222,235L226,231L227,233L229,232L230,233L231,231L233,233L234,230L235,230L236,231L241,230L245,232L252,231L253,236L255,237L256,236L257,238L259,238L261,243L261,248L263,253L259,259L255,261L260,267L260,270L259,270L258,272L260,274L259,281L260,283L254,282L254,285L249,291L249,294L248,298L245,299L247,302L240,304L239,303L235,305L229,300L227,299L222,301L223,308L220,309L221,311L218,312L219,314L213,318L213,319L211,323L208,324L210,332L207,333L205,332L204,336L206,338L205,341L203,342L204,345L201,344L201,345L197,350L194,347L190,348L187,351L184,351L182,350L180,352L179,351L177,352L176,356L173,355L174,353L173,352L172,354L168,354L166,356L167,357L167,361L166,361L167,364L166,365L165,370L166,370L166,372L171,372L173,375L172,379L173,380L173,379L174,380L174,382L175,384L172,386L173,387L172,390L172,392L170,392L168,395L167,399L165,399L164,400L163,409L161,411L157,409L155,412L151,406L149,406L148,402L142,403L136,400L131,398L129,397L130,395L128,396L128,399L125,398L124,396L126,394L127,388L123,386L119,388L119,386L115,386L113,382L119,379L124,370L129,345L131,324L133,319L134,318L139,319L134,313L131,320L135,276L137,274L138,274L139,276L145,283L151,298L153,301L154,300L151,295L149,283L147,279L140,271L132,267L132,263L135,262L135,259L136,258L138,255L137,253L138,252L136,246L132,244L133,241L136,239L136,237L142,234L141,236L142,237L145,236L145,235L149,237L156,233L153,232L153,233L152,231L153,221L149,214L150,211L146,208L146,206L144,204L147,202L153,203L155,202L155,199L157,198L160,199L168,197L169,198L168,199L170,200L171,198L173,198L175,194L177,196L180,197L180,199L181,200L182,199L184,200L185,206L195,205L193,202L198,204L198,207L206,218L205,221L205,223L213,227L213,230L215,231L214,233L218,234L220,232L222,235ZM124,242L125,241L125,242L130,243L131,245L128,244L124,242L122,242L121,240L123,240L124,241L122,241L124,242ZM131,260L127,254L126,250L129,253L131,253L134,258L132,262L131,260Z", "Occitanie": "M235,422L233,421L233,420L227,418L224,418L224,420L223,420L220,415L214,415L212,412L207,410L206,411L198,408L196,409L196,411L197,416L189,416L186,414L184,417L183,415L180,414L174,416L172,416L169,411L168,411L163,408L163,405L164,404L164,400L165,399L167,399L168,395L170,392L172,392L172,390L173,387L172,386L175,384L174,382L174,380L173,379L173,380L172,379L173,375L171,372L166,372L166,370L165,370L166,365L167,364L166,361L167,361L167,357L166,356L168,354L172,354L173,352L174,353L173,355L176,356L177,352L179,351L180,352L182,350L184,351L187,351L190,348L194,347L197,350L201,345L201,344L204,345L203,342L205,341L206,338L204,336L205,332L207,333L210,332L208,324L211,323L213,319L213,318L219,314L218,312L221,311L220,309L223,308L222,301L225,300L227,299L230,300L235,305L239,303L240,304L244,303L246,306L245,308L248,311L248,320L249,321L250,319L253,318L255,319L259,319L261,315L263,309L267,305L269,306L269,309L272,308L276,319L280,307L281,306L283,308L284,307L285,305L286,305L289,303L290,304L293,311L296,310L297,308L298,308L299,310L302,310L305,313L307,321L313,331L312,335L315,334L319,338L320,336L324,334L324,337L326,336L326,334L332,337L335,342L335,346L337,348L339,352L332,358L333,359L331,365L332,366L327,366L325,370L327,371L326,372L319,376L318,378L315,376L315,374L314,373L311,373L301,381L299,381L294,387L291,386L288,387L282,392L278,403L278,417L278,423L281,425L282,429L279,429L278,427L275,426L274,428L271,427L269,429L265,430L265,433L262,432L261,434L251,428L248,429L245,432L243,433L242,432L240,428L233,426L233,423L235,422ZM171,389L169,387L170,385L171,388L171,389ZM171,383L171,382L172,383L171,385L170,385L171,383Z", "Auvergne-Rhône-Alpes": "M337,243L342,227L346,228L351,227L352,229L355,230L355,232L357,233L357,235L360,236L361,239L363,239L367,235L369,237L369,239L373,239L381,231L382,232L384,234L382,238L383,240L378,241L377,246L383,245L388,241L389,239L388,240L387,238L389,234L392,235L396,232L406,233L405,236L408,238L406,245L409,246L408,249L411,250L414,256L411,260L407,260L406,266L410,270L413,270L413,277L419,281L417,285L417,289L415,291L412,291L411,293L409,293L409,295L408,295L405,294L400,296L398,296L396,296L395,299L394,299L391,298L390,296L388,295L386,301L390,302L391,309L383,308L381,311L380,310L377,311L378,312L373,314L371,319L366,319L365,324L367,326L365,328L361,327L360,329L362,329L359,330L359,333L361,334L366,335L366,337L368,337L367,343L368,344L364,342L364,343L363,345L360,345L359,344L358,343L357,341L350,340L350,336L348,337L347,336L339,340L338,336L336,335L333,335L333,338L328,334L326,334L325,337L324,337L324,334L320,336L319,338L315,334L312,335L313,331L307,321L305,313L302,310L299,310L298,308L297,308L296,310L293,311L290,304L289,303L286,305L285,305L284,307L283,308L281,306L280,307L276,319L272,308L269,309L269,306L267,305L263,309L261,315L259,319L255,319L253,318L250,319L249,321L248,320L248,311L245,308L246,306L244,303L247,302L245,299L248,298L249,294L249,291L254,285L254,282L260,283L259,281L260,274L258,272L259,270L260,270L260,267L255,261L259,259L263,253L261,248L261,243L259,238L257,238L256,236L255,237L253,236L252,230L255,226L261,226L263,225L262,219L263,220L267,215L268,217L275,212L277,213L278,215L283,218L286,217L288,218L291,217L292,220L295,218L295,217L297,216L296,215L298,215L301,222L302,225L305,226L306,228L310,229L310,236L307,237L307,241L311,244L314,242L317,243L318,242L320,244L324,241L324,237L328,239L329,237L332,239L333,237L335,238L334,239L336,240L335,243L337,243Z", "Provence-Alpes-Côte d'Azur": "M411,319L410,323L408,325L411,329L409,330L409,333L412,337L413,339L418,341L422,344L424,344L425,345L436,343L435,345L437,348L435,352L430,358L431,362L429,363L423,367L421,367L420,369L418,368L417,373L412,374L409,379L404,381L403,384L399,387L402,387L400,393L398,391L396,393L392,393L391,394L391,396L386,395L384,396L384,399L383,399L383,397L380,397L376,395L376,396L373,398L372,395L368,394L367,391L365,393L363,390L356,390L357,389L356,383L352,384L346,384L343,380L342,379L340,381L340,383L339,384L330,383L329,381L330,379L328,378L318,378L319,376L324,373L327,371L325,370L327,366L332,366L331,365L333,359L332,358L339,352L337,348L335,346L335,342L333,339L333,335L338,336L339,340L347,336L348,337L350,336L350,340L357,341L358,343L359,344L360,345L363,345L364,343L364,342L368,344L367,343L368,337L366,337L366,335L361,334L359,333L359,330L362,329L360,329L361,327L365,328L367,326L365,324L366,319L371,319L373,314L378,312L377,311L378,311L380,310L381,311L383,308L391,309L390,302L386,301L388,295L390,296L391,298L394,299L395,299L396,296L400,296L402,301L404,301L404,306L408,309L410,308L413,310L413,312L415,317L412,317L411,319ZM392,401L392,400L393,400L392,401ZM387,400L386,401L384,401L387,400ZM341,333L342,331L344,330L346,332L345,333L344,336L341,336L341,333Z", "Corse": "M495,457L494,467L491,470L491,471L492,470L493,470L489,478L489,480L488,482L487,482L484,480L484,478L477,475L473,470L474,469L476,468L478,466L470,463L472,461L471,460L473,460L474,456L473,454L468,455L467,453L472,448L471,445L469,444L467,442L466,438L470,436L468,435L468,433L466,433L468,430L469,430L470,425L473,422L474,423L474,421L477,419L481,418L485,414L488,414L491,417L493,414L492,409L493,403L493,401L495,400L497,401L498,411L496,417L499,422L500,440L500,445L495,452L495,457Z"}};
+const parId = Object.fromEntries(ESPECES.map(e => [e.id, e]));
+const app = document.getElementById('app');
+
+// ---------- petits outils ----------
+function el(tag, attrs = {}, ...enfants) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'onclick') n.addEventListener('click', v);
+    else if (k === 'oninput') n.addEventListener('input', v);
+    else if (k === 'text') n.textContent = v;
+    else if (k === 'html') n.innerHTML = v;   // uniquement pour nos propres dessins (ICONES)
+    else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  for (const e of enfants.flat()) if (e != null) n.append(e);
+  return n;
+}
+let minuteurQuiz = null;
+function vider() { clearTimeout(minuteurQuiz); document.body.classList.remove('quiz-photo', 'quiz-serre', 'page-editeur'); app.replaceChildren(); window.scrollTo(0, 0); }
+function melanger(t) { t = [...t]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; }
+function hasard(t) { return t[Math.floor(Math.random() * t.length)]; }
+// Comparaison tolérante : sans accents, sans majuscules, tirets et apostrophes ignorés
+function normaliser(s) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/œ/g, 'oe').replace(/[-'’_]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+const triFr = (a, b) => a.fr.localeCompare(b.fr, 'fr');
+
+// ---------- listes enregistrées ----------
+function chargerListes() {
+  let l; try { l = JSON.parse(localStorage.getItem('oizo_listes')) || []; } catch { l = []; }
+  let change = false;
+  for (const x of l) if (!x.id) { x.id = 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); change = true; }
+  if (change) sauverListes(l);
+  return l;
+}
+function sauverListes(l) { localStorage.setItem('oizo_listes', JSON.stringify(l)); }
+
+// Filtre : dans une même catégorie on prend "l'un OU l'autre", entre catégories "ET"
+function appliquerFiltres(f) {
+  return ESPECES.filter(e =>
+    (!(f.ordres || []).length || f.ordres.includes(e.ordre)) &&
+    (!f.groupes.length || f.groupes.includes(e.groupe)) &&
+    (!f.regions.length || f.regions.some(r => e.regions.includes(r))) &&
+    (!f.habitats.length || f.habitats.some(h => e.habitats.includes(h))));
+}
+function especesDeListe(liste) {
+  if (liste.type === 'criteres') return appliquerFiltres(liste.filtres).sort(triFr);
+  return liste.ids.map(id => parId[id]).filter(Boolean).sort(triFr);
+}
+function decrireFiltres(f) {
+  const p = [];
+  if (f.groupes.length) p.push(f.groupes.join(', '));
+  if (f.regions.length) p.push(f.regions.join(', '));
+  if (f.habitats.length) p.push(f.habitats.join(', '));
+  return p.length ? p.join(' · ') : 'aucun filtre';
+}
+
+// =====================================================================
+//  ÉCRAN 1 : ACCUEIL
+// =====================================================================
+const listeToutes = () => ({ id: 'toutes', nom: 'Toutes les espèces', type: 'criteres', filtres: { groupes: [], regions: [], habitats: [] }, fixe: true });
+
+// =====================================================================
+//  RETOUR EN ARRIÈRE (bouton ou geste « retour » du téléphone / navigateur)
+//  Chaque écran est noté dans l'historique du navigateur. Pendant un quiz,
+//  le retour est bloqué pour ne pas perdre la série en cours par erreur.
+// =====================================================================
+const PROFONDEUR = { accueil: 0, editeur: 1, config: 1, quiz: 2 };
+let depuisHistorique = false, enQuiz = false;
+function noterEcran(etat) {
+  if (depuisHistorique) return;
+  etat.profondeur = PROFONDEUR[etat.ecran];
+  if (!history.state) history.replaceState({ ecran: 'accueil', profondeur: 0 }, '');
+  const avant = history.state.profondeur;
+  enQuiz = etat.ecran === 'quiz';
+  if (etat.profondeur > avant) history.pushState(etat, '');
+  else if (etat.profondeur === avant) history.replaceState(etat, '');
+  else history.go(etat.profondeur - avant);   // on revient dans l'historique au lieu de l'allonger
+}
+function revenir() { if (history.state && history.state.profondeur > 0) history.back(); else ecranAccueil(); }
+window.addEventListener('popstate', ev => {
+  if (enQuiz) { history.pushState({ ecran: 'quiz', profondeur: 2 }, ''); return; }   // retour bloqué pendant un quiz
+  const etat = ev.state || { ecran: 'accueil' };
+  depuisHistorique = true;
+  try {
+    const listes = chargerListes();
+    const liste = etat.id === 'toutes' ? listeToutes() : listes.find(l => l.id === etat.id);
+    if (etat.ecran === 'editeur' && (etat.index == null || listes[etat.index])) ecranEditeur(etat.index);
+    else if (etat.ecran === 'config' && liste) ecranConfig(liste);
+    else ecranAccueil();
+  } finally { depuisHistorique = false; }
+});
+// iPhone : une fois le site installé sur l'écran d'accueil, iOS n'a plus de geste « retour ».
+// On le recrée : glisser le doigt depuis le bord gauche de l'écran vers la droite.
+if (navigator.standalone) {
+  let depart = null;
+  document.addEventListener('touchstart', ev => { const t = ev.touches[0]; depart = t.clientX < 25 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+  document.addEventListener('touchend', ev => {
+    if (!depart) return;
+    const t = ev.changedTouches[0];
+    if (t.clientX - depart.x > 80 && Math.abs(t.clientY - depart.y) < 60) history.back();
+    depart = null;
+  }, { passive: true });
+}
+
+function ecranAccueil() {
+  noterEcran({ ecran: 'accueil' });
+  vider();
+  const listes = chargerListes();
+  app.append(el('h2', { text: 'Mes listes' }));
+
+  const toutes = listeToutes();
+  for (const [i, l] of [[-1, toutes], ...listes.map((l, i) => [i, l])]) {
+    const nb = especesDeListe(l).length;
+    const info = l.fixe ? `${nb} espèces` :
+      `${nb} espèces`;
+    const hl = etatHorsLigne(l);
+    app.append(el('div', { class: 'carte ligne' },
+      el('div', {}, el('b', { text: l.nom }), hl.telechargee ? el('span', { class: 'badge', text: '✓ Hors ligne' }) : null,
+        el('div', { class: 'petit', text: info })),
+      el('div', { class: 'boutons' },
+        // Listes créées : « Supprimer » est dans la page Modifier
+        l.fixe ? null : el('button', { class: 'lien', text: 'Modifier', onclick: () => ecranEditeur(i) }),
+        el('button', { class: 'lien', text: !hl.telechargee ? '⬇ Hors ligne' : hl.manquants.length ? '⬇ Mettre à jour' : 'Gérer',
+          title: 'Télécharger cette liste pour l’utiliser sans réseau', onclick: () => fenetreHorsLigne(l) }),
+        el('button', { class: 'principal', text: 'Réviser', disabled: nb === 0 ? '' : false, onclick: () => ecranConfig(l) }))));
+  }
+  app.append(el('button', { text: '+ Créer une liste', onclick: () => ecranEditeur(null) }));
+}
+
+// =====================================================================
+//  ÉCRAN 2 : ÉDITEUR DE LISTE
+// =====================================================================
+function ecranEditeur(index) {
+  noterEcran({ ecran: 'editeur', index });
+  vider();
+  const listes = chargerListes();
+  const existante = index != null ? listes[index] : null;
+  // Une liste = les espèces cochées. Les filtres (groupe, habitat, région) et la
+  // recherche servent seulement à trouver les espèces plus vite.
+  const etat = {
+    nom: existante ? existante.nom : '',
+    filtres: { ordres: [], groupes: [], regions: [], habitats: [] },
+    minPhotos: 0, minSons: 0,
+    recherche: '',
+    voirSansInfo: false,
+    ids: new Set(existante ? especesDeListe(existante).map(e => e.id) : []),
+  };
+
+  app.append(el('h2', { text: existante ? 'Modifier la liste' : 'Nouvelle liste' }));
+  const champNom = el('input', { type: 'text', placeholder: 'Nom de la liste (ex. Mésanges de Bourgogne)', value: etat.nom,
+    oninput: e => etat.nom = e.target.value });
+  if (!existante) app.append(champNom);
+  else {
+    // Liste déjà créée : bouton « Supprimer » à côté du nom
+    let confirmer = false;
+    const icoPoubelle = '<svg viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10.3 10.5v6M13.7 10.5v6"/></svg>';
+    const boutonSupprimer = el('button', { class: 'petit-bouton rouge', html: icoPoubelle + '<span>Supprimer</span>', onclick: async () => {
+      if (!confirmer) { confirmer = true; boutonSupprimer.querySelector('span').textContent = 'Confirmer ?'; boutonSupprimer.classList.add('confirmer'); return; }
+      await retirerHorsLigne(existante);
+      listes.splice(index, 1); sauverListes(listes); ecranAccueil();
+    } });
+    app.append(el('div', { class: 'ligne-nom' }, champNom, boutonSupprimer));
+  }
+
+  // --- Filtres : 2 menus déroulants + petite carte ---
+  const groupes = [...new Set(ESPECES.map(e => e.groupe))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const ordres = [...new Set(ESPECES.map(e => e.ordre).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const zoneCarte = el('div', { class: 'zone-mini-carte' });
+  const champsMedias = [];   // champs « au moins N photos / sons »
+  // Familles proposées : seulement celles des ordres choisis (toutes si aucun ordre choisi)
+  const famillesDispo = () => {
+    const o = etat.filtres.ordres;
+    return new Set(ESPECES.filter(e => !o.length || o.includes(e.ordre)).map(e => e.groupe));
+  };
+  const menuFamille = deroulant('Famille', groupes, 'groupes', famillesDispo);
+  // Sur ordinateur : « Trouver des espèces » à gauche, la liste à droite
+  document.body.classList.add('page-editeur');
+  const colGauche = el('div', { class: 'col-gauche' }), colDroite = el('div', { class: 'col-droite' });
+  app.append(el('div', { class: 'editeur-colonnes' }, colGauche, colDroite));
+  const menus = [deroulant('Ordre', ordres, 'ordres'), menuFamille, deroulant('Habitat', DONNEES.habitats, 'habitats')];
+  // Bouton pour enlever d'un coup tous les filtres (menus, régions et recherche)
+  const boutonEffacer = el('button', { class: 'lien effacer-filtres', text: '✕ Enlever les filtres', onclick: () => {
+    menus.forEach(m => m.effacer());
+    etat.filtres.regions = [];
+    etat.recherche = ''; champRecherche.value = '';
+    etat.minPhotos = etat.minSons = 0; champsMedias.forEach(c => { c.value = 0; c.label.majActif(); });
+    dessinerCarte(); majEspeces();
+  } });
+  colGauche.append(el('div', { class: 'titre-filtres' }, boutonEffacer),
+    el('div', { class: 'carte filtres-editeur' },
+      el('div', { class: 'deroulants' }, menus, filtreMedias()),
+      zoneCarte,
+      infoFiltres()));
+
+  // --- Recherche + espèces ---
+  const champRecherche = el('input', { type: 'text', class: 'recherche', placeholder: '🔍 Rechercher une espèce (nom français ou latin)…', autocomplete: 'off',
+    oninput: e => { etat.recherche = e.target.value; majEspeces(); } });
+  const titreEspeces = el('h3');
+  const zoneEspeces = el('div', { class: 'carte' });
+  const defile = el('div', { class: 'defile-especes' });
+  colDroite.append(titreEspeces, champRecherche, zoneEspeces);
+
+  const message = el('div');
+  app.append(message,
+    el('div', { class: 'bas' },
+      el('button', { class: 'lien', text: '← Annuler', onclick: revenir }),
+      el('button', { class: 'principal', text: 'Enregistrer la liste', onclick: enregistrer })));
+
+  // « Au moins N photos » / « au moins N sons »
+  function filtreMedias() {
+    const champ = (cle, icone, titre) => {
+      const c = el('input', { type: 'number', min: '0', step: '1', value: '0', title: titre, inputmode: 'numeric' });
+      const l = el('label', { title: titre }, el('span', { text: `Au moins` }), c, el('span', { text: icone }));
+      c.addEventListener('input', () => {
+        etat[cle] = Math.max(0, parseInt(c.value, 10) || 0);
+        l.classList.toggle('actif', etat[cle] > 0); majEspeces();
+      });
+      c.addEventListener('focus', () => c.select());
+      l.majActif = () => l.classList.toggle('actif', etat[cle] > 0);
+      champsMedias.push(c); c.label = l;
+      return l;
+    };
+    return el('div', { class: 'filtre-medias' },
+      champ('minPhotos', '📷', 'Au moins ce nombre de photos'), champ('minSons', '🔊', 'Au moins ce nombre de sons'));
+  }
+
+  // Petit « i » : explique comment les filtres se combinent
+  function infoFiltres() {
+    const texte = el('div', { class: 'info-texte', style: 'display:none' },
+      el('div', {}, el('b', { text: 'Dans un même filtre, les choix s’additionnent. ' }),
+        'Avec 2 régions cochées, tu obtiens les espèces de l’une ou de l’autre.'),
+      el('div', { style: 'margin-top:6px' }, el('b', { text: 'Entre filtres différents, les choix se combinent. ' }),
+        'Hibou + Bretagne donne les hiboux de Bretagne.'));
+    const bouton = el('button', { class: 'lien bouton-info', title: 'Comment fonctionnent les filtres ?',
+      html: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><circle class="plein" cx="12" cy="7.4" r="1.4"/><path d="M12 11v6.5"/></svg>',
+      onclick: () => { texte.style.display = texte.style.display === 'none' ? '' : 'none'; } });
+    return el('div', { class: 'info-filtres' }, bouton, texte);
+  }
+
+  // Menu déroulant à cases à cocher (on peut en cocher plusieurs)
+  function deroulant(titre, valeurs, cle, dispo = null) {
+    const resume = el('span', { class: 'resume' });
+    const majResume = () => {
+      const t = etat.filtres[cle];
+      resume.textContent = !t.length ? 'tous' : t.length <= 2 ? t.join(', ') : `${t.length} choisis`;
+      bloc.classList.toggle('actif', t.length > 0);
+    };
+    // petite barre de recherche en haut du menu
+    const cherche = el('input', { type: 'text', class: 'recherche-menu', placeholder: '🔍 Rechercher…', autocomplete: 'off' });
+    const lignes = valeurs.map(v => {
+      const c = el('input', { type: 'checkbox' });
+      c.addEventListener('change', () => {
+        const t = etat.filtres[cle];
+        c.checked ? t.push(v) : t.splice(t.indexOf(v), 1);
+        majResume();
+        if (cle === 'ordres') menuFamille.majDispo();
+        majEspeces();
+      });
+      const l = el('label', {}, c, ' ' + v);
+      l.dataset.cherche = ' ' + normaliser(v);
+      l.valeur = v; l.caseACocher = c;
+      return l;
+    });
+    const aucun = el('div', { class: 'petit', style: 'display:none;padding:8px', text: 'Aucun résultat' });
+    const filtrerLignes = () => {
+      const mots = normaliser(cherche.value).split(' ').filter(Boolean);
+      const ok = dispo ? dispo() : null;
+      let n = 0;
+      lignes.forEach(l => {
+        const visible = (!ok || ok.has(l.valeur)) && mots.every(m => l.dataset.cherche.includes(m));
+        l.style.display = visible ? '' : 'none'; if (visible) n++;
+      });
+      aucun.style.display = n ? 'none' : '';
+    };
+    cherche.addEventListener('input', filtrerLignes);
+    const bloc = el('details', { class: 'deroulant' },
+      el('summary', {}, el('span', { class: 'petit', text: titre }), resume),
+      el('div', { class: 'panneau' },
+        cherche, lignes, aucun,
+        el('button', { class: 'lien', text: 'Tout effacer', onclick: () => {
+          etat.filtres[cle] = []; bloc.querySelectorAll('input').forEach(x => x.checked = false); majResume();
+          if (cle === 'ordres') menuFamille.majDispo();
+          majEspeces(); } })));
+    bloc.effacer = () => { etat.filtres[cle] = []; lignes.forEach(l => l.caseACocher.checked = false); bloc.open = false; filtrerLignes(); majResume(); };
+    // Appelé quand les choix possibles changent (ex. familles après un choix d'ordre) :
+    // on décoche ce qui n'est plus proposé
+    bloc.majDispo = () => {
+      const ok = dispo();
+      etat.filtres[cle] = etat.filtres[cle].filter(v => ok.has(v));
+      lignes.forEach(l => { if (!ok.has(l.valeur)) l.caseACocher.checked = false; });
+      filtrerLignes(); majResume();
+    };
+    // à l'ouverture : la recherche est vidée et prête à taper
+    bloc.addEventListener('toggle', () => {
+      if (!bloc.open) return;
+      cherche.value = ''; filtrerLignes();
+      setTimeout(() => cherche.focus(), 0);
+    });
+    majResume();
+    return bloc;
+  }
+  // Fermer les menus quand on clique ailleurs
+  const fermer = ev => {
+    if (!app.contains(zoneCarte)) return document.removeEventListener('click', fermer);
+    app.querySelectorAll('details.deroulant[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; });
+  };
+  document.addEventListener('click', fermer);
+
+  // Petite carte de France : un clic sur une région la sélectionne / désélectionne
+  function dessinerCarte() {
+    const choisies = etat.filtres.regions;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `-5 -5 ${CARTE_FRANCE.w + 10} ${CARTE_FRANCE.h + 10}`);
+    svg.setAttribute('class', 'carte-france');
+    for (const [nom, d] of Object.entries(CARTE_FRANCE.regions)) {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      const existe = DONNEES.regions.includes(nom);
+      path.setAttribute('class', !existe ? 'absente' : choisies.includes(nom) ? 'actif' : '');
+      const titre = document.createElementNS(NS, 'title'); titre.textContent = nom; path.append(titre);
+      if (existe) path.addEventListener('click', () => {
+        choisies.includes(nom) ? choisies.splice(choisies.indexOf(nom), 1) : choisies.push(nom);
+        dessinerCarte(); majEspeces();
+      });
+      svg.append(path);
+    }
+    zoneCarte.replaceChildren(
+      el('div', { class: 'ligne', style: 'justify-content:flex-end' },
+        el('span', { class: 'boutons' },
+          el('button', { class: 'lien', text: 'Tout', onclick: () => { etat.filtres.regions = [...DONNEES.regions]; dessinerCarte(); majEspeces(); } }),
+          el('button', { class: 'lien', text: 'Aucune', onclick: () => { etat.filtres.regions = []; dessinerCarte(); majEspeces(); } }))),
+      svg,
+      el('div', { class: 'petit', style: 'text-align:center', text: choisies.length ? choisies.join(', ') : 'Toutes les régions' }));
+  }
+
+  // Nombre de photos et de sons disponibles pour une espèce
+  function celluleMedias(e) {
+    const compte = (icone, n, quoi) => el('span', { class: 'media' + (n ? '' : ' zero'), title: `${n} ${quoi}${n > 1 ? 's' : ''}` }, `${icone} ${n}`);
+    return el('td', { class: 'medias' }, compte('📷', e.photos.length, 'photo'), compte('🔊', e.sons.length, 'son'));
+  }
+
+  function majEspeces() {
+    // la liste défile dans sa boîte ; on garde la position quand on coche une espèce
+    const position = defile.scrollTop;
+    const mots = normaliser(etat.recherche).split(' ').filter(Boolean);
+    const trouvee = e => { const texte = ' ' + normaliser([e.fr, ...e.autres, e.latin].join(' ')); return mots.every(m => texte.includes(' ' + m))
+      && e.photos.length >= etat.minPhotos && e.sons.length >= etat.minSons; };
+    const f = etat.filtres;
+    // Espèces sans info de région / d'habitat : elles ne correspondent pas au filtre
+    // seulement parce que l'info manque dans le tableau. On les signale à part.
+    const sansInfo = e => {
+      const okR = !f.regions.length || e.regions.some(r => f.regions.includes(r)), videR = f.regions.length && !e.regions.length;
+      const okH = !f.habitats.length || e.habitats.some(h => f.habitats.includes(h)), videH = f.habitats.length && !e.habitats.length;
+      return !(okR && okH) && (okR || videR) && (okH || videH);
+    };
+    const base = appliquerFiltres({ ...f, regions: [], habitats: [] }).filter(trouvee);
+    const manquantes = base.filter(sansInfo);
+    let visibles = appliquerFiltres(f).filter(trouvee);
+    if (etat.voirSansInfo) visibles = visibles.concat(manquantes);
+    visibles.sort(triFr);
+    const quoi = [manquantes.some(e => f.regions.length && !e.regions.length) ? 'de région' : null,
+                  manquantes.some(e => f.habitats.length && !e.habitats.length) ? 'd’habitat' : null].filter(Boolean).join(' ou ');
+    titreEspeces.textContent = `Espèces cochées : ${etat.ids.size}`;
+    boutonEffacer.style.visibility = (f.ordres.length || f.groupes.length || f.habitats.length || f.regions.length || etat.minPhotos || etat.minSons || etat.recherche.trim()) ? '' : 'hidden';
+    zoneEspeces.replaceChildren(
+      el('div', { class: 'ligne', style: 'margin-bottom:8px' },
+        el('span', { class: 'petit', text: `${visibles.length} espèce${visibles.length > 1 ? 's' : ''} affichée${visibles.length > 1 ? 's' : ''}` }),
+        el('span', { class: 'boutons' },
+          el('button', { class: 'lien', text: 'Cocher les espèces affichées', onclick: () => { visibles.forEach(e => etat.ids.add(e.id)); majEspeces(); } }),
+          el('button', { class: 'lien', text: 'Décocher', onclick: () => { visibles.forEach(e => etat.ids.delete(e.id)); majEspeces(); } }))));
+    if (!visibles.length) zoneEspeces.append(el('div', { class: 'vide', text: 'Aucune espèce ne correspond.' }));
+    defile.replaceChildren(el('table', {}, visibles.map(e => {
+      const coche = etat.ids.has(e.id);
+      const manque = etat.voirSansInfo && manquantes.includes(e);
+      return el('tr', { class: coche ? 'coche' : '', style: 'cursor:pointer', onclick: () => {
+        coche ? etat.ids.delete(e.id) : etat.ids.add(e.id); majEspeces(); } },
+        el('td', { style: 'width:30px' }, el('input', { type: 'checkbox', checked: coche ? '' : false })),
+        el('td', {}, e.fr, manque ? el('span', { class: 'sans-info', title: 'Info manquante dans le tableau', text: 'info manquante' }) : null),
+        el('td', { class: 'latin', text: e.latin }), celluleMedias(e));
+    })));
+    if (visibles.length) zoneEspeces.append(defile);
+    // Ligne « + N espèces sans info » : un clic les affiche ou les cache
+    if (manquantes.length) zoneEspeces.append(el('button', { class: 'lien ligne-sans-info', onclick: () => { etat.voirSansInfo = !etat.voirSansInfo; majEspeces(); },
+      text: etat.voirSansInfo ? `Cacher les ${manquantes.length} espèce${manquantes.length > 1 ? 's' : ''} sans info ${quoi}`
+        : `+ ${manquantes.length} espèce${manquantes.length > 1 ? 's' : ''} sans info ${quoi} · Afficher` }));
+    ajusterEditeur();
+    defile.scrollTop = position;
+  }
+
+  function enregistrer() {
+    const nom = etat.nom.trim();
+    if (!nom) return afficher('Donne un nom à ta liste.');
+    const liste = { id: existante ? existante.id : 'l' + Date.now().toString(36), nom, type: 'main', ids: [...etat.ids] };
+    if (!liste.ids.length) return afficher('Coche au moins une espèce.');
+    if (existante) listes[index] = liste; else listes.push(liste);
+    sauverListes(listes);
+    ecranAccueil();
+  }
+  function afficher(t) { message.replaceChildren(el('div', { class: 'retour ko', text: t })); }
+
+  dessinerCarte();
+  majEspeces();
+}
+// Hauteur de la liste des espèces : tout l'éditeur tient dans la fenêtre
+// (jusqu'au bouton « Enregistrer »), avec un minimum pour les petits écrans.
+function ajusterEditeur() {
+  const defile = app.querySelector('.defile-especes');
+  if (!defile) return;
+  defile.style.maxHeight = 'none';
+  const haut = defile.getBoundingClientRect().top + window.scrollY;
+  const apres = document.documentElement.scrollHeight - (haut + defile.offsetHeight);
+  const mobile = window.innerWidth < 900;
+  let place = window.innerHeight - (mobile ? 0 : haut) - apres - 12;
+  // Sur ordinateur : la liste descend au moins jusqu'en bas de l'encadré des filtres (à gauche)
+  const filtres = app.querySelector('.filtres-editeur'), boite = defile.closest('.carte');
+  if (!mobile && filtres && boite) {
+    const basFiltres = filtres.getBoundingClientRect().bottom, basBoite = boite.getBoundingClientRect().bottom;
+    place = Math.max(place, defile.offsetHeight + basFiltres - basBoite);
+  }
+  defile.style.maxHeight = Math.max(mobile ? Math.round(window.innerHeight * 0.6) : 240, place) + 'px';
+}
+
+// =====================================================================
+//  ÉCRAN 3 : CHOIX DE L'EXERCICE
+// =====================================================================
+// Petits dessins des 3 cases de l'écran « Réviser »
+const ICONES = {
+  photo: '<svg viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.8-2.7h7l1.8 2.7h3.2v10.7h-17z"/><circle cx="12" cy="13.6" r="3.6"/></svg>',
+  noms: '<svg viewBox="0 0 24 24"><path d="M3.5 5.5h5.5a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5h-6z"/><path d="M20.5 5.5h-5.5a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2.5h6z"/></svg>',
+  son: '<svg viewBox="0 0 24 24"><path d="M3.5 9.5v5h4l5 4v-13l-5 4z"/><path d="M16 9a4.2 4.2 0 0 1 0 6"/><path d="M18.6 6.4a8 8 0 0 1 0 11.2"/></svg>',
+};
+const EXERCICES = {
+  fr2latin: { titre: 'Nom français → nom latin', aide: 'On te donne le nom français, trouve le nom latin.' },
+  latin2fr: { titre: 'Nom latin → nom français', aide: 'On te donne le nom latin, trouve le nom français.' },
+  photo:    { titre: 'Reconnaître à la vue', aide: 'On te montre une photo, trouve l’espèce.' },
+  son:      { titre: 'Reconnaître à l’oreille', aide: 'On te fait écouter un chant, trouve l’espèce.' },
+};
+const MODES = {
+  quatre:   { titre: '4 propositions', aide: 'Choisis parmi 4 noms.' },
+  liste:    { titre: 'Liste complète', aide: 'Choisis parmi toutes les espèces de la liste.' },
+  ecrire:   { titre: 'Écrire le nom', aide: 'Tape la réponse.' },
+};
+
+function ecranConfig(liste) {
+  noterEcran({ ecran: 'config', id: liste.id });
+  vider();
+  const especes = especesDeListe(liste);
+  const avecPhoto = especes.filter(e => e.photos.length).length;
+  const avecSon = especes.filter(e => e.sons.length).length;
+  // 3 grandes cases : photos, noms latins (deux sens), sons (grisé pour l'instant)
+  let categorie = avecPhoto ? 'photo' : 'noms', sens = 'fr2latin', mode = 'quatre', langue = 'fr';
+
+  app.append(el('h2', { text: `Réviser : ${liste.nom} (${especes.length})` }));
+  const zone = el('div');
+  app.append(zone);
+
+  function dessiner() {
+    const exo = categorie === 'noms' ? sens : categorie;
+    const cases = [
+      { k: 'photo', titre: 'Photos', icone: ICONES.photo, actif: avecPhoto > 0,
+        note: avecPhoto ? `${avecPhoto} espèce${avecPhoto > 1 ? 's' : ''} en photo` : 'Aucune photo pour cette liste' },
+      { k: 'noms', titre: 'Noms latins', icone: ICONES.noms, actif: true, note: 'Français ↔ latin' },
+      { k: 'son', titre: 'Chants', icone: ICONES.son, actif: false, note: 'Bientôt disponible' },
+    ];
+    zone.replaceChildren(
+      el('h3', { text: 'Que veux-tu apprendre ?' }),
+      el('div', { class: 'exo-grille' }, cases.map(c =>
+        el('button', { class: 'exo' + (categorie === c.k ? ' actif' : ''), disabled: c.actif ? false : '',
+          onclick: () => { categorie = c.k; dessiner(); } },
+          el('span', { class: 'icone', html: c.icone }), el('b', { text: c.titre }), el('span', { class: 'petit', text: c.note })))),
+      ...(categorie === 'noms' ? [el('h3', { text: 'Dans quel sens ?' }),
+        el('div', { class: 'puces' }, [['fr2latin', 'Français → latin'], ['latin2fr', 'Latin → français']].map(([k, t]) =>
+          el('button', { class: 'puce' + (sens === k ? ' actif' : ''), text: t, onclick: () => { sens = k; dessiner(); } })))] : []),
+      ...((exo === 'photo' || exo === 'son') ? [el('h3', { text: 'Répondre avec…' }),
+        el('div', { class: 'puces' }, [['fr', 'le nom français'], ['latin', 'le nom latin']].map(([k, t]) =>
+          el('button', { class: 'puce' + (langue === k ? ' actif' : ''), text: t, onclick: () => { langue = k; dessiner(); } })))] : []),
+      el('h3', { text: 'Comment veux-tu répondre ?' }),
+      el('div', { class: 'choix-grille' }, Object.entries(MODES).map(([k, x]) =>
+        el('button', { class: 'option' + (mode === k ? ' actif' : ''), onclick: () => { mode = k; dessiner(); } },
+          el('b', { text: x.titre }), el('span', { class: 'petit', text: x.aide })))),
+      el('div', { class: 'bas' },
+        el('button', { class: 'lien', text: '← Retour', onclick: revenir }),
+        el('button', { class: 'principal', text: 'Commencer', onclick: () => {
+          const exo = categorie === 'noms' ? sens : categorie;
+          let aReviser = especes;
+          if (exo === 'photo') aReviser = especes.filter(e => e.photos.length);
+          if (exo === 'son') aReviser = especes.filter(e => e.sons.length);
+          lancerQuiz({ liste, especes, aReviser, exo, mode, langue });
+        } })));
+  }
+  dessiner();
+}
+
+// =====================================================================
+//  ÉCRAN 4 : LE QUIZ
+//  Chaque espèce passe une fois par tour. Juste = elle ne retombe plus.
+//  Fausse ou "je ne sais pas" = correction, et elle va dans les erreurs.
+//  À la fin du tour : retravailler les erreurs, ou arrêter.
+// =====================================================================
+function lancerQuiz(cfg) {
+  noterEcran({ ecran: 'quiz' });
+  // Photos et sons : fonctionnement en séries (voir plus bas)
+  if (cfg.exo === 'photo' || cfg.exo === 'son') return lancerSeries(cfg);
+  const session = { ...cfg, file: melanger(cfg.aReviser), total: cfg.aReviser.length, erreurs: [], justes: 0, tour: 1 };
+  questionSuivante(session);
+}
+
+// =====================================================================
+//  SÉRIES (quiz photo et son)
+//  - Séries de 10 questions ; chaque question tire une espèce au hasard.
+//  - Une espèce peut tomber jusqu'à 3 fois par série, avec si possible
+//    une photo / un son différent à chaque fois.
+//  - Une espèce est "acquise" quand elle a été reconnue sur 2 photos (ou sons)
+//    différents sans erreur entre les deux : elle ne retombe plus.
+//  - Les espèces ratées ont plus de chances d'être tirées.
+//  - Après chaque série : score, progression, série suivante ou arrêter.
+// =====================================================================
+const SERIE_LONGUEUR = 10, SERIE_MAX_REPETITIONS = 3, MEDIAS_POUR_ACQUIS = 2;
+// Une espèce est acquise quand elle a été reconnue sur 2 photos (ou sons)
+// DIFFÉRENTS, sans aucune erreur entre les deux. Une erreur remet à zéro.
+// Si l'espèce n'a qu'une seule photo, 1 bonne réponse suffit.
+function acquise(s, e) {
+  const tous = s.exo === 'photo' ? e.photos : e.sons;
+  return new Set(s.bonnes[e.id] || []).size >= Math.min(MEDIAS_POUR_ACQUIS, tous.length);
+}
+
+function lancerSeries(cfg) {
+  const s = { ...cfg, series: true, bonnes: {}, ratees: {}, vus: {}, numeroSerie: 0 };
+  nouvelleSerie(s);
+}
+const nonAcquises = s => s.aReviser.filter(e => !acquise(s, e));
+
+function nouvelleSerie(s) {
+  s.numeroSerie++;
+  // Série raccourcie si la liste est trop petite (ex. 2 espèces × 3 répétitions = 6 questions)
+  s.total = Math.min(SERIE_LONGUEUR, nonAcquises(s).length * SERIE_MAX_REPETITIONS);
+  s.faites = 0; s.justes = 0; s.erreurs = []; s.dansSerie = {}; s.derniere = null; s.file = [];
+  questionSuivante(s);
+}
+
+// Tirage pondéré : poids 1, +2 pour chaque erreur sur l'espèce
+function tirerEspece(s) {
+  let candidats = nonAcquises(s).filter(e => (s.dansSerie[e.id] || 0) < SERIE_MAX_REPETITIONS);
+  if (candidats.length > 1) candidats = candidats.filter(e => e.id !== s.derniere);   // pas deux fois de suite
+  if (!candidats.length) return null;
+  const poids = candidats.map(e => 1 + 2 * (s.ratees[e.id] || 0));
+  let r = Math.random() * poids.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < candidats.length; i++) { r -= poids[i]; if (r < 0) return candidats[i]; }
+  return candidats[candidats.length - 1];
+}
+// Une photo (ou un son) pas encore montrée pour cette espèce, si possible
+function choisirMedia(s, e) {
+  const tous = s.exo === 'photo' ? e.photos : e.sons;
+  const vus = s.vus[e.id] || (s.vus[e.id] = []);
+  const dejaJustes = s.bonnes[e.id] || [];
+  let dispo = tous.filter(m => !vus.includes(m) && !dejaJustes.includes(m));
+  if (!dispo.length) dispo = tous.filter(m => !dejaJustes.includes(m) && m !== vus[vus.length - 1]);
+  if (!dispo.length) {   // toutes déjà vues : on recommence, sans reprendre la dernière montrée
+    const derniere = vus[vus.length - 1];
+    vus.length = 0;
+    dispo = tous.length > 1 ? tous.filter(m => m !== derniere) : tous;
+  }
+  const m = hasard(dispo); vus.push(m);
+  return m;
+}
+
+function finDeSerie(s, arretAnticipe = false) {
+  vider();
+  const reste = nonAcquises(s).length, total = s.aReviser.length;
+  app.append(el('div', { class: 'carte', style: 'text-align:center' },
+    el('h2', { text: arretAnticipe ? 'Révision arrêtée' : `Fin de la série ${s.numeroSerie}` }),
+    el('div', { class: 'score', text: `${s.justes} / ${s.faites}` }),
+    el('div', { class: 'petit', text: 'bonnes réponses dans cette série' }),
+    el('h3', { text: `Espèces acquises : ${total - reste} / ${total}` }),
+    el('div', { class: 'barre', style: 'margin:0 20px' }, el('div', { style: `width:${100 * (total - reste) / total}%` })),
+    el('div', { class: 'petit', text: `Une espèce est acquise quand tu l’as reconnue sur ${MEDIAS_POUR_ACQUIS} ${s.exo === 'photo' ? 'photos' : 'sons'} différents, sans erreur.` })));
+  const erreurs = [...new Map(s.erreurs.map(e => [e.id, e])).values()];
+  if (erreurs.length) app.append(el('h3', { text: `Erreurs de cette série (${erreurs.length})` }),
+    el('div', { class: 'carte' }, el('table', {}, erreurs.map(e => el('tr', {},
+      el('td', { text: e.fr }), el('td', { class: 'latin', text: e.latin }))))));
+  if (!reste) app.append(el('div', { class: 'retour ok', style: 'text-align:center', text: '🎉 Toutes les espèces sont acquises, bravo !' }));
+  const boutons = el('div', { class: 'bas' }, el('button', { text: 'Retour aux listes', onclick: ecranAccueil }));
+  if (reste) boutons.append(el('button', { class: 'principal', text: 'Série suivante', onclick: () => nouvelleSerie(s) }));
+  else boutons.append(el('button', { class: 'principal', text: 'Recommencer', onclick: () => lancerSeries(s) }));
+  app.append(boutons);
+}
+
+// Ce que l'on attend comme réponse selon l'exercice
+// - nom français → latin : on attend le nom latin
+// - nom latin → français : on attend le nom français (ou un de ses autres noms)
+// - photo / son : le nom français OU le nom latin sont acceptés
+function reponsesAcceptees(exo, e) {
+  if (exo === 'fr2latin') return [e.latin];
+  if (exo === 'latin2fr') return [e.fr, ...e.autres];
+  return [e.fr, ...e.autres, e.latin];
+}
+// Doit-on afficher les propositions en latin ?
+// Petite carte de France + date de la photo (affichées sur la photo pendant le quiz)
+function infosPhoto(fichier, grand = false) {
+  const i = (DONNEES.infos_photos && DONNEES.infos_photos[fichier]) || {};
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `-10 -10 ${CARTE_FRANCE.w + 20} ${CARTE_FRANCE.h + 20}`);
+  svg.setAttribute('class', 'mini-carte');
+  const connu = i.lat != null && i.lon != null;
+  for (const d of Object.values(CARTE_FRANCE.regions)) {
+    const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); svg.append(path);
+  }
+  if (connu) {
+    const p = CARTE_FRANCE.projection;
+    const x = (i.lon * p.cos - p.minx) * p.echelle, y = (-i.lat - p.miny) * p.echelle;
+    const point = document.createElementNS(NS, 'circle');
+    point.setAttribute('cx', x); point.setAttribute('cy', y); point.setAttribute('r', 26); point.setAttribute('class', 'point');
+    svg.append(point);
+  } else {
+    svg.classList.add('inconnu');
+    const q = document.createElementNS(NS, 'text');
+    q.setAttribute('x', CARTE_FRANCE.w / 2); q.setAttribute('y', CARTE_FRANCE.h / 2 + 70); q.setAttribute('text-anchor', 'middle');
+    q.textContent = '?'; svg.append(q);
+  }
+  // Jour et mois seulement (sans l'année) ; mois en entier dans la grande version
+  const date = i.date ? new Date(i.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: grand ? 'long' : 'short' }) : null;
+  if (grand) {
+    return el('div', { class: 'infos-grand' }, svg,
+      el('div', {},
+        el('div', { class: 'petit', text: 'Photo prise le' }),
+        el('div', { class: 'infos-date' + (date ? '' : ' inconnu'), text: date || 'date inconnue' }),
+        el('div', { class: 'petit', style: 'margin-top:8px', text: connu ? 'Lieu (à 20 km près)' : '' }),
+        connu ? null : el('div', { class: 'infos-date inconnu', text: 'lieu inconnu' })));
+  }
+  return el('div', { class: 'infos-photo', title: connu ? 'Lieu approximatif de la photo' : 'Lieu de la photo inconnu' },
+    svg,
+    el('div', { class: 'infos-texte' + (date ? '' : ' inconnu'), text: date || 'date inconnue' }),
+    connu ? null : el('div', { class: 'infos-texte inconnu', text: 'lieu inconnu' }));
+}
+
+// Crédit (auteur, licence) d'une photo ou d'un son, s'il est connu
+function credit(fichier) {
+  const c = DONNEES.credits && DONNEES.credits[fichier];
+  if (!c) return null;
+  return el('div', { class: 'credit', title: c.lien || '', text: '© ' + c.auteur + (c.licence ? ' · ' + c.licence : '') });
+}
+function enLatin(s) { return s.exo === 'fr2latin' || ((s.exo === 'photo' || s.exo === 'son') && s.langue === 'latin'); }
+
+// Distance entre deux mots = nombre de lettres à changer, ajouter ou enlever
+function distance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// Fautes tolérées : aucune pour les noms très courts, 1 jusqu'à 8 lettres, 2 au-delà
+const fautesTolerees = n => n <= 4 ? 0 : n <= 8 ? 1 : 2;
+// Résultat : 'exact', 'presque' (petite faute de frappe) ou 'faux'
+function verifierEcrit(exo, e, saisie) {
+  const s = normaliser(saisie);
+  let meilleure = Infinity;
+  for (const r of reponsesAcceptees(exo, e)) {
+    const n = normaliser(r);
+    if (n === s) return 'exact';
+    const d = distance(n, s);
+    if (d <= fautesTolerees(n.length)) meilleure = Math.min(meilleure, d);
+  }
+  if (meilleure === Infinity) return 'faux';
+  // Sécurité : si ce qui a été écrit ressemble autant (ou plus) au nom d'une
+  // AUTRE espèce (ex. Pipit farlouse / Pipit farlousane), ce n'est pas une faute de frappe
+  const autre = ESPECES.some(x => x.id !== e.id &&
+    reponsesAcceptees(exo, x).some(r => distance(normaliser(r), s) <= meilleure));
+  return autre ? 'faux' : 'presque';
+}
+
+// Les 3 mauvaises réponses : d'abord des espèces du même groupe (famille_fr),
+// puis du même ordre, puis les autres. À chaque niveau, on préfère les
+// espèces de la liste révisée avant celles du reste du tableau.
+function choisirIntrus(e, liste) {
+  const dansListe = new Set(liste.map(x => x.id));
+  const niveaux = [
+    x => x.groupe === e.groupe && dansListe.has(x.id),
+    x => x.groupe === e.groupe,
+    x => x.ordre === e.ordre && dansListe.has(x.id),
+    x => x.ordre === e.ordre,
+    x => dansListe.has(x.id),
+    x => true,
+  ];
+  const choisis = [];
+  for (const test of niveaux) {
+    const candidats = melanger(ESPECES.filter(x => x.id !== e.id && !choisis.includes(x) && test(x)));
+    choisis.push(...candidats.slice(0, 3 - choisis.length));
+    if (choisis.length === 3) break;
+  }
+  return choisis;
+}
+
+// Le quiz tient toujours dans l'écran : si ça dépasse, on rétrécit d'abord la liste
+// (jusqu'à ~4 noms), puis la photo (jusqu'à 140 px de haut), puis la liste (jusqu'à 2 noms).
+function ajusterQuiz() {
+  const img = app.querySelector('.question img'), liste = app.querySelector('.liste-complete');
+  if (document.body.classList.contains('quiz-photo') && matchMedia('(min-width: 900px)').matches) return;   // ordinateur : géré par la mise en page
+  const trop = () => Math.ceil(app.getBoundingClientRect().bottom + window.scrollY - window.innerHeight);
+  const reduire = (x, mini) => { const t = trop(); if (x && t > 0) x.style.maxHeight = Math.max(mini, x.offsetHeight - t) + 'px'; };
+  for (const serre of [false, true]) {
+    // 2e essai si ça dépasse encore : présentation plus compacte (réponses sur 2 colonnes, marges réduites)
+    document.body.classList.toggle('quiz-serre', serre);
+    if (img) img.style.maxHeight = '';
+    if (liste) liste.style.maxHeight = '';
+    reduire(liste, 170);
+    reduire(img, 140);
+    reduire(liste, 88);
+    if (trop() <= 0) return;
+  }
+}
+window.addEventListener('resize', () => { if (app.querySelector('.quiz-haut')) ajusterQuiz(); if (app.querySelector('.defile-especes')) ajusterEditeur(); });
+
+function questionSuivante(s) {
+  if (s.toucheEntree) { document.removeEventListener('keydown', s.toucheEntree); s.toucheEntree = null; }
+  if (s.series) {
+    // Mode séries : on tire la prochaine espèce au moment de la poser
+    const suivante = s.faites < s.total ? tirerEspece(s) : null;
+    if (!suivante) return finDeSerie(s);
+    s.file = [suivante];
+  }
+  if (!s.file.length) return finDeTour(s);
+  vider();
+  const e = s.file[0];
+  const fait = s.series ? s.faites : s.total - s.file.length;
+  const acquises = s.series ? s.aReviser.length - nonAcquises(s).length : 0;
+
+  const enPhoto = s.exo === 'photo';
+  document.body.classList.toggle('quiz-photo', enPhoto);
+  const zoneHaut = el('div', { class: 'zone-haut' });
+  app.append(zoneHaut);
+  zoneHaut.append(
+    el('div', { class: 'quiz-haut' },
+      el('span', { text: s.series ? `Série ${s.numeroSerie} · acquises ${acquises}/${s.aReviser.length}`
+        : `${EXERCICES[s.exo].titre}${s.tour > 1 ? ' · erreurs, tour ' + s.tour : ''}` }),
+      el('span', { text: `${fait + 1} / ${s.total}` })),
+    el('div', { class: 'barre' }, el('div', { style: `width:${100 * fait / s.total}%` })));
+
+  // --- l'énoncé ---
+  const q = el('div', { class: 'carte question' });
+  if (s.exo === 'fr2latin') q.append(el('div', { class: 'consigne', text: 'Quel est le nom latin de…' }), el('div', { class: 'enonce', text: e.fr }));
+  if (s.exo === 'latin2fr') q.append(el('div', { class: 'consigne', text: 'Quel est le nom français de…' }), el('div', { class: 'enonce latin-q', text: e.latin }));
+  const media = s.series ? choisirMedia(s, e) : null;
+  const cadre = s.exo === 'photo' ? el('div', { class: 'cadre-photo' }, el('img', { src: media, alt: 'Photo à identifier' }), credit(media), infosPhoto(media)) : null;
+  if (s.exo === 'photo') q.append(el('div', { class: 'consigne', text: 'Quelle est cette espèce ?' }), cadre);
+  // Sur ordinateur, quiz photo : photo à gauche, carte + date en haut à droite, réponses en bas à droite
+  if (enPhoto) { q.classList.add('zone-photo'); app.append(el('div', { class: 'zone-infos carte' }, infosPhoto(media, true))); }
+  if (s.exo === 'son') q.append(el('div', { class: 'consigne', text: 'Quelle est cette espèce ?' }), audioDepuisCache(media), credit(media));
+  app.append(q);
+
+  // --- la zone de réponse ---
+  const zoneRep = el('div');
+  const retour = el('div');
+  const bas = el('div', { class: 'bas' });
+  // Avec une photo, le bandeau juste / faux s'affiche sur la photo ; sinon sous les réponses
+  if (cadre) {
+    cadre.append(retour);
+    app.append(el('div', { class: 'zone-reponses' + (s.mode === 'liste' ? ' avec-liste' : s.mode === 'ecrire' ? ' avec-ecrit' : '') }, el('div', { class: 'consigne-cote', text: 'Quelle est cette espèce ?' }), zoneRep, bas));
+  } else app.append(zoneRep, retour, bas);
+  let repondu = false;
+
+  const nomAffiche = x => enLatin(s) ? x.latin : x.fr;
+
+  function corriger(juste, boutonClique, presque = false) {
+    if (repondu) return;
+    repondu = true;
+    s.file.shift();
+    if (juste) s.justes++; else s.erreurs.push(e);
+    if (s.series) {
+      s.faites++; s.derniere = e.id;
+      s.dansSerie[e.id] = (s.dansSerie[e.id] || 0) + 1;
+      if (juste) (s.bonnes[e.id] = s.bonnes[e.id] || []).push(media);   // on retient sur quelle photo c'était juste
+      else { s.bonnes[e.id] = []; s.ratees[e.id] = (s.ratees[e.id] || 0) + 1; }   // une erreur remet à zéro
+    }
+    // surligner les boutons
+    zoneRep.querySelectorAll('button[data-id]').forEach(b => {
+      b.disabled = true;
+      if (b.dataset.id === e.id) { b.classList.add('bon'); b.style.display = ''; }
+      else if (b === boutonClique) b.classList.add('faux');
+    });
+    zoneRep.querySelectorAll('input, button.nsp').forEach(x => x.disabled = true);
+    const corr = el('div', { class: 'correction' },
+      el('b', { text: e.fr }), ' — ', el('span', { class: 'latin', text: e.latin }),
+      e.autres.length ? el('div', { class: 'petit', text: 'Aussi appelée : ' + e.autres.join(', ') }) : null);
+    retour.replaceChildren(el('div', { class: 'retour ' + (juste ? 'ok' : 'ko') },
+      el('b', { text: presque ? '✓ Presque parfait ! (petite faute de frappe)' : juste ? '✓ Bonne réponse !' : '✗ La bonne réponse était :' }),
+      juste && !presque ? null : corr));
+    bas.replaceChildren(el('span'), el('button', { class: 'principal', text: 'Suivant →', onclick: () => questionSuivante(s) }));
+    // Passage automatique : 1,5 s si c'est juste, 4 s si c'est faux (le temps de lire la correction)
+    const delai = juste ? 1500 : 4000;
+    retour.firstChild.append(el('div', { class: 'compte', style: `animation-duration:${delai}ms` }));
+    // « Je ne sais pas » ne sert plus : on le cache pour laisser la place à la correction
+    const zNsp = zoneRep.querySelector('.zone-nsp'); if (zNsp) zNsp.style.display = 'none';
+    ajusterQuiz();
+    minuteurQuiz = setTimeout(() => questionSuivante(s), delai);
+    // Touche Entrée = question suivante (activée juste après, pour ne pas sauter la correction)
+    setTimeout(() => {
+      s.toucheEntree = ev => { if (ev.key === 'Enter') { ev.preventDefault(); questionSuivante(s); } };
+      document.addEventListener('keydown', s.toucheEntree);
+    }, 300);
+  }
+
+  if (s.mode === 'quatre') {
+    const options = melanger([e, ...choisirIntrus(e, s.especes)]);
+    zoneRep.append(el('div', { class: 'reponses deux' }, options.map(o => {
+      const b = el('button', { 'data-id': o.id, class: enLatin(s) ? 'latin' : '', text: nomAffiche(o) });
+      b.addEventListener('click', () => corriger(o.id === e.id, b));
+      return b;
+    })));
+  }
+  if (s.mode === 'liste') {
+    const tous = [...s.especes].sort((a, b) => nomAffiche(a).localeCompare(nomAffiche(b), 'fr'));
+    const boutons = tous.map(o => {
+      const b = el('button', { 'data-id': o.id, class: enLatin(s) ? 'latin' : '', text: nomAffiche(o) });
+      b.addEventListener('click', () => corriger(o.id === e.id, b));
+      // texte dans lequel on cherche : nom affiché, autres noms et nom latin, sans accents
+      // (chaque mot tapé doit être le début d'un mot du nom : « mes h » trouve Mésange huppée)
+      // Quiz sur les noms : on ne cherche que dans les noms affichés, sinon taper
+      // le nom donné dans la question ferait apparaître directement la réponse
+      const noms = s.exo === 'fr2latin' ? [o.latin] : s.exo === 'latin2fr' ? [o.fr, ...o.autres] : [o.fr, ...o.autres, o.latin];
+      b.dataset.cherche = normaliser(noms.join(' | '));
+      return b;
+    });
+    const liste = el('div', { class: 'liste-complete' }, boutons);
+    {
+      // Barre de recherche : la liste se réduit au fur et à mesure qu'on tape
+      const aucun = el('div', { class: 'vide', style: 'display:none', text: 'Aucune espèce ne correspond.' });
+      liste.append(aucun);
+      const recherche = el('input', { type: 'text', class: 'recherche', placeholder: '🔍 Rechercher une espèce…', autocomplete: 'off' });
+      const filtrer = () => {
+        const mots = normaliser(recherche.value).split(' ').filter(Boolean);
+        let n = 0;
+        boutons.forEach(b => { const ok = mots.every(m => (' ' + b.dataset.cherche).includes(' ' + m)); b.style.display = ok ? '' : 'none'; if (ok) n++; });
+        aucun.style.display = n ? 'none' : '';
+        liste.scrollTop = 0;
+      };
+      recherche.addEventListener('input', filtrer);
+      // Entrée : si une seule espèce reste affichée, on la choisit
+      recherche.addEventListener('keydown', ev => {
+        if (ev.key !== 'Enter') return;
+        ev.preventDefault();
+        const visibles = boutons.filter(b => b.style.display !== 'none');
+        if (visibles.length === 1 && !visibles[0].disabled) visibles[0].click();
+      });
+      zoneRep.append(recherche, liste);
+      setTimeout(() => recherche.focus(), 0);
+    }
+  }
+  if (s.mode === 'ecrire') {
+    const champ = el('input', { type: 'text', placeholder: s.exo === 'fr2latin' ? 'Nom latin…' : s.exo === 'latin2fr' ? 'Nom français…' : 'Nom français ou latin…', autocomplete: 'off' });
+    const valider = () => {
+      if (!champ.value.trim()) return;
+      const res = verifierEcrit(s.exo, e, champ.value);
+      const ok = res !== 'faux';
+      corriger(ok, null, res === 'presque');
+      if (res !== 'exact') retour.firstChild.prepend(el('div', { class: 'petit', text: `Tu as écrit : « ${champ.value} »` }));
+    };
+    champ.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); valider(); } });
+    zoneRep.append(el('div', { class: 'ligne', style: 'flex-wrap:nowrap' }, champ, el('button', { class: 'principal', text: 'Valider', onclick: valider })));
+    setTimeout(() => champ.focus(), 0);
+  }
+
+  zoneRep.append(el('div', { class: 'zone-nsp', style: 'text-align:center;margin-top:12px' },
+    el('button', { class: 'nsp', text: 'Je ne sais pas', onclick: () => corriger(false, null) })));
+  bas.append(el('button', { class: 'lien', text: '✕ Arrêter', onclick: () => s.series ? finDeSerie(s, true) : finDeTour(s, true) }));
+  // Sur ordinateur (quiz photo), « Je ne sais pas » est sur la même ligne que « Arrêter »
+  if (cadre) bas.append(el('button', { class: 'nsp-bas', text: 'Je ne sais pas', onclick: () => corriger(false, null) }));
+  // Ajuster à la taille de l'écran (et encore une fois quand la photo est chargée)
+  setTimeout(ajusterQuiz, 0);
+  const image = app.querySelector('.question img');
+  if (image && !image.complete) image.addEventListener('load', ajusterQuiz, { once: true });
+}
+
+function finDeTour(s, arretAnticipe = false) {
+  vider();
+  const vus = s.total - s.file.length;
+  app.append(el('div', { class: 'carte', style: 'text-align:center' },
+    el('h2', { text: arretAnticipe ? 'Révision arrêtée' : `Fin du tour ${s.tour}` }),
+    el('div', { class: 'score', text: `${s.justes} / ${vus}` }),
+    el('div', { class: 'petit', text: 'bonnes réponses' })));
+
+  if (s.erreurs.length) {
+    app.append(el('h3', { text: `À retravailler (${s.erreurs.length})` }),
+      el('div', { class: 'carte' }, el('table', {}, s.erreurs.map(e => el('tr', {},
+        el('td', { text: e.fr }), el('td', { class: 'latin', text: e.latin }))))));
+  } else if (!arretAnticipe) {
+    app.append(el('div', { class: 'retour ok', style: 'text-align:center', text: '🎉 Tout est juste, bravo !' }));
+  }
+
+  const boutons = el('div', { class: 'bas' }, el('button', { text: 'Retour aux listes', onclick: ecranAccueil }));
+  if (s.erreurs.length && !arretAnticipe) {
+    boutons.append(el('button', { class: 'principal', text: 'Retravailler mes erreurs', onclick: () => {
+      const err = s.erreurs;
+      Object.assign(s, { file: melanger(err), total: err.length, erreurs: [], justes: 0, tour: s.tour + 1 });
+      questionSuivante(s);
+    } }));
+  } else {
+    boutons.append(el('button', { class: 'principal', text: 'Recommencer', onclick: () => lancerQuiz(s) }));
+  }
+  app.append(boutons);
+}
+
+// =====================================================================
+//  MODE HORS LIGNE
+//  L'utilisateur peut télécharger les photos et les sons d'une liste
+//  pour réviser sans réseau. On retient dans le navigateur quels fichiers
+//  ont été téléchargés, et pour quelle liste.
+// =====================================================================
+const HORS_LIGNE_POSSIBLE = 'serviceWorker' in navigator && 'caches' in window && location.protocol.startsWith('http');
+if (HORS_LIGNE_POSSIBLE) navigator.serviceWorker.register('sw.js');
+const CACHE_MEDIAS = 'oizo-medias';
+const TAILLES_CONNUES = !!DONNEES.tailles;
+
+function chargerHL() { try { return JSON.parse(localStorage.getItem('oizo_hors_ligne')) || {}; } catch { return {}; } }
+function sauverHL(x) { localStorage.setItem('oizo_hors_ligne', JSON.stringify(x)); }
+const taille = f => (DONNEES.tailles && DONNEES.tailles[f]) || 0;
+const somme = fichiers => fichiers.reduce((s, f) => s + taille(f), 0);
+// Ce qu'on télécharge : 'photos', 'sons' ou 'tous' (choisi dans la fenêtre, retenu par liste)
+function chargerTypesHL() { try { return JSON.parse(localStorage.getItem('oizo_hors_ligne_types')) || {}; } catch { return {}; } }
+function typeHL(l) { return chargerTypesHL()[l.id] || 'tous'; }
+function mediasDeListe(l, type = 'tous') {
+  return [...new Set(especesDeListe(l).flatMap(e => [...(type !== 'sons' ? e.photos : []), ...(type !== 'photos' ? e.sons : [])]))];
+}
+function fichiersTelecharges(hl = chargerHL()) { return new Set(Object.values(hl).flat()); }
+function poidsApplication(hl = chargerHL()) { return (DONNEES.taille_base || 0) + somme([...fichiersTelecharges(hl)]); }
+function etatHorsLigne(l, type = typeHL(l)) {
+  const hl = chargerHL();
+  const deja = fichiersTelecharges(hl);
+  const medias = mediasDeListe(l, type);
+  return { telechargee: !!hl[l.id], medias, manquants: medias.filter(f => !deja.has(f)) };
+}
+
+// Affichage d'un poids : "850 Ko", "4,2 Mo", "35 Mo", "1,3 Go"
+function formaterPoids(o) {
+  const fr = (x, d) => x.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+  if (o < 1e6) return fr(Math.max(o, 0) / 1e3, 0) + ' Ko';
+  if (o < 1e9) return fr(o / 1e6, o < 1e7 ? 1 : 0) + ' Mo';
+  return fr(o / 1e9, 1) + ' Go';
+}
+
+// Le cadre réutilisable : un titre, des lignes de poids, une jauge, des boutons
+function ouvrirFenetre(contenu) {
+  const voile = el('div', { class: 'voile' }, el('div', { class: 'fenetre' }, contenu));
+  voile.addEventListener('click', ev => { if (ev.target === voile) fermer(); });
+  function fermer() { voile.remove(); }
+  document.body.append(voile);
+  return { voile, fermer };
+}
+function jauge(existant, variation, total) {
+  const max = Math.max(existant + Math.max(variation, 0), 1);
+  const pc = x => `${100 * x / max}%`;
+  return el('div', {},
+    el('div', { class: 'jauge' },
+      el('div', { class: 'existant', style: `width:${pc(variation < 0 ? existant + variation : existant)}` }),
+      variation > 0 ? el('div', { class: 'nouveau', style: `width:${pc(variation)}` }) : null,
+      variation < 0 ? el('div', { class: 'enleve', style: `width:${pc(-variation)}` }) : null),
+    el('div', { class: 'legende' },
+      el('span', {}, el('i', { style: 'background:#9aa596' }), variation < 0 ? 'restera sur le téléphone' : 'déjà sur le téléphone'),
+      variation > 0 ? el('span', {}, el('i', { style: 'background:var(--vert)' }), 'cette liste') : null,
+      variation < 0 ? el('span', {}, el('i', { style: 'background:#e9b8b0' }), 'libéré') : null));
+}
+
+function fenetreHorsLigne(l, forcer = false) {
+  const premier = etatHorsLigne(l);
+  if (premier.telechargee && !premier.manquants.length && !forcer) return fenetreRetrait(l);
+
+  const especes = especesDeListe(l);
+  const nbPhotos = especes.reduce((s, e) => s + e.photos.length, 0);
+  const nbSons = especes.reduce((s, e) => s + e.sons.length, 0);
+  let type = typeHL(l);
+  if (type === 'photos' && !nbPhotos && nbSons) type = 'sons';
+  if (type === 'sons' && !nbSons && nbPhotos) type = 'photos';
+
+  const contenu = el('div');
+  const f = ouvrirFenetre([contenu]);
+  function dessiner() {
+    const hl = chargerHL();
+    const etat = etatHorsLigne(l, type);
+    const poidsListe = somme(etat.medias);
+    const ajout = somme(etat.manquants);
+    const partage = poidsListe - ajout;
+    const avant = poidsApplication(hl);
+    const apres = avant + ajout;
+    const choix = [['photos', `Photos (${nbPhotos})`, mediasDeListe(l, 'photos'), nbPhotos], ['sons', `Sons (${nbSons})`, mediasDeListe(l, 'sons'), nbSons],
+                   ['tous', 'Les deux', mediasDeListe(l, 'tous'), nbPhotos + nbSons]];
+    const zoneBas = el('div', { class: 'bas' });
+    contenu.replaceChildren(...[
+      el('h2', { text: etat.telechargee ? 'Mettre à jour la liste' : 'Télécharger pour le hors ligne' }),
+      el('div', { class: 'petit' }, el('b', { text: l.nom }), ` · ${especes.length} espèces`),
+      el('h3', { text: 'Que veux-tu télécharger ?' }),
+      el('div', { class: 'choix-hl' }, choix.map(([k, t, fichiers, n]) =>
+        el('button', { class: 'option' + (type === k ? ' actif' : ''), disabled: n ? false : '', onclick: () => { type = k; dessiner(); } },
+          el('b', { text: t }), el('span', { class: 'petit', text: TAILLES_CONNUES ? formaterPoids(somme(fichiers)) : '' })))),
+      el('div', { class: 'poids' },
+        el('div', { class: 'rangee' }, el('span', { text: 'Application aujourd’hui' }), el('span', { class: 'valeur', text: formaterPoids(avant) })),
+        el('div', { class: 'rangee ajout' }, el('span', { text: etat.telechargee ? 'Nouveaux fichiers' : 'Cette liste' }), el('span', { class: 'valeur', text: '+ ' + formaterPoids(ajout) })),
+        el('div', { class: 'rangee total' }, el('span', { text: 'Après téléchargement' }), el('span', { class: 'valeur', text: formaterPoids(apres) }))),
+      jauge(avant, ajout, apres),
+      partage > 0 ? el('div', { class: 'note', text: `${formaterPoids(partage)} sont déjà sur ton téléphone (fichiers communs avec une autre liste téléchargée) : ils ne seront pas téléchargés une deuxième fois.` }) : null,
+      !nbPhotos && !nbSons ? el('div', { class: 'note', text: 'Cette liste n’a encore ni photo ni son. Les quiz de noms fonctionneront quand même sans réseau.' }) : null,
+      type === 'photos' && nbSons ? el('div', { class: 'note', text: 'Sans réseau, le quiz des chants ne marchera pas pour cette liste.' }) : null,
+      type === 'sons' && nbPhotos ? el('div', { class: 'note', text: 'Sans réseau, le quiz photo ne marchera pas pour cette liste.' }) : null,
+      !TAILLES_CONNUES ? el('div', { class: 'note', text: 'Les poids ne sont pas connus : relance le script mettre_a_jour_donnees.R.' }) : null,
+      !HORS_LIGNE_POSSIBLE ? el('div', { class: 'note', text: 'Le téléchargement sera possible une fois le site en ligne. Pour l’instant, tu l’ouvres depuis ton ordinateur, où il n’est pas nécessaire.' }) : null,
+      zoneBas].filter(Boolean));   // (les « null » sont enlevés, sinon ils s'afficheraient en texte)
+    zoneBas.append(
+      el('button', { class: 'lien', text: 'Annuler', onclick: f.fermer }),
+      el('button', { class: 'principal', text: ajout > 0 ? `Télécharger (${formaterPoids(ajout)})` : 'Rendre disponible hors ligne', disabled: HORS_LIGNE_POSSIBLE ? false : '',
+        onclick: () => {
+          const types = chargerTypesHL(); types[l.id] = type; localStorage.setItem('oizo_hors_ligne_types', JSON.stringify(types));
+          telecharger(l, etat.manquants, etat.medias, zoneBas, f);
+        } }));
+  }
+  dessiner();
+}
+
+async function telecharger(l, aTelecharger, tous, zoneBas, f) {
+  const total = somme(aTelecharger);
+  const barre = el('div', { style: 'width:0%' });
+  const texte = el('div', { class: 'petit', style: 'text-align:center' });
+  zoneBas.replaceChildren(el('div', { style: 'width:100%' }, el('div', { class: 'barre', style: 'margin:0 0 6px' }, barre), texte));
+  let fait = 0, poidsFait = 0;
+  const maj = () => {
+    barre.style.width = `${total ? 100 * poidsFait / total : 100 * fait / Math.max(aTelecharger.length, 1)}%`;
+    texte.textContent = `${fait} / ${aTelecharger.length} fichiers · ${formaterPoids(poidsFait)} sur ${formaterPoids(total)}`;
+  };
+  maj();
+  try {
+    const cache = await caches.open(CACHE_MEDIAS);
+    for (const fichier of aTelecharger) {
+      const r = await fetch(fichier);
+      if (!r.ok) throw new Error(fichier);
+      await cache.put(fichier, r);
+      fait++; poidsFait += taille(fichier); maj();
+    }
+    const hl = chargerHL();
+    // Si on télécharge moins qu'avant (ex. photos seules au lieu de photos + sons),
+    // on efface du téléphone les fichiers qui ne servent plus à aucune liste
+    const garder = new Set([...tous, ...Object.entries(hl).filter(([id]) => id !== l.id).flatMap(([, x]) => x)]);
+    for (const ancien of hl[l.id] || []) if (!garder.has(ancien)) await cache.delete(ancien);
+    hl[l.id] = tous; sauverHL(hl);
+    zoneBas.replaceChildren(el('div', { class: 'retour ok', style: 'width:100%' },
+      el('b', { text: '✓ Liste disponible hors ligne' }),
+      el('div', { class: 'correction', text: `L’application pèse maintenant ${formaterPoids(poidsApplication())}.` })),
+    );
+    zoneBas.append(el('button', { class: 'principal', text: 'OK', onclick: () => { f.fermer(); ecranAccueil(); } }));
+    zoneBas.style.flexDirection = 'column';
+  } catch (err) {
+    zoneBas.replaceChildren(el('div', { class: 'retour ko', style: 'width:100%', text: 'Le téléchargement s’est interrompu (réseau coupé ?). Réessaie : ce qui a déjà été téléchargé ne sera pas refait.' }),
+      el('button', { text: 'Fermer', onclick: () => { f.fermer(); ecranAccueil(); } }));
+    zoneBas.style.flexDirection = 'column';
+  }
+}
+
+// Fichiers qui ne servent plus à aucune autre liste téléchargée
+function fichiersLiberes(l, hl = chargerHL()) {
+  const autres = new Set(Object.entries(hl).filter(([id]) => id !== l.id).flatMap(([, f]) => f));
+  return (hl[l.id] || []).filter(f => !autres.has(f));
+}
+async function retirerHorsLigne(l) {
+  const hl = chargerHL();
+  if (!hl[l.id]) return;
+  const liberes = fichiersLiberes(l, hl);
+  if (HORS_LIGNE_POSSIBLE) { const cache = await caches.open(CACHE_MEDIAS); for (const f of liberes) await cache.delete(f); }
+  delete hl[l.id]; sauverHL(hl);
+}
+function fenetreRetrait(l) {
+  const liberes = somme(fichiersLiberes(l));
+  const avant = poidsApplication();
+  const f = ouvrirFenetre([
+    el('h2', { text: 'Liste disponible hors ligne' }),
+    el('div', { class: 'petit' }, el('b', { text: l.nom }), ` est téléchargée sur ce téléphone (${({ photos: 'photos', sons: 'sons', tous: 'photos et sons' })[typeHL(l)]}).`),
+    el('div', { class: 'poids' },
+      el('div', { class: 'rangee' }, el('span', { text: 'Application aujourd’hui' }), el('span', { class: 'valeur', text: formaterPoids(avant) })),
+      el('div', { class: 'rangee retrait' }, el('span', { text: 'Place libérée' }), el('span', { class: 'valeur', text: '− ' + formaterPoids(liberes) })),
+      el('div', { class: 'rangee total' }, el('span', { text: 'Après suppression' }), el('span', { class: 'valeur', text: formaterPoids(avant - liberes) }))),
+    jauge(avant, -liberes, avant - liberes),
+    el('div', { class: 'bas' },
+      el('button', { class: 'lien', text: 'Garder', onclick: () => f.fermer() }),
+      el('button', { class: 'lien', text: 'Changer photos / sons', onclick: () => { f.fermer(); fenetreHorsLigne(l, true); } }),
+      el('button', { text: 'Retirer du téléphone', onclick: async () => { await retirerHorsLigne(l); f.fermer(); ecranAccueil(); } }))]);
+}
+
+// Son : lu depuis les fichiers téléchargés si possible (plus fiable hors ligne)
+function audioDepuisCache(src) {
+  const a = el('audio', { controls: '', autoplay: '' });
+  a.src = src;
+  if (HORS_LIGNE_POSSIBLE) caches.open(CACHE_MEDIAS).then(c => c.match(src)).then(r => r && r.blob())
+    .then(b => { if (b) a.src = URL.createObjectURL(b); }).catch(() => {});
+  return a;
+}
+
+document.getElementById('logo').addEventListener('click', ecranAccueil);
+// Bouton mode nuit / mode jour
+const boutonNuit = document.getElementById('bouton-nuit');
+function majBoutonNuit() { boutonNuit.textContent = document.documentElement.classList.contains('nuit') ? '☀️' : '🌙'; }
+boutonNuit.addEventListener('click', () => {
+  const nuit = document.documentElement.classList.toggle('nuit');
+  localStorage.setItem('oizo_theme', nuit ? 'nuit' : 'jour');
+  majBoutonNuit();
+});
+majBoutonNuit();
+ecranAccueil();
+</script>
+</body>
+</html>
