@@ -6722,7 +6722,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Dendrocopos_leucotos/photo/adrien_jailloux (iNaturalist)/inat_105069543.jpg", "medias_web/Dendrocopos_leucotos/photo/benoit_segerer (iNaturalist)/inat_636457447.jpg", "medias_web/Dendrocopos_leucotos/photo/bigayon (iNaturalist)/inat_153922859.jpg", "medias_web/Dendrocopos_leucotos/photo/kovacs-jc (iNaturalist)/inat_638011101.jpg", "medias_web/Dendrocopos_leucotos/photo/matthieu_gauvain (iNaturalist)/inat_324769367.jpg"],
       "sons": []
     },
     {
@@ -6735,7 +6735,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Picus_canus/photo/cerocomactif (iNaturalist)/inat_661228557.jpg", "medias_web/Picus_canus/photo/eliot_fournial_ (iNaturalist)/inat_600978981.jpg", "medias_web/Picus_canus/photo/jamesjb (iNaturalist)/inat_450079142.jpg", "medias_web/Picus_canus/photo/jonas_kraft (iNaturalist)/inat_652695193.jpg", "medias_web/Picus_canus/photo/julienfischer85 (iNaturalist)/inat_120841700.jpg"],
       "sons": []
     },
     {
@@ -6761,7 +6761,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0303.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0321.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0345.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN2878.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7051.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7059.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7076.jpg"],
+      "photos": ["medias_web/Dendrocopos_major/photo/anatole_perdrizet (iNaturalist)/inat_364548344.jpg", "medias_web/Dendrocopos_major/photo/benoit_segerer (iNaturalist)/inat_194352846.jpg", "medias_web/Dendrocopos_major/photo/donalddavesne (iNaturalist)/inat_610446871.jpg", "medias_web/Dendrocopos_major/photo/gatrixs (iNaturalist)/inat_736084237.jpg", "medias_web/Dendrocopos_major/photo/jmi80 (iNaturalist)/inat_87273647.jpg", "medias_web/Dendrocopos_major/photo/le_bateleur (iNaturalist)/inat_385085533.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0321.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0345.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN2878.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7051.jpg"],
       "sons": []
     },
     {
@@ -6774,7 +6774,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7565.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7576.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7578.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7636.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7658.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN8671.jpg"],
+      "photos": ["medias_web/Dryobates_minor/photo/alofi67 (iNaturalist)/inat_478374324.jpg", "medias_web/Dryobates_minor/photo/cvalentin (iNaturalist)/inat_661540842.jpg", "medias_web/Dryobates_minor/photo/drykonial (iNaturalist)/inat_627234425.jpg", "medias_web/Dryobates_minor/photo/jeanbaptisteleduc (iNaturalist)/inat_357937423.jpg", "medias_web/Dryobates_minor/photo/mathis83 (iNaturalist)/inat_255436374.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7565.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7576.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7636.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7658.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN8671.jpg", "medias_web/Dryobates_minor/photo/rolandgodon (iNaturalist)/inat_170999133.jpg", "medias_web/Dryobates_minor/photo/sympiotr (iNaturalist)/inat_691629338.jpg"],
       "sons": []
     },
     {
@@ -6800,7 +6800,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Dendrocoptes_medius/photo/adrienpeillon (iNaturalist)/inat_640627326.jpg", "medias_web/Dendrocoptes_medius/photo/gatrixs (iNaturalist)/inat_758405107.jpg", "medias_web/Dendrocoptes_medius/photo/geum (iNaturalist)/inat_346866354.jpg", "medias_web/Dendrocoptes_medius/photo/jacobl (iNaturalist)/inat_413375529.jpg", "medias_web/Dendrocoptes_medius/photo/kayodegruijter (iNaturalist)/inat_308691383.jpg", "medias_web/Dendrocoptes_medius/photo/larib-bonvier (iNaturalist)/inat_449358730.jpg", "medias_web/Dendrocoptes_medius/photo/locriens (iNaturalist)/inat_58050360.jpg", "medias_web/Dendrocoptes_medius/photo/louisarseguet (iNaturalist)/inat_775369269.jpg", "medias_web/Dendrocoptes_medius/photo/matthieu_gauvain (iNaturalist)/inat_82927538.jpg", "medias_web/Dendrocoptes_medius/photo/yann_lnv (iNaturalist)/inat_436965641.jpg"],
       "sons": []
     },
     {
@@ -6813,7 +6813,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Dryocopus_martius/photo/anatole_perdrizet (iNaturalist)/inat_314040713.jpg", "medias_web/Dryocopus_martius/photo/bilaltgd (iNaturalist)/inat_368407068.jpg", "medias_web/Dryocopus_martius/photo/gedtranter (iNaturalist)/inat_334093911.jpg", "medias_web/Dryocopus_martius/photo/highston (iNaturalist)/inat_262549748.jpg", "medias_web/Dryocopus_martius/photo/just1hoy (iNaturalist)/inat_189062305.jpg", "medias_web/Dryocopus_martius/photo/s_dbrd (iNaturalist)/inat_633103607.jpg", "medias_web/Dryocopus_martius/photo/shadpike (iNaturalist)/inat_474490284.jpg", "medias_web/Dryocopus_martius/photo/shadpike (iNaturalist)/inat_474490293.jpg", "medias_web/Dryocopus_martius/photo/sofian_amellal (iNaturalist)/inat_760220040.jpg", "medias_web/Dryocopus_martius/photo/thibaudaronson (iNaturalist)/inat_154393130.jpg"],
       "sons": []
     },
     {
@@ -6826,7 +6826,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Picoides_tridactylus/photo/antoine2684 (iNaturalist)/inat_605744958.jpg", "medias_web/Picoides_tridactylus/photo/benoit_segerer (iNaturalist)/inat_551261905.jpg", "medias_web/Picoides_tridactylus/photo/bigayon (iNaturalist)/inat_107166780.jpg", "medias_web/Picoides_tridactylus/photo/eliot_fournial_ (iNaturalist)/inat_600978978.jpg", "medias_web/Picoides_tridactylus/photo/kayodegruijter (iNaturalist)/inat_308679361.jpg", "medias_web/Picoides_tridactylus/photo/kovacs-jc (iNaturalist)/inat_638455459.jpg", "medias_web/Picoides_tridactylus/photo/olivier_morel (iNaturalist)/inat_242545262.jpg", "medias_web/Picoides_tridactylus/photo/pdubois (iNaturalist)/inat_548599658.jpg", "medias_web/Picoides_tridactylus/photo/pongo10 (iNaturalist)/inat_521585649.jpg", "medias_web/Picoides_tridactylus/photo/thomas_bareyre (iNaturalist)/inat_170332447.jpg"],
       "sons": []
     },
     {
@@ -6839,7 +6839,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Picus_viridis/photo/ahmedm (iNaturalist)/inat_597219416.jpg", "medias_web/Picus_viridis/photo/anatole_perdrizet (iNaturalist)/inat_593967557.jpg", "medias_web/Picus_viridis/photo/aurelie_laurent (iNaturalist)/inat_116298923.jpg", "medias_web/Picus_viridis/photo/botiker (iNaturalist)/inat_457121602.jpg", "medias_web/Picus_viridis/photo/fabriceprugnaud (iNaturalist)/inat_541019012.jpg", "medias_web/Picus_viridis/photo/huppe83 (iNaturalist)/inat_241235475.jpg", "medias_web/Picus_viridis/photo/kimoya-sandy (iNaturalist)/inat_77181390.jpg", "medias_web/Picus_viridis/photo/laetitiabarthoux (iNaturalist)/inat_101862385.jpg", "medias_web/Picus_viridis/photo/link94 (iNaturalist)/inat_514536448.jpg", "medias_web/Picus_viridis/photo/shadpike (iNaturalist)/inat_474491120.jpg", "medias_web/Picus_viridis/photo/theburningones (iNaturalist)/inat_616049037.jpg"],
       "sons": []
     },
     {
@@ -8789,7 +8789,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_113727283.jpg", "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_175824998.jpg", "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_177439349.jpg", "medias_web/Nannus_troglodytes/photo/deniscau (iNaturalist)/inat_170198264.jpg", "medias_web/Nannus_troglodytes/photo/donalddavesne (iNaturalist)/inat_113803798.jpg", "medias_web/Nannus_troglodytes/photo/francisbirlenbach (iNaturalist)/inat_346022377.jpg", "medias_web/Nannus_troglodytes/photo/jeanne_japan (iNaturalist)/inat_59124057.jpg", "medias_web/Nannus_troglodytes/photo/llorenzho (iNaturalist)/inat_253100473.jpg", "medias_web/Nannus_troglodytes/photo/nono_flash (iNaturalist)/inat_231148006.jpg", "medias_web/Nannus_troglodytes/photo/tigger31 (iNaturalist)/inat_337400798.jpg"],
       "sons": []
     },
     {
@@ -9301,19 +9301,79 @@ const DONNEES = {
     "medias_web/Alectoris_rufa/photo/matteo cicciu/DSCN1454_10_10_2025.jpg": 126769,
     "medias_web/Alectoris_rufa/photo/matteo cicciu/Perdrix rouge 2 10 10 25.jpg": 199800,
     "medias_web/Psittacula_krameri/photo/matteo cicciu/perruche à collier 1.jpg": 260468,
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0303.jpg": 286039,
+    "medias_web/Dendrocopos_leucotos/photo/adrien_jailloux (iNaturalist)/inat_105069543.jpg": 451107,
+    "medias_web/Dendrocopos_leucotos/photo/benoit_segerer (iNaturalist)/inat_636457447.jpg": 319169,
+    "medias_web/Dendrocopos_leucotos/photo/bigayon (iNaturalist)/inat_153922859.jpg": 167057,
+    "medias_web/Dendrocopos_leucotos/photo/kovacs-jc (iNaturalist)/inat_638011101.jpg": 332252,
+    "medias_web/Dendrocopos_leucotos/photo/matthieu_gauvain (iNaturalist)/inat_324769367.jpg": 299531,
+    "medias_web/Picus_canus/photo/cerocomactif (iNaturalist)/inat_661228557.jpg": 397924,
+    "medias_web/Picus_canus/photo/eliot_fournial_ (iNaturalist)/inat_600978981.jpg": 261525,
+    "medias_web/Picus_canus/photo/jamesjb (iNaturalist)/inat_450079142.jpg": 204269,
+    "medias_web/Picus_canus/photo/jonas_kraft (iNaturalist)/inat_652695193.jpg": 338242,
+    "medias_web/Picus_canus/photo/julienfischer85 (iNaturalist)/inat_120841700.jpg": 240737,
+    "medias_web/Dendrocopos_major/photo/anatole_perdrizet (iNaturalist)/inat_364548344.jpg": 291949,
+    "medias_web/Dendrocopos_major/photo/benoit_segerer (iNaturalist)/inat_194352846.jpg": 196817,
+    "medias_web/Dendrocopos_major/photo/donalddavesne (iNaturalist)/inat_610446871.jpg": 311323,
+    "medias_web/Dendrocopos_major/photo/gatrixs (iNaturalist)/inat_736084237.jpg": 283192,
+    "medias_web/Dendrocopos_major/photo/jmi80 (iNaturalist)/inat_87273647.jpg": 279733,
+    "medias_web/Dendrocopos_major/photo/le_bateleur (iNaturalist)/inat_385085533.jpg": 272344,
     "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0321.jpg": 232797,
     "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0345.jpg": 164906,
     "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN2878.jpg": 76054,
     "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7051.jpg": 242806,
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7059.jpg": 282254,
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7076.jpg": 204289,
+    "medias_web/Dryobates_minor/photo/alofi67 (iNaturalist)/inat_478374324.jpg": 481883,
+    "medias_web/Dryobates_minor/photo/cvalentin (iNaturalist)/inat_661540842.jpg": 216249,
+    "medias_web/Dryobates_minor/photo/drykonial (iNaturalist)/inat_627234425.jpg": 402746,
+    "medias_web/Dryobates_minor/photo/jeanbaptisteleduc (iNaturalist)/inat_357937423.jpg": 203962,
+    "medias_web/Dryobates_minor/photo/mathis83 (iNaturalist)/inat_255436374.jpg": 192191,
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7565.jpg": 175275,
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7576.jpg": 311528,
-    "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7578.jpg": 311128,
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7636.jpg": 277474,
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7658.jpg": 210413,
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN8671.jpg": 176004,
+    "medias_web/Dryobates_minor/photo/rolandgodon (iNaturalist)/inat_170999133.jpg": 312111,
+    "medias_web/Dryobates_minor/photo/sympiotr (iNaturalist)/inat_691629338.jpg": 264062,
+    "medias_web/Dendrocoptes_medius/photo/adrienpeillon (iNaturalist)/inat_640627326.jpg": 206437,
+    "medias_web/Dendrocoptes_medius/photo/gatrixs (iNaturalist)/inat_758405107.jpg": 308509,
+    "medias_web/Dendrocoptes_medius/photo/geum (iNaturalist)/inat_346866354.jpg": 336817,
+    "medias_web/Dendrocoptes_medius/photo/jacobl (iNaturalist)/inat_413375529.jpg": 307683,
+    "medias_web/Dendrocoptes_medius/photo/kayodegruijter (iNaturalist)/inat_308691383.jpg": 457532,
+    "medias_web/Dendrocoptes_medius/photo/larib-bonvier (iNaturalist)/inat_449358730.jpg": 441400,
+    "medias_web/Dendrocoptes_medius/photo/locriens (iNaturalist)/inat_58050360.jpg": 397804,
+    "medias_web/Dendrocoptes_medius/photo/louisarseguet (iNaturalist)/inat_775369269.jpg": 185517,
+    "medias_web/Dendrocoptes_medius/photo/matthieu_gauvain (iNaturalist)/inat_82927538.jpg": 210557,
+    "medias_web/Dendrocoptes_medius/photo/yann_lnv (iNaturalist)/inat_436965641.jpg": 186206,
+    "medias_web/Dryocopus_martius/photo/anatole_perdrizet (iNaturalist)/inat_314040713.jpg": 537010,
+    "medias_web/Dryocopus_martius/photo/bilaltgd (iNaturalist)/inat_368407068.jpg": 285520,
+    "medias_web/Dryocopus_martius/photo/gedtranter (iNaturalist)/inat_334093911.jpg": 451392,
+    "medias_web/Dryocopus_martius/photo/highston (iNaturalist)/inat_262549748.jpg": 178253,
+    "medias_web/Dryocopus_martius/photo/just1hoy (iNaturalist)/inat_189062305.jpg": 150296,
+    "medias_web/Dryocopus_martius/photo/s_dbrd (iNaturalist)/inat_633103607.jpg": 302146,
+    "medias_web/Dryocopus_martius/photo/shadpike (iNaturalist)/inat_474490284.jpg": 293417,
+    "medias_web/Dryocopus_martius/photo/shadpike (iNaturalist)/inat_474490293.jpg": 407512,
+    "medias_web/Dryocopus_martius/photo/sofian_amellal (iNaturalist)/inat_760220040.jpg": 163746,
+    "medias_web/Dryocopus_martius/photo/thibaudaronson (iNaturalist)/inat_154393130.jpg": 319193,
+    "medias_web/Picoides_tridactylus/photo/antoine2684 (iNaturalist)/inat_605744958.jpg": 447653,
+    "medias_web/Picoides_tridactylus/photo/benoit_segerer (iNaturalist)/inat_551261905.jpg": 195326,
+    "medias_web/Picoides_tridactylus/photo/bigayon (iNaturalist)/inat_107166780.jpg": 252557,
+    "medias_web/Picoides_tridactylus/photo/eliot_fournial_ (iNaturalist)/inat_600978978.jpg": 176710,
+    "medias_web/Picoides_tridactylus/photo/kayodegruijter (iNaturalist)/inat_308679361.jpg": 359661,
+    "medias_web/Picoides_tridactylus/photo/kovacs-jc (iNaturalist)/inat_638455459.jpg": 395751,
+    "medias_web/Picoides_tridactylus/photo/olivier_morel (iNaturalist)/inat_242545262.jpg": 170449,
+    "medias_web/Picoides_tridactylus/photo/pdubois (iNaturalist)/inat_548599658.jpg": 297398,
+    "medias_web/Picoides_tridactylus/photo/pongo10 (iNaturalist)/inat_521585649.jpg": 201813,
+    "medias_web/Picoides_tridactylus/photo/thomas_bareyre (iNaturalist)/inat_170332447.jpg": 263841,
+    "medias_web/Picus_viridis/photo/ahmedm (iNaturalist)/inat_597219416.jpg": 384702,
+    "medias_web/Picus_viridis/photo/anatole_perdrizet (iNaturalist)/inat_593967557.jpg": 201749,
+    "medias_web/Picus_viridis/photo/aurelie_laurent (iNaturalist)/inat_116298923.jpg": 280963,
+    "medias_web/Picus_viridis/photo/botiker (iNaturalist)/inat_457121602.jpg": 462262,
+    "medias_web/Picus_viridis/photo/fabriceprugnaud (iNaturalist)/inat_541019012.jpg": 421109,
+    "medias_web/Picus_viridis/photo/huppe83 (iNaturalist)/inat_241235475.jpg": 328445,
+    "medias_web/Picus_viridis/photo/kimoya-sandy (iNaturalist)/inat_77181390.jpg": 95628,
+    "medias_web/Picus_viridis/photo/laetitiabarthoux (iNaturalist)/inat_101862385.jpg": 163475,
+    "medias_web/Picus_viridis/photo/link94 (iNaturalist)/inat_514536448.jpg": 239814,
+    "medias_web/Picus_viridis/photo/shadpike (iNaturalist)/inat_474491120.jpg": 352939,
+    "medias_web/Picus_viridis/photo/theburningones (iNaturalist)/inat_616049037.jpg": 373251,
     "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2277.jpg": 312912,
     "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2567.jpg": 290433,
     "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2695.jpg": 175875,
@@ -9370,6 +9430,16 @@ const DONNEES = {
     "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/DSCN1404_10_10_2025.jpg": 169243,
     "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/Traquet motteux 1 10 10 25.jpg": 160085,
     "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/Traquet motteux 2 10 10 25.jpg": 156894,
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_113727283.jpg": 427827,
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_175824998.jpg": 136362,
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_177439349.jpg": 256123,
+    "medias_web/Nannus_troglodytes/photo/deniscau (iNaturalist)/inat_170198264.jpg": 118356,
+    "medias_web/Nannus_troglodytes/photo/donalddavesne (iNaturalist)/inat_113803798.jpg": 364609,
+    "medias_web/Nannus_troglodytes/photo/francisbirlenbach (iNaturalist)/inat_346022377.jpg": 127205,
+    "medias_web/Nannus_troglodytes/photo/jeanne_japan (iNaturalist)/inat_59124057.jpg": 82052,
+    "medias_web/Nannus_troglodytes/photo/llorenzho (iNaturalist)/inat_253100473.jpg": 157435,
+    "medias_web/Nannus_troglodytes/photo/nono_flash (iNaturalist)/inat_231148006.jpg": 201524,
+    "medias_web/Nannus_troglodytes/photo/tigger31 (iNaturalist)/inat_337400798.jpg": 220680,
     "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2719.jpg": 424563,
     "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2720.jpg": 399103,
     "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2722.jpg": 365771,
@@ -10349,8 +10419,85 @@ const DONNEES = {
     "medias_web/Psittacula_krameri/photo/matteo cicciu/perruche à collier 1.jpg": {
       "auteur": "matteo cicciu"
     },
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0303.jpg": {
-      "auteur": "matteo cicciu"
+    "medias_web/Dendrocopos_leucotos/photo/adrien_jailloux (iNaturalist)/inat_105069543.jpg": {
+      "auteur": "Adrien Jailloux",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/65274144"
+    },
+    "medias_web/Dendrocopos_leucotos/photo/benoit_segerer (iNaturalist)/inat_636457447.jpg": {
+      "auteur": "Benoît Segerer",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/348934406"
+    },
+    "medias_web/Dendrocopos_leucotos/photo/bigayon (iNaturalist)/inat_153922859.jpg": {
+      "auteur": "bigayon",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/92919085"
+    },
+    "medias_web/Dendrocopos_leucotos/photo/kovacs-jc (iNaturalist)/inat_638011101.jpg": {
+      "auteur": "kovacs-jc",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/349724849"
+    },
+    "medias_web/Dendrocopos_leucotos/photo/matthieu_gauvain (iNaturalist)/inat_324769367.jpg": {
+      "auteur": "Matthieu Gauvain",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/185908710"
+    },
+    "medias_web/Picus_canus/photo/cerocomactif (iNaturalist)/inat_661228557.jpg": {
+      "auteur": "Lionel CASSET",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/362284990"
+    },
+    "medias_web/Picus_canus/photo/eliot_fournial_ (iNaturalist)/inat_600978981.jpg": {
+      "auteur": "Eliot Fournial",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/331301104"
+    },
+    "medias_web/Picus_canus/photo/jamesjb (iNaturalist)/inat_450079142.jpg": {
+      "auteur": "jamesjb",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/251529666"
+    },
+    "medias_web/Picus_canus/photo/jonas_kraft (iNaturalist)/inat_652695193.jpg": {
+      "auteur": "Jonas Kraft",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/357829047"
+    },
+    "medias_web/Picus_canus/photo/julienfischer85 (iNaturalist)/inat_120841700.jpg": {
+      "auteur": "julienfischer85",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/73972475"
+    },
+    "medias_web/Dendrocopos_major/photo/anatole_perdrizet (iNaturalist)/inat_364548344.jpg": {
+      "auteur": "anatole_perdrizet",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/206131206"
+    },
+    "medias_web/Dendrocopos_major/photo/benoit_segerer (iNaturalist)/inat_194352846.jpg": {
+      "auteur": "Benoît Segerer",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/115140734"
+    },
+    "medias_web/Dendrocopos_major/photo/donalddavesne (iNaturalist)/inat_610446871.jpg": {
+      "auteur": "Donald Davesne",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/335973910"
+    },
+    "medias_web/Dendrocopos_major/photo/gatrixs (iNaturalist)/inat_736084237.jpg": {
+      "auteur": "gatrixs",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/401064798"
+    },
+    "medias_web/Dendrocopos_major/photo/jmi80 (iNaturalist)/inat_87273647.jpg": {
+      "auteur": "jmi80",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/54834188"
+    },
+    "medias_web/Dendrocopos_major/photo/le_bateleur (iNaturalist)/inat_385085533.jpg": {
+      "auteur": "lux_ad_salutem",
+      "licence": "CC BY-NC-SA",
+      "lien": "https://www.inaturalist.org/observations/217661516"
     },
     "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0321.jpg": {
       "auteur": "matteo cicciu"
@@ -10364,19 +10511,35 @@ const DONNEES = {
     "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7051.jpg": {
       "auteur": "matteo cicciu"
     },
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7059.jpg": {
-      "auteur": "matteo cicciu"
+    "medias_web/Dryobates_minor/photo/alofi67 (iNaturalist)/inat_478374324.jpg": {
+      "auteur": "Anne-Gael Tissot",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/266258782"
     },
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7076.jpg": {
-      "auteur": "matteo cicciu"
+    "medias_web/Dryobates_minor/photo/cvalentin (iNaturalist)/inat_661540842.jpg": {
+      "auteur": "cvalentin",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/362464334"
+    },
+    "medias_web/Dryobates_minor/photo/drykonial (iNaturalist)/inat_627234425.jpg": {
+      "auteur": "Drykonial",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/344260050"
+    },
+    "medias_web/Dryobates_minor/photo/jeanbaptisteleduc (iNaturalist)/inat_357937423.jpg": {
+      "auteur": "jean baptiste le duc",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/202652389"
+    },
+    "medias_web/Dryobates_minor/photo/mathis83 (iNaturalist)/inat_255436374.jpg": {
+      "auteur": "Mathis Garro",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/148343447"
     },
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7565.jpg": {
       "auteur": "matteo cicciu"
     },
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7576.jpg": {
-      "auteur": "matteo cicciu"
-    },
-    "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7578.jpg": {
       "auteur": "matteo cicciu"
     },
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7636.jpg": {
@@ -10387,6 +10550,221 @@ const DONNEES = {
     },
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN8671.jpg": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Dryobates_minor/photo/rolandgodon (iNaturalist)/inat_170999133.jpg": {
+      "auteur": "Roland Godon",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/102312376"
+    },
+    "medias_web/Dryobates_minor/photo/sympiotr (iNaturalist)/inat_691629338.jpg": {
+      "auteur": "Piotr Lukasik",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/378174644"
+    },
+    "medias_web/Dendrocoptes_medius/photo/adrienpeillon (iNaturalist)/inat_640627326.jpg": {
+      "auteur": "adrienpeillon",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/351076817"
+    },
+    "medias_web/Dendrocoptes_medius/photo/gatrixs (iNaturalist)/inat_758405107.jpg": {
+      "auteur": "gatrixs",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/412191580"
+    },
+    "medias_web/Dendrocoptes_medius/photo/geum (iNaturalist)/inat_346866354.jpg": {
+      "auteur": "François-Xavier Taxil",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/197004260"
+    },
+    "medias_web/Dendrocoptes_medius/photo/jacobl (iNaturalist)/inat_413375529.jpg": {
+      "auteur": "Jacob Littlejohn",
+      "licence": "CC BY-SA",
+      "lien": "https://www.inaturalist.org/observations/232663438"
+    },
+    "medias_web/Dendrocoptes_medius/photo/kayodegruijter (iNaturalist)/inat_308691383.jpg": {
+      "auteur": "Kayo de Gruijter",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/177483655"
+    },
+    "medias_web/Dendrocoptes_medius/photo/larib-bonvier (iNaturalist)/inat_449358730.jpg": {
+      "auteur": "larib-bonvier",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/251167082"
+    },
+    "medias_web/Dendrocoptes_medius/photo/locriens (iNaturalist)/inat_58050360.jpg": {
+      "auteur": "locriens",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/36698953"
+    },
+    "medias_web/Dendrocoptes_medius/photo/louisarseguet (iNaturalist)/inat_775369269.jpg": {
+      "auteur": "Louis Arseguet",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/420615492"
+    },
+    "medias_web/Dendrocoptes_medius/photo/matthieu_gauvain (iNaturalist)/inat_82927538.jpg": {
+      "auteur": "Matthieu Gauvain",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/52176849"
+    },
+    "medias_web/Dendrocoptes_medius/photo/yann_lnv (iNaturalist)/inat_436965641.jpg": {
+      "auteur": "yann_lnv",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/244921439"
+    },
+    "medias_web/Dryocopus_martius/photo/anatole_perdrizet (iNaturalist)/inat_314040713.jpg": {
+      "auteur": "anatole_perdrizet",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/180301978"
+    },
+    "medias_web/Dryocopus_martius/photo/bilaltgd (iNaturalist)/inat_368407068.jpg": {
+      "auteur": "Bilal Trigaud",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/208230318"
+    },
+    "medias_web/Dryocopus_martius/photo/gedtranter (iNaturalist)/inat_334093911.jpg": {
+      "auteur": "Ged Tranter",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/190560314"
+    },
+    "medias_web/Dryocopus_martius/photo/highston (iNaturalist)/inat_262549748.jpg": {
+      "auteur": "Benoît Guillon",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/152111289"
+    },
+    "medias_web/Dryocopus_martius/photo/just1hoy (iNaturalist)/inat_189062305.jpg": {
+      "auteur": "just1hoy",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/111660842"
+    },
+    "medias_web/Dryocopus_martius/photo/s_dbrd (iNaturalist)/inat_633103607.jpg": {
+      "auteur": "S_dbrd",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/347242150"
+    },
+    "medias_web/Dryocopus_martius/photo/shadpike (iNaturalist)/inat_474490284.jpg": {
+      "auteur": "PIKE",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/264062273"
+    },
+    "medias_web/Dryocopus_martius/photo/shadpike (iNaturalist)/inat_474490293.jpg": {
+      "auteur": "PIKE",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/264062274"
+    },
+    "medias_web/Dryocopus_martius/photo/sofian_amellal (iNaturalist)/inat_760220040.jpg": {
+      "auteur": "Sofian Amellal",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/413086556"
+    },
+    "medias_web/Dryocopus_martius/photo/thibaudaronson (iNaturalist)/inat_154393130.jpg": {
+      "auteur": "Thibaud Aronson",
+      "licence": "CC BY-SA",
+      "lien": "https://www.inaturalist.org/observations/93177684"
+    },
+    "medias_web/Picoides_tridactylus/photo/antoine2684 (iNaturalist)/inat_605744958.jpg": {
+      "auteur": "Antoine Thivolle",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/333660580"
+    },
+    "medias_web/Picoides_tridactylus/photo/benoit_segerer (iNaturalist)/inat_551261905.jpg": {
+      "auteur": "Benoît Segerer",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/305725207"
+    },
+    "medias_web/Picoides_tridactylus/photo/bigayon (iNaturalist)/inat_107166780.jpg": {
+      "auteur": "bigayon",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/66473416"
+    },
+    "medias_web/Picoides_tridactylus/photo/eliot_fournial_ (iNaturalist)/inat_600978978.jpg": {
+      "auteur": "Eliot Fournial",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/331301105"
+    },
+    "medias_web/Picoides_tridactylus/photo/kayodegruijter (iNaturalist)/inat_308679361.jpg": {
+      "auteur": "Kayo de Gruijter",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/177476485"
+    },
+    "medias_web/Picoides_tridactylus/photo/kovacs-jc (iNaturalist)/inat_638455459.jpg": {
+      "auteur": "kovacs-jc",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/349955884"
+    },
+    "medias_web/Picoides_tridactylus/photo/olivier_morel (iNaturalist)/inat_242545262.jpg": {
+      "auteur": "Olivier Morel",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/141560463"
+    },
+    "medias_web/Picoides_tridactylus/photo/pdubois (iNaturalist)/inat_548599658.jpg": {
+      "auteur": "Pascal Dubois",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/304323464"
+    },
+    "medias_web/Picoides_tridactylus/photo/pongo10 (iNaturalist)/inat_521585649.jpg": {
+      "auteur": "pygmaeus",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/289969296"
+    },
+    "medias_web/Picoides_tridactylus/photo/thomas_bareyre (iNaturalist)/inat_170332447.jpg": {
+      "auteur": "Thomas Bareyre",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/101952977"
+    },
+    "medias_web/Picus_viridis/photo/ahmedm (iNaturalist)/inat_597219416.jpg": {
+      "auteur": "ahmedm",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/329464064"
+    },
+    "medias_web/Picus_viridis/photo/anatole_perdrizet (iNaturalist)/inat_593967557.jpg": {
+      "auteur": "anatole_perdrizet",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/327827658"
+    },
+    "medias_web/Picus_viridis/photo/aurelie_laurent (iNaturalist)/inat_116298923.jpg": {
+      "auteur": "Aurelie Laurent",
+      "licence": "CC BY-NC-SA",
+      "lien": "https://www.inaturalist.org/observations/71436004"
+    },
+    "medias_web/Picus_viridis/photo/botiker (iNaturalist)/inat_457121602.jpg": {
+      "auteur": "Robertbaud",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/255119585"
+    },
+    "medias_web/Picus_viridis/photo/fabriceprugnaud (iNaturalist)/inat_541019012.jpg": {
+      "auteur": "Fabrice Prugnaud",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/300274641"
+    },
+    "medias_web/Picus_viridis/photo/huppe83 (iNaturalist)/inat_241235475.jpg": {
+      "auteur": "huppe83",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/140886237"
+    },
+    "medias_web/Picus_viridis/photo/kimoya-sandy (iNaturalist)/inat_77181390.jpg": {
+      "auteur": "Sandy Kimoya",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/48634916"
+    },
+    "medias_web/Picus_viridis/photo/laetitiabarthoux (iNaturalist)/inat_101862385.jpg": {
+      "auteur": "laetitiabarthoux",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/63468548"
+    },
+    "medias_web/Picus_viridis/photo/link94 (iNaturalist)/inat_514536448.jpg": {
+      "auteur": "Link94",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/286221289"
+    },
+    "medias_web/Picus_viridis/photo/shadpike (iNaturalist)/inat_474491120.jpg": {
+      "auteur": "PIKE",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/264064087"
+    },
+    "medias_web/Picus_viridis/photo/theburningones (iNaturalist)/inat_616049037.jpg": {
+      "auteur": "theburningones",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/338723506"
     },
     "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2277.jpg": {
       "auteur": "matteo cicciu"
@@ -10555,6 +10933,56 @@ const DONNEES = {
     },
     "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/Traquet motteux 2 10 10 25.jpg": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_113727283.jpg": {
+      "auteur": "Alexis Lours",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/70008251"
+    },
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_175824998.jpg": {
+      "auteur": "Alexis Lours",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/104872796"
+    },
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_177439349.jpg": {
+      "auteur": "Alexis Lours",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/105716218"
+    },
+    "medias_web/Nannus_troglodytes/photo/deniscau (iNaturalist)/inat_170198264.jpg": {
+      "auteur": "deniscau",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/101878315"
+    },
+    "medias_web/Nannus_troglodytes/photo/donalddavesne (iNaturalist)/inat_113803798.jpg": {
+      "auteur": "Donald Davesne",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/70050199"
+    },
+    "medias_web/Nannus_troglodytes/photo/francisbirlenbach (iNaturalist)/inat_346022377.jpg": {
+      "auteur": "Francis Birlenbach",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/196545506"
+    },
+    "medias_web/Nannus_troglodytes/photo/jeanne_japan (iNaturalist)/inat_59124057.jpg": {
+      "auteur": "jeanne_japan",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/37310339"
+    },
+    "medias_web/Nannus_troglodytes/photo/llorenzho (iNaturalist)/inat_253100473.jpg": {
+      "auteur": "Cossu",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/147122622"
+    },
+    "medias_web/Nannus_troglodytes/photo/nono_flash (iNaturalist)/inat_231148006.jpg": {
+      "auteur": "Noémie",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/135518853"
+    },
+    "medias_web/Nannus_troglodytes/photo/tigger31 (iNaturalist)/inat_337400798.jpg": {
+      "auteur": "tigger31",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/192224714"
     },
     "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2719.jpg": {
       "auteur": "matteo cicciu"
@@ -11849,8 +12277,85 @@ const DONNEES = {
     "medias_web/Psittacula_krameri/photo/matteo cicciu/perruche à collier 1.jpg": {
       "date": "2024-09-10"
     },
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0303.jpg": {
-      "date": "2024-04-14"
+    "medias_web/Dendrocopos_leucotos/photo/adrien_jailloux (iNaturalist)/inat_105069543.jpg": {
+      "date": "2020-08-14",
+      "lat": 42.973,
+      "lon": -1.108
+    },
+    "medias_web/Dendrocopos_leucotos/photo/benoit_segerer (iNaturalist)/inat_636457447.jpg": {
+      "date": "2026-04-03",
+      "lat": 42.973,
+      "lon": -1.108
+    },
+    "medias_web/Dendrocopos_leucotos/photo/bigayon (iNaturalist)/inat_153922859.jpg": {
+      "date": "2021-08-16",
+      "lat": 42.973,
+      "lon": -1.108
+    },
+    "medias_web/Dendrocopos_leucotos/photo/kovacs-jc (iNaturalist)/inat_638011101.jpg": {
+      "date": "2026-04-03",
+      "lat": 42.973,
+      "lon": -1.108
+    },
+    "medias_web/Dendrocopos_leucotos/photo/matthieu_gauvain (iNaturalist)/inat_324769367.jpg": {
+      "date": "2023-08-23",
+      "lat": 43.153,
+      "lon": -1.111
+    },
+    "medias_web/Picus_canus/photo/cerocomactif (iNaturalist)/inat_661228557.jpg": {
+      "date": "2026-03-20",
+      "lat": 47.477,
+      "lon": 4.932
+    },
+    "medias_web/Picus_canus/photo/eliot_fournial_ (iNaturalist)/inat_600978981.jpg": {
+      "date": "2025-11-13",
+      "lat": 47.117,
+      "lon": 5.693
+    },
+    "medias_web/Picus_canus/photo/jamesjb (iNaturalist)/inat_450079142.jpg": {
+      "date": "2019-03-24",
+      "lat": 48.559,
+      "lon": 0.408
+    },
+    "medias_web/Picus_canus/photo/jonas_kraft (iNaturalist)/inat_652695193.jpg": {
+      "date": "2026-05-03",
+      "lat": 47.477,
+      "lon": 7.598
+    },
+    "medias_web/Picus_canus/photo/julienfischer85 (iNaturalist)/inat_120841700.jpg": {
+      "date": "2021-03-28",
+      "lat": 47.838,
+      "lon": 7.382
+    },
+    "medias_web/Dendrocopos_major/photo/anatole_perdrizet (iNaturalist)/inat_364548344.jpg": {
+      "date": "2024-03-31",
+      "lat": 48.739,
+      "lon": 2.049
+    },
+    "medias_web/Dendrocopos_major/photo/benoit_segerer (iNaturalist)/inat_194352846.jpg": {
+      "date": "2022-05-01",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Dendrocopos_major/photo/donalddavesne (iNaturalist)/inat_610446871.jpg": {
+      "date": "2026-01-24",
+      "lat": 48.739,
+      "lon": 2.049
+    },
+    "medias_web/Dendrocopos_major/photo/gatrixs (iNaturalist)/inat_736084237.jpg": {
+      "date": "2026-08-23",
+      "lat": 48.018,
+      "lon": 1.482
+    },
+    "medias_web/Dendrocopos_major/photo/jmi80 (iNaturalist)/inat_87273647.jpg": {
+      "date": "2016-04-23",
+      "lat": 50.18,
+      "lon": 1.829
+    },
+    "medias_web/Dendrocopos_major/photo/le_bateleur (iNaturalist)/inat_385085533.jpg": {
+      "date": "2024-05-22",
+      "lat": 48.739,
+      "lon": 2.322
     },
     "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0321.jpg": {
       "date": "2024-04-14"
@@ -11864,19 +12369,35 @@ const DONNEES = {
     "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7051.jpg": {
       "date": "2024-01-03"
     },
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7059.jpg": {
-      "date": "2024-01-03"
+    "medias_web/Dryobates_minor/photo/alofi67 (iNaturalist)/inat_478374324.jpg": {
+      "date": "2025-03-21",
+      "lat": 48.198,
+      "lon": 7.434
     },
-    "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7076.jpg": {
-      "date": "2024-01-03"
+    "medias_web/Dryobates_minor/photo/cvalentin (iNaturalist)/inat_661540842.jpg": {
+      "date": "2026-04-24",
+      "lat": 43.694,
+      "lon": 3.613
+    },
+    "medias_web/Dryobates_minor/photo/drykonial (iNaturalist)/inat_627234425.jpg": {
+      "date": "2026-03-21",
+      "lat": 48.739,
+      "lon": 2.049
+    },
+    "medias_web/Dryobates_minor/photo/jeanbaptisteleduc (iNaturalist)/inat_357937423.jpg": {
+      "date": "2024-03-16",
+      "lat": 47.297,
+      "lon": 4.915
+    },
+    "medias_web/Dryobates_minor/photo/mathis83 (iNaturalist)/inat_255436374.jpg": {
+      "date": "2023-02-08",
+      "lat": 43.153,
+      "lon": 6.051
     },
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7565.jpg": {
       "date": "2024-01-27"
     },
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7576.jpg": {
-      "date": "2024-01-27"
-    },
-    "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7578.jpg": {
       "date": "2024-01-27"
     },
     "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7636.jpg": {
@@ -11889,6 +12410,221 @@ const DONNEES = {
       "date": "2025-02-04",
       "lat": 47.297,
       "lon": 5.446
+    },
+    "medias_web/Dryobates_minor/photo/rolandgodon (iNaturalist)/inat_170999133.jpg": {
+      "date": "2021-11-26",
+      "lat": 43.514,
+      "lon": 3.851
+    },
+    "medias_web/Dryobates_minor/photo/sympiotr (iNaturalist)/inat_691629338.jpg": {
+      "date": "2026-07-04",
+      "lat": 46.216,
+      "lon": 2.734
+    },
+    "medias_web/Dendrocoptes_medius/photo/adrienpeillon (iNaturalist)/inat_640627326.jpg": {
+      "date": "2024-10-02",
+      "lat": 48.198,
+      "lon": -1.487
+    },
+    "medias_web/Dendrocoptes_medius/photo/gatrixs (iNaturalist)/inat_758405107.jpg": {
+      "date": "2026-11-01",
+      "lat": 47.477,
+      "lon": 1.733
+    },
+    "medias_web/Dendrocoptes_medius/photo/geum (iNaturalist)/inat_346866354.jpg": {
+      "date": "2024-01-18",
+      "lat": 49.279,
+      "lon": 2.348
+    },
+    "medias_web/Dendrocoptes_medius/photo/jacobl (iNaturalist)/inat_413375529.jpg": {
+      "date": "2024-05-29",
+      "lat": 44.775,
+      "lon": 1.142
+    },
+    "medias_web/Dendrocoptes_medius/photo/kayodegruijter (iNaturalist)/inat_308691383.jpg": {
+      "date": "2023-06-07",
+      "lat": 45.856,
+      "lon": 2.458
+    },
+    "medias_web/Dendrocoptes_medius/photo/larib-bonvier (iNaturalist)/inat_449358730.jpg": {
+      "date": "2024-11-01",
+      "lat": 46.036,
+      "lon": 5.58
+    },
+    "medias_web/Dendrocoptes_medius/photo/locriens (iNaturalist)/inat_58050360.jpg": {
+      "date": "2019-12-16",
+      "lat": 48.559,
+      "lon": 6.942
+    },
+    "medias_web/Dendrocoptes_medius/photo/louisarseguet (iNaturalist)/inat_775369269.jpg": {
+      "date": "2020-05-03",
+      "lat": 43.333,
+      "lon": 0.867
+    },
+    "medias_web/Dendrocoptes_medius/photo/matthieu_gauvain (iNaturalist)/inat_82927538.jpg": {
+      "date": "2020-07-04",
+      "lat": 49.459,
+      "lon": 3.742
+    },
+    "medias_web/Dendrocoptes_medius/photo/yann_lnv (iNaturalist)/inat_436965641.jpg": {
+      "date": "2022-03-27",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Dryocopus_martius/photo/anatole_perdrizet (iNaturalist)/inat_314040713.jpg": {
+      "date": "2023-08-26",
+      "lat": 48.739,
+      "lon": 2.049
+    },
+    "medias_web/Dryocopus_martius/photo/bilaltgd (iNaturalist)/inat_368407068.jpg": {
+      "date": "2024-04-14",
+      "lat": 45.676,
+      "lon": 1.418
+    },
+    "medias_web/Dryocopus_martius/photo/gedtranter (iNaturalist)/inat_334093911.jpg": {
+      "date": "2022-05-28",
+      "lat": 43.333,
+      "lon": 2.601
+    },
+    "medias_web/Dryocopus_martius/photo/highston (iNaturalist)/inat_262549748.jpg": {
+      "date": "2015-06-03",
+      "lat": 47.117,
+      "lon": -0.927
+    },
+    "medias_web/Dryocopus_martius/photo/just1hoy (iNaturalist)/inat_189062305.jpg": {
+      "date": "2022-04-15",
+      "lat": 46.577,
+      "lon": -1.704
+    },
+    "medias_web/Dryocopus_martius/photo/s_dbrd (iNaturalist)/inat_633103607.jpg": {
+      "date": "2026-04-04",
+      "lat": 43.333,
+      "lon": -0.619
+    },
+    "medias_web/Dryocopus_martius/photo/shadpike (iNaturalist)/inat_474490284.jpg": {
+      "date": "2025-02-21",
+      "lat": 47.838,
+      "lon": 0.134
+    },
+    "medias_web/Dryocopus_martius/photo/shadpike (iNaturalist)/inat_474490293.jpg": {
+      "date": "2025-02-21",
+      "lat": 47.838,
+      "lon": 0.134
+    },
+    "medias_web/Dryocopus_martius/photo/sofian_amellal (iNaturalist)/inat_760220040.jpg": {
+      "date": "2026-10-02",
+      "lat": 48.559,
+      "lon": 2.314
+    },
+    "medias_web/Dryocopus_martius/photo/thibaudaronson (iNaturalist)/inat_154393130.jpg": {
+      "date": "2021-08-30",
+      "lat": 47.658,
+      "lon": -3.076
+    },
+    "medias_web/Picoides_tridactylus/photo/antoine2684 (iNaturalist)/inat_605744958.jpg": {
+      "date": "2023-11-18",
+      "lat": 46.757,
+      "lon": 6.18
+    },
+    "medias_web/Picoides_tridactylus/photo/benoit_segerer (iNaturalist)/inat_551261905.jpg": {
+      "date": "2025-08-04",
+      "lat": 46.396,
+      "lon": 6.14
+    },
+    "medias_web/Picoides_tridactylus/photo/bigayon (iNaturalist)/inat_107166780.jpg": {
+      "date": "2019-04-21",
+      "lat": 46.577,
+      "lon": 6.16
+    },
+    "medias_web/Picoides_tridactylus/photo/eliot_fournial_ (iNaturalist)/inat_600978978.jpg": {
+      "date": "2025-11-09",
+      "lat": 46.577,
+      "lon": 6.16
+    },
+    "medias_web/Picoides_tridactylus/photo/kayodegruijter (iNaturalist)/inat_308679361.jpg": {
+      "date": "2023-07-11",
+      "lat": 46.577,
+      "lon": 6.16
+    },
+    "medias_web/Picoides_tridactylus/photo/kovacs-jc (iNaturalist)/inat_638455459.jpg": {
+      "date": "2025-08-04",
+      "lat": 46.396,
+      "lon": 6.14
+    },
+    "medias_web/Picoides_tridactylus/photo/olivier_morel (iNaturalist)/inat_242545262.jpg": {
+      "date": "2018-07-25",
+      "lat": 46.577,
+      "lon": 6.16
+    },
+    "medias_web/Picoides_tridactylus/photo/pdubois (iNaturalist)/inat_548599658.jpg": {
+      "date": "2025-08-03",
+      "lat": 46.577,
+      "lon": 6.16
+    },
+    "medias_web/Picoides_tridactylus/photo/pongo10 (iNaturalist)/inat_521585649.jpg": {
+      "date": "2025-05-31",
+      "lat": 46.577,
+      "lon": 6.16
+    },
+    "medias_web/Picoides_tridactylus/photo/thomas_bareyre (iNaturalist)/inat_170332447.jpg": {
+      "date": "2020-07-26",
+      "lat": 46.396,
+      "lon": 6.14
+    },
+    "medias_web/Picus_viridis/photo/ahmedm (iNaturalist)/inat_597219416.jpg": {
+      "date": "2025-12-03",
+      "lat": 45.495,
+      "lon": 4.498
+    },
+    "medias_web/Picus_viridis/photo/anatole_perdrizet (iNaturalist)/inat_593967557.jpg": {
+      "date": "2025-10-06",
+      "lat": 48.739,
+      "lon": 2.049
+    },
+    "medias_web/Picus_viridis/photo/aurelie_laurent (iNaturalist)/inat_116298923.jpg": {
+      "date": "2021-03-14",
+      "lat": 48.739,
+      "lon": 2.322
+    },
+    "medias_web/Picus_viridis/photo/botiker (iNaturalist)/inat_457121602.jpg": {
+      "date": "2024-12-14",
+      "lat": 48.198,
+      "lon": 3.109
+    },
+    "medias_web/Picus_viridis/photo/fabriceprugnaud (iNaturalist)/inat_541019012.jpg": {
+      "date": "2025-07-22",
+      "lat": 47.658,
+      "lon": 0.401
+    },
+    "medias_web/Picus_viridis/photo/huppe83 (iNaturalist)/inat_241235475.jpg": {
+      "date": "2022-11-02",
+      "lat": 46.396,
+      "lon": -1.437
+    },
+    "medias_web/Picus_viridis/photo/kimoya-sandy (iNaturalist)/inat_77181390.jpg": {
+      "date": "2020-06-06",
+      "lat": 48.378,
+      "lon": 2.035
+    },
+    "medias_web/Picus_viridis/photo/laetitiabarthoux (iNaturalist)/inat_101862385.jpg": {
+      "date": "2020-10-25",
+      "lat": 46.216,
+      "lon": 3.515
+    },
+    "medias_web/Picus_viridis/photo/link94 (iNaturalist)/inat_514536448.jpg": {
+      "date": "2025-05-28",
+      "lat": 46.577,
+      "lon": -1.442
+    },
+    "medias_web/Picus_viridis/photo/shadpike (iNaturalist)/inat_474491120.jpg": {
+      "date": "2025-02-22",
+      "lat": 47.838,
+      "lon": 0.134
+    },
+    "medias_web/Picus_viridis/photo/theburningones (iNaturalist)/inat_616049037.jpg": {
+      "date": "2026-02-15",
+      "lat": 48.559,
+      "lon": 1.225
     },
     "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2277.jpg": {
       "date": "2024-05-26"
@@ -12096,6 +12832,56 @@ const DONNEES = {
       "lat": 43.153,
       "lon": 5.557
     },
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_113727283.jpg": {
+      "date": "2021-02-22",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_175824998.jpg": {
+      "date": "2022-01-13",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Nannus_troglodytes/photo/alexislours (iNaturalist)/inat_177439349.jpg": {
+      "date": "2022-01-28",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Nannus_troglodytes/photo/deniscau (iNaturalist)/inat_170198264.jpg": {
+      "date": "2021-11-20",
+      "lat": 44.955,
+      "lon": 0.637
+    },
+    "medias_web/Nannus_troglodytes/photo/donalddavesne (iNaturalist)/inat_113803798.jpg": {
+      "date": "2021-02-22",
+      "lat": 48.378,
+      "lon": -4.476
+    },
+    "medias_web/Nannus_troglodytes/photo/francisbirlenbach (iNaturalist)/inat_346022377.jpg": {
+      "date": "2024-01-13",
+      "lat": 49.279,
+      "lon": 5.386
+    },
+    "medias_web/Nannus_troglodytes/photo/jeanne_japan (iNaturalist)/inat_59124057.jpg": {
+      "date": "2019-03-22",
+      "lat": 47.477,
+      "lon": -3.066
+    },
+    "medias_web/Nannus_troglodytes/photo/llorenzho (iNaturalist)/inat_253100473.jpg": {
+      "date": "2023-01-21",
+      "lat": 50.541,
+      "lon": 1.559
+    },
+    "medias_web/Nannus_troglodytes/photo/nono_flash (iNaturalist)/inat_231148006.jpg": {
+      "date": "2021-04-03",
+      "lat": 48.739,
+      "lon": 2.049
+    },
+    "medias_web/Nannus_troglodytes/photo/tigger31 (iNaturalist)/inat_337400798.jpg": {
+      "date": "2023-11-26",
+      "lat": 46.396,
+      "lon": -0.131
+    },
     "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2719.jpg": {
       "date": "2023-07-27"
     },
@@ -12207,6 +12993,6 @@ const DONNEES = {
       "date": "2024-03-30"
     }
   },
-  "taille_base": 174338
+  "taille_base": 174888
 };
-DONNEES.taille_base += 372057;
+DONNEES.taille_base += 412339;
