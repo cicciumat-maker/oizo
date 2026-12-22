@@ -497,16 +497,23 @@ function choisirIcone(actuelle, quandChoisie) {
         onclick: () => { f.fermer(); quandChoisie(cle); } }, iconeListe(cle)))),
     el('div', { class: 'bas', style: 'justify-content:flex-end' }, el('button', { class: 'lien', text: 'Annuler', onclick: () => f.fermer() }))));
 }
-// Listes proposées (par ordres). Modifiables ici : nom, petite description et ordres inclus.
+// Listes proposées. Modifiables ici : nom, petite description, icône et espèces incluses
+// (identifiants = nom latin avec « _ », comme les dossiers d'espèces).
 const LISTES_PROPOSEES = [
-  { id: 'p-passereaux', icone: 'mesange', nom: 'Passereaux', desc: 'Mésanges, fauvettes, merles, pinsons…', ordres: ['Passeriformes'] },
-  { id: 'p-rapaces', icone: 'aigle', nom: 'Rapaces', desc: 'Buses, faucons, milans, chouettes et hiboux', ordres: ['Accipitriformes', 'Falconiformes', 'Strigiformes'] },
-  { id: 'p-eau', icone: 'canard', nom: 'Oiseaux d’eau', desc: 'Canards, hérons, grèbes, cormorans, foulques…',
-    ordres: ['Anseriformes', 'Podicipediformes', 'Gaviiformes', 'Suliformes', 'Pelecaniformes', 'Ciconiiformes', 'Gruiformes', 'Phoenicopteriformes'] },
-  { id: 'p-limicoles', icone: 'becasse', nom: 'Limicoles, goélands et sternes', desc: 'Bécasseaux, chevaliers, mouettes…', ordres: ['Charadriiformes'] },
+  { id: 'p-communs', icone: 'merle', nom: 'Les 30 oiseaux les plus communs', desc: 'Jardins, parcs, campagne : ceux qu’on croise partout en France',
+    ids: ['Columba_palumbus', 'Turdus_merula', 'Fringilla_coelebs', 'Parus_major', 'Erithacus_rubecula', 'Sylvia_atricapilla', 'Sturnus_vulgaris',
+      'Passer_domesticus', 'Cyanistes_caeruleus', 'Phylloscopus_collybita', 'Corvus_corone', 'Streptopelia_decaocto', 'Nannus_troglodytes',
+      'Alauda_arvensis', 'Hirundo_rustica', 'Apus_apus', 'Pica_pica', 'Garrulus_glandarius', 'Prunella_modularis', 'Chloris_chloris',
+      'Carduelis_carduelis', 'Turdus_philomelos', 'Phoenicurus_ochruros', 'Motacilla_alba', 'Buteo_buteo', 'Falco_tinnunculus',
+      'Picus_viridis', 'Sitta_europaea', 'Certhia_brachydactyla', 'Ardea_cinerea'] },
+  { id: 'p-mesanges', icone: 'mesange', nom: 'Mésanges', desc: 'Les 7 mésanges et l’Orite à longue queue',
+    ids: ['Parus_major', 'Cyanistes_caeruleus', 'Periparus_ater', 'Lophophanes_cristatus', 'Poecile_palustris', 'Poecile_montanus',
+      'Cyanistes_cyanus', 'Aegithalos_caudatus'] },
+  { id: 'p-vautours', icone: 'aigle', nom: 'Vautours', desc: 'Les 4 vautours qui nichent en France',
+    ids: ['Gyps_fulvus', 'Aegypius_monachus', 'Neophron_percnopterus', 'Gypaetus_barbatus'] },
 ];
-const listesProposees = () => [{ ...listeToutes(), icone: 'moineau' }, ...LISTES_PROPOSEES.map(p => ({ id: p.id, icone: p.icone, nom: p.nom, desc: p.desc, type: 'criteres',
-  filtres: { ordres: p.ordres, groupes: [], regions: [], habitats: [] }, fixe: true }))];
+const listesProposees = () => [{ ...listeToutes(), icone: 'moineau' },
+  ...LISTES_PROPOSEES.map(p => ({ id: p.id, icone: p.icone, nom: p.nom, desc: p.desc, type: 'main', ids: p.ids, fixe: true }))];
 const trouverListe = id => listesProposees().find(l => l.id === id) || chargerListes().find(l => l.id === id);
 
 // =====================================================================
