@@ -1,31 +1,8 @@
 // Fichier généré automatiquement par mettre_a_jour_donnees.R
 // Ne pas modifier à la main : modifie le tableau Excel puis relance le script.
 const DONNEES = {
-  "regions": [
-    "Auvergne-Rhône-Alpes",
-    "Bourgogne-Franche-Comté",
-    "Bretagne",
-    "Centre-Val de Loire",
-    "Corse",
-    "Grand Est",
-    "Hauts-de-France",
-    "Île-de-France",
-    "Normandie",
-    "Nouvelle-Aquitaine",
-    "Occitanie",
-    "Pays de la Loire",
-    "Provence-Alpes-Côte d'Azur"
-  ],
-  "habitats": [
-    "Forêt de feuillus",
-    "Forêt de conifères",
-    "Bocage et haies",
-    "Milieux agricoles ouverts",
-    "Zones humides",
-    "Montagne",
-    "Falaises et milieux rocheux",
-    "Villes, parcs et jardins"
-  ],
+  "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Corse", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+  "habitats": ["Forêt de feuillus", "Forêt de conifères", "Bocage et haies", "Milieux agricoles ouverts", "Zones humides", "Montagne", "Falaises et milieux rocheux", "Villes, parcs et jardins"],
   "especes": [
     {
       "id": "Prunella_atrogularis",
@@ -199,9 +176,7 @@ const DONNEES = {
     {
       "id": "Egretta_gularis",
       "fr": "Aigrette des récifs",
-      "autres": [
-        "Aigrette à gorge blanche"
-      ],
+      "autres": ["Aigrette à gorge blanche"],
       "latin": "Egretta gularis",
       "groupe": "Aigrette",
       "famille": "Ardeidae",
@@ -221,15 +196,7 @@ const DONNEES = {
       "ordre": "Pelecaniformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN0137.jpg",
-        "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN2612.jpg",
-        "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN3037.jpg",
-        "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN3310.jpg",
-        "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN3372.jpg",
-        "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN7299.jpg",
-        "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN9978.jpg"
-      ],
+      "photos": ["medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN0137.jpg", "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN2612.jpg", "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN3037.jpg", "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN3310.jpg", "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN3372.jpg", "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN7299.jpg", "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN9978.jpg"],
       "sons": []
     },
     {
@@ -313,9 +280,7 @@ const DONNEES = {
     {
       "id": "Eremophila_alpestris",
       "fr": "Alouette haussecol",
-      "autres": [
-        "Alouette hausse-col"
-      ],
+      "autres": ["Alouette hausse-col"],
       "latin": "Eremophila alpestris",
       "groupe": "Alouette",
       "famille": "Alaudidae",
@@ -471,9 +436,7 @@ const DONNEES = {
     {
       "id": "Bartramia_longicauda",
       "fr": "Bartramie des champs",
-      "autres": [
-        "Maubèche des champs"
-      ],
+      "autres": ["Maubèche des champs"],
       "latin": "Bartramia longicauda",
       "groupe": "Bartramie",
       "famille": "Scolopacidae",
@@ -564,9 +527,7 @@ const DONNEES = {
     {
       "id": "Calidris_ruficollis",
       "fr": "Bécasseau à cou roux",
-      "autres": [
-        "Bécasseau à col roux"
-      ],
+      "autres": ["Bécasseau à col roux"],
       "latin": "Calidris ruficollis",
       "groupe": "Bécasseau",
       "famille": "Scolopacidae",
@@ -657,9 +618,7 @@ const DONNEES = {
     {
       "id": "Calidris_fuscicollis",
       "fr": "Bécasseau de Bonaparte",
-      "autres": [
-        "Bécasseau à croupion blanc"
-      ],
+      "autres": ["Bécasseau à croupion blanc"],
       "latin": "Calidris fuscicollis",
       "groupe": "Bécasseau",
       "famille": "Scolopacidae",
@@ -737,9 +696,7 @@ const DONNEES = {
     {
       "id": "Calidris_subruficollis",
       "fr": "Bécasseau rousset",
-      "autres": [
-        "Bécasseau roussâtre"
-      ],
+      "autres": ["Bécasseau roussâtre"],
       "latin": "Calidris subruficollis",
       "groupe": "Bécasseau",
       "famille": "Scolopacidae",
@@ -759,11 +716,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Calidris_alba/photo/matteo cicciu/DSCN6279.jpg",
-        "medias_web/Calidris_alba/photo/matteo cicciu/DSCN6282.jpg",
-        "medias_web/Calidris_alba/photo/matteo cicciu/DSCN6845.jpg"
-      ],
+      "photos": ["medias_web/Calidris_alba/photo/matteo cicciu/DSCN6279.jpg", "medias_web/Calidris_alba/photo/matteo cicciu/DSCN6282.jpg", "medias_web/Calidris_alba/photo/matteo cicciu/DSCN6845.jpg"],
       "sons": []
     },
     {
@@ -782,9 +735,7 @@ const DONNEES = {
     {
       "id": "Calidris_melanotos",
       "fr": "Bécasseau tacheté",
-      "autres": [
-        "Bécasseau à poitrine cendrée"
-      ],
+      "autres": ["Bécasseau à poitrine cendrée"],
       "latin": "Calidris melanotos",
       "groupe": "Bécasseau",
       "famille": "Scolopacidae",
@@ -804,14 +755,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5051.jpg",
-        "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5120.jpg",
-        "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5135.jpg",
-        "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5265.jpg",
-        "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5279.jpg",
-        "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN6501.jpg"
-      ],
+      "photos": ["medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5051.jpg", "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5120.jpg", "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5135.jpg", "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5265.jpg", "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN5279.jpg", "medias_web/Calidris_alpina/photo/matteo cicciu/DSCN6501.jpg"],
       "sons": []
     },
     {
@@ -830,9 +774,7 @@ const DONNEES = {
     {
       "id": "Limnodromus_griseus",
       "fr": "Bécassin à bec court",
-      "autres": [
-        "Bécassin roux"
-      ],
+      "autres": ["Bécassin roux"],
       "latin": "Limnodromus griseus",
       "groupe": "Bécassin",
       "famille": "Scolopacidae",
@@ -878,12 +820,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4065.jpg",
-        "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4183.jpg",
-        "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4188.jpg",
-        "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4430.jpg"
-      ],
+      "photos": ["medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4065.jpg", "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4183.jpg", "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4188.jpg", "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4430.jpg"],
       "sons": []
     },
     {
@@ -948,10 +885,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4504.jpg",
-        "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4509.jpg"
-      ],
+      "photos": ["medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4504.jpg", "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4509.jpg"],
       "sons": []
     },
     {
@@ -964,19 +898,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Motacilla_alba/photo/matteo cicciu/Bergeronnette grise 2.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN0440.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN0447.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN2010.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN3518.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN3789.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN5039.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN5450.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN8348.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN9322.jpg",
-        "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN9342.jpg"
-      ],
+      "photos": ["medias_web/Motacilla_alba/photo/matteo cicciu/Bergeronnette grise 2.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN0440.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN0447.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN2010.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN3518.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN3789.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN5039.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN5450.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN8348.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN9322.jpg", "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN9342.jpg"],
       "sons": []
     },
     {
@@ -989,10 +911,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5645.jpg",
-        "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5686.jpg"
-      ],
+      "photos": ["medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5645.jpg", "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5686.jpg"],
       "sons": []
     },
     {
@@ -1070,10 +989,7 @@ const DONNEES = {
       "ordre": "Pelecaniformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Nycticorax_nycticorax/photo/matteo cicciu/DSCN2495.jpg",
-        "medias_web/Nycticorax_nycticorax/photo/matteo cicciu/DSCN2506.jpg"
-      ],
+      "photos": ["medias_web/Nycticorax_nycticorax/photo/matteo cicciu/DSCN2495.jpg", "medias_web/Nycticorax_nycticorax/photo/matteo cicciu/DSCN2506.jpg"],
       "sons": []
     },
     {
@@ -1151,11 +1067,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Pyrrhula_pyrrhula/photo/matteo cicciu/DSCN7522.jpg",
-        "medias_web/Pyrrhula_pyrrhula/photo/matteo cicciu/DSCN7527.jpg",
-        "medias_web/Pyrrhula_pyrrhula/photo/matteo cicciu/DSCN7535.jpg"
-      ],
+      "photos": ["medias_web/Pyrrhula_pyrrhula/photo/matteo cicciu/DSCN7522.jpg", "medias_web/Pyrrhula_pyrrhula/photo/matteo cicciu/DSCN7527.jpg", "medias_web/Pyrrhula_pyrrhula/photo/matteo cicciu/DSCN7535.jpg"],
       "sons": []
     },
     {
@@ -1291,9 +1203,7 @@ const DONNEES = {
     {
       "id": "Plectrophenax_nivalis",
       "fr": "Bruant des neiges",
-      "autres": [
-        "Plectrophane des neiges"
-      ],
+      "autres": ["Plectrophane des neiges"],
       "latin": "Plectrophenax nivalis",
       "groupe": "Bruant",
       "famille": "Calcariidae",
@@ -1326,11 +1236,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Schoeniclus_schoeniclus/photo/matteo cicciu/DSCN8146.jpg",
-        "medias_web/Schoeniclus_schoeniclus/photo/matteo cicciu/DSCN8155.jpg",
-        "medias_web/Schoeniclus_schoeniclus/photo/matteo cicciu/DSCN8160.jpg"
-      ],
+      "photos": ["medias_web/Schoeniclus_schoeniclus/photo/matteo cicciu/DSCN8146.jpg", "medias_web/Schoeniclus_schoeniclus/photo/matteo cicciu/DSCN8155.jpg", "medias_web/Schoeniclus_schoeniclus/photo/matteo cicciu/DSCN8160.jpg"],
       "sons": []
     },
     {
@@ -1388,9 +1294,7 @@ const DONNEES = {
     {
       "id": "Calcarius_lapponicus",
       "fr": "Bruant lapon",
-      "autres": [
-        "Plectrophane lapon"
-      ],
+      "autres": ["Plectrophane lapon"],
       "latin": "Calcarius lapponicus",
       "groupe": "Bruant",
       "famille": "Calcariidae",
@@ -1462,11 +1366,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Emberiza_calandra/photo/matteo cicciu/DSCN0059.jpg",
-        "medias_web/Emberiza_calandra/photo/matteo cicciu/DSCN1825.jpg",
-        "medias_web/Emberiza_calandra/photo/matteo cicciu/DSCN1827.jpg"
-      ],
+      "photos": ["medias_web/Emberiza_calandra/photo/matteo cicciu/DSCN0059.jpg", "medias_web/Emberiza_calandra/photo/matteo cicciu/DSCN1825.jpg", "medias_web/Emberiza_calandra/photo/matteo cicciu/DSCN1827.jpg"],
       "sons": []
     },
     {
@@ -1524,9 +1424,7 @@ const DONNEES = {
     {
       "id": "Circus_hudsonius",
       "fr": "Busard d'Amérique",
-      "autres": [
-        "Busard des marais"
-      ],
+      "autres": ["Busard des marais"],
       "latin": "Circus hudsonius",
       "groupe": "Busard",
       "famille": "Accipitridae",
@@ -1624,13 +1522,7 @@ const DONNEES = {
       "ordre": "Accipitriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN6886.jpg",
-        "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN7747.jpg",
-        "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN9005.jpg",
-        "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN9348.jpg",
-        "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN9351.jpg"
-      ],
+      "photos": ["medias_web/Buteo_buteo/photo/matteo cicciu/DSCN6886.jpg", "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN7747.jpg", "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN9005.jpg", "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN9348.jpg", "medias_web/Buteo_buteo/photo/matteo cicciu/DSCN9351.jpg"],
       "sons": []
     },
     {
@@ -1675,9 +1567,7 @@ const DONNEES = {
     {
       "id": "Mareca_americana",
       "fr": "Canard à front blanc",
-      "autres": [
-        "Canard d'Amérique"
-      ],
+      "autres": ["Canard d'Amérique"],
       "latin": "Mareca americana",
       "groupe": "Canard",
       "famille": "Anatidae",
@@ -1710,15 +1600,7 @@ const DONNEES = {
       "ordre": "Anseriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN3479.jpg",
-        "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN4738.jpg",
-        "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN7916.jpg",
-        "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN7940.jpg",
-        "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8660.jpg",
-        "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8673.jpg",
-        "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8801.jpg"
-      ],
+      "photos": ["medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN3479.jpg", "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN4738.jpg", "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN7916.jpg", "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN7940.jpg", "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8660.jpg", "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8673.jpg", "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8801.jpg"],
       "sons": []
     },
     {
@@ -1848,23 +1730,13 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0041.jpg",
-        "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0050.jpg",
-        "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2423.jpg",
-        "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2471.jpg",
-        "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4084.jpg",
-        "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4232.jpg",
-        "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN9163.jpg"
-      ],
+      "photos": ["medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0041.jpg", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0050.jpg", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2423.jpg", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2471.jpg", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4084.jpg", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4232.jpg", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN9163.jpg"],
       "sons": []
     },
     {
       "id": "Tringa_flavipes",
       "fr": "Chevalier à pattes jaunes",
-      "autres": [
-        "Petit Chevalier"
-      ],
+      "autres": ["Petit Chevalier"],
       "latin": "Tringa flavipes",
       "groupe": "Chevalier",
       "famille": "Scolopacidae",
@@ -1916,9 +1788,7 @@ const DONNEES = {
     {
       "id": "Tringa_melanoleuca",
       "fr": "Chevalier criard",
-      "autres": [
-        "Grand Chevalier"
-      ],
+      "autres": ["Grand Chevalier"],
       "latin": "Tringa melanoleuca",
       "groupe": "Chevalier",
       "famille": "Scolopacidae",
@@ -1931,22 +1801,14 @@ const DONNEES = {
     {
       "id": "Tringa_ochropus",
       "fr": "Chevalier cul-blanc",
-      "autres": [
-        "Chevalier culblanc"
-      ],
+      "autres": ["Chevalier culblanc"],
       "latin": "Tringa ochropus",
       "groupe": "Chevalier",
       "famille": "Scolopacidae",
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN2625.jpg",
-        "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN2718.jpg",
-        "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN4866.jpg",
-        "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN4896.jpg",
-        "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN4898.jpg"
-      ],
+      "photos": ["medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN2625.jpg", "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN2718.jpg", "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN4866.jpg", "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN4896.jpg", "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN4898.jpg"],
       "sons": []
     },
     {
@@ -2011,9 +1873,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Actitis_hypoleucos/photo/matteo cicciu/DSCN7242.jpg"
-      ],
+      "photos": ["medias_web/Actitis_hypoleucos/photo/matteo cicciu/DSCN7242.jpg"],
       "sons": []
     },
     {
@@ -2136,9 +1996,7 @@ const DONNEES = {
     {
       "id": "Aegolius_funereus",
       "fr": "Chouette de Tengmalm",
-      "autres": [
-        "Nyctale de Tengmalm"
-      ],
+      "autres": ["Nyctale de Tengmalm"],
       "latin": "Aegolius funereus",
       "groupe": "Chouette",
       "famille": "Strigidae",
@@ -2151,9 +2009,7 @@ const DONNEES = {
     {
       "id": "Surnia_ulula",
       "fr": "Chouette épervière",
-      "autres": [
-        "Épervière boréale"
-      ],
+      "autres": ["Épervière boréale"],
       "latin": "Surnia ulula",
       "groupe": "Chouette",
       "famille": "Strigidae",
@@ -2166,9 +2022,7 @@ const DONNEES = {
     {
       "id": "Strix_aluco",
       "fr": "Chouette hulotte",
-      "autres": [
-        "Chat-huant"
-      ],
+      "autres": ["Chat-huant"],
       "latin": "Strix aluco",
       "groupe": "Chouette",
       "famille": "Strigidae",
@@ -2188,18 +2042,7 @@ const DONNEES = {
       "ordre": "Ciconiiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0040.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0048.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0056.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0553.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0591.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0626.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN1000.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN1619.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN3937.jpg",
-        "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN9020.jpg"
-      ],
+      "photos": ["medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0040.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0048.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0056.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0553.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0591.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN0626.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN1000.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN1619.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN3937.jpg", "medias_web/Ciconia_ciconia/photo/matteo cicciu/DSCN9020.jpg"],
       "sons": []
     },
     {
@@ -2225,10 +2068,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Cinclus_cinclus/photo/matteo cicciu/DSCN0240.jpg",
-        "medias_web/Cinclus_cinclus/photo/matteo cicciu/DSCN0248.jpg"
-      ],
+      "photos": ["medias_web/Cinclus_cinclus/photo/matteo cicciu/DSCN0240.jpg", "medias_web/Cinclus_cinclus/photo/matteo cicciu/DSCN0248.jpg"],
       "sons": []
     },
     {
@@ -2254,10 +2094,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Cisticola_juncidis/photo/matteo cicciu/DSCN9111.jpg",
-        "medias_web/Cisticola_juncidis/photo/matteo cicciu/DSCN9112.jpg"
-      ],
+      "photos": ["medias_web/Cisticola_juncidis/photo/matteo cicciu/DSCN9111.jpg", "medias_web/Cisticola_juncidis/photo/matteo cicciu/DSCN9112.jpg"],
       "sons": []
     },
     {
@@ -2413,9 +2250,7 @@ const DONNEES = {
       "ordre": "Suliformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Gulosus_aristotelis/photo/matteo cicciu/DSCN7989.jpg"
-      ],
+      "photos": ["medias_web/Gulosus_aristotelis/photo/matteo cicciu/DSCN7989.jpg"],
       "sons": []
     },
     {
@@ -2441,12 +2276,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Corvus_corone/photo/matteo cicciu/DSCN0182.jpg",
-        "medias_web/Corvus_corone/photo/matteo cicciu/DSCN0550.jpg",
-        "medias_web/Corvus_corone/photo/matteo cicciu/DSCN6177.jpg",
-        "medias_web/Corvus_corone/photo/matteo cicciu/DSCN8719.jpg"
-      ],
+      "photos": ["medias_web/Corvus_corone/photo/matteo cicciu/DSCN0182.jpg", "medias_web/Corvus_corone/photo/matteo cicciu/DSCN0550.jpg", "medias_web/Corvus_corone/photo/matteo cicciu/DSCN6177.jpg", "medias_web/Corvus_corone/photo/matteo cicciu/DSCN8719.jpg"],
       "sons": []
     },
     {
@@ -2524,10 +2354,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Numenius_arquata/photo/matteo cicciu/DSCN7195.jpg",
-        "medias_web/Numenius_arquata/photo/matteo cicciu/DSCN7215.jpg"
-      ],
+      "photos": ["medias_web/Numenius_arquata/photo/matteo cicciu/DSCN7195.jpg", "medias_web/Numenius_arquata/photo/matteo cicciu/DSCN7215.jpg"],
       "sons": []
     },
     {
@@ -2592,12 +2419,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Pyrrhocorax_pyrrhocorax/photo/matteo cicciu/DSCN7771.jpg",
-        "medias_web/Pyrrhocorax_pyrrhocorax/photo/matteo cicciu/DSCN7774.jpg",
-        "medias_web/Pyrrhocorax_pyrrhocorax/photo/matteo cicciu/DSCN7777.jpg",
-        "medias_web/Pyrrhocorax_pyrrhocorax/photo/matteo cicciu/DSCN7783.jpg"
-      ],
+      "photos": ["medias_web/Pyrrhocorax_pyrrhocorax/photo/matteo cicciu/DSCN7771.jpg", "medias_web/Pyrrhocorax_pyrrhocorax/photo/matteo cicciu/DSCN7774.jpg", "medias_web/Pyrrhocorax_pyrrhocorax/photo/matteo cicciu/DSCN7777.jpg", "medias_web/Pyrrhocorax_pyrrhocorax/photo/matteo cicciu/DSCN7783.jpg"],
       "sons": []
     },
     {
@@ -2629,9 +2451,7 @@ const DONNEES = {
     {
       "id": "Cygnus_columbianus",
       "fr": "Cygne de Bewick",
-      "autres": [
-        "Cygne siffleur"
-      ],
+      "autres": ["Cygne siffleur"],
       "latin": "Cygnus columbianus",
       "groupe": "Cygne",
       "famille": "Anatidae",
@@ -2664,17 +2484,7 @@ const DONNEES = {
       "ordre": "Anseriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5337.jpg",
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5352.jpg",
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5750.jpg",
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5755.jpg",
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5772.jpg",
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5800.jpg",
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9490.jpg",
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9630.jpg",
-        "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9807.jpg"
-      ],
+      "photos": ["medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5337.jpg", "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5352.jpg", "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5750.jpg", "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5755.jpg", "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5772.jpg", "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN5800.jpg", "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9490.jpg", "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9630.jpg", "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9807.jpg"],
       "sons": []
     },
     {
@@ -2745,9 +2555,7 @@ const DONNEES = {
     {
       "id": "Tyto_alba",
       "fr": "Effraie des clochers",
-      "autres": [
-        "Chouette effraie"
-      ],
+      "autres": ["Chouette effraie"],
       "latin": "Tyto alba",
       "groupe": "Chouette",
       "famille": "Tytonidae",
@@ -2910,18 +2718,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN4598.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN4646.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN4659.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN5447.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN5997.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN7752.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN8205.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN8313.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN9201.jpg",
-        "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN9214.jpg"
-      ],
+      "photos": ["medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN4598.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN4646.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN4659.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN5447.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN5997.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN7752.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN8205.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN8313.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN9201.jpg", "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN9214.jpg"],
       "sons": []
     },
     {
@@ -2986,17 +2783,7 @@ const DONNEES = {
       "ordre": "Falconiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN0175.jpg",
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2383.jpg",
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2400.jpg",
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2426.jpg",
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2434.jpg",
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2446.jpg",
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2462.jpg",
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN7966.jpg",
-        "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN8009.jpg"
-      ],
+      "photos": ["medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN0175.jpg", "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2383.jpg", "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2400.jpg", "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2426.jpg", "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2434.jpg", "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2446.jpg", "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN2462.jpg", "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN7966.jpg", "medias_web/Falco_tinnunculus/photo/matteo cicciu/DSCN8009.jpg"],
       "sons": []
     },
     {
@@ -3152,10 +2939,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Sylvia_atricapilla/photo/matteo cicciu/DSCN8706.jpg",
-        "medias_web/Sylvia_atricapilla/photo/matteo cicciu/DSCN9678.jpg"
-      ],
+      "photos": ["medias_web/Sylvia_atricapilla/photo/matteo cicciu/DSCN8706.jpg", "medias_web/Sylvia_atricapilla/photo/matteo cicciu/DSCN9678.jpg"],
       "sons": []
     },
     {
@@ -3259,9 +3043,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Curruca_communis/photo/matteo cicciu/DSCN4219.jpg"
-      ],
+      "photos": ["medias_web/Curruca_communis/photo/matteo cicciu/DSCN4219.jpg"],
       "sons": []
     },
     {
@@ -3436,9 +3218,7 @@ const DONNEES = {
     {
       "id": "Fulica_cristata",
       "fr": "Foulque caronculée",
-      "autres": [
-        "Foulque à crête"
-      ],
+      "autres": ["Foulque à crête"],
       "latin": "Fulica cristata",
       "groupe": "Foulque",
       "famille": "Rallidae",
@@ -3458,12 +3238,7 @@ const DONNEES = {
       "ordre": "Gruiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0089.jpg",
-        "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0105.jpg",
-        "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0127.jpg",
-        "medias_web/Fulica_atra/photo/matteo cicciu/DSCN9794.jpg"
-      ],
+      "photos": ["medias_web/Fulica_atra/photo/matteo cicciu/DSCN0089.jpg", "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0105.jpg", "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0127.jpg", "medias_web/Fulica_atra/photo/matteo cicciu/DSCN9794.jpg"],
       "sons": []
     },
     {
@@ -3482,9 +3257,7 @@ const DONNEES = {
     {
       "id": "Aythya_collaris",
       "fr": "Fuligule à bec cerclé",
-      "autres": [
-        "Fuligule à collier"
-      ],
+      "autres": ["Fuligule à collier"],
       "latin": "Aythya collaris",
       "groupe": "Fuligule",
       "famille": "Anatidae",
@@ -3510,9 +3283,7 @@ const DONNEES = {
     {
       "id": "Aythya_affinis",
       "fr": "Fuligule à tête noire",
-      "autres": [
-        "Petit Fuligule"
-      ],
+      "autres": ["Petit Fuligule"],
       "latin": "Aythya affinis",
       "groupe": "Fuligule",
       "famille": "Anatidae",
@@ -3623,14 +3394,7 @@ const DONNEES = {
       "ordre": "Gruiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2575.jpg",
-        "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2765.jpg",
-        "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2776.jpg",
-        "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2782.jpg",
-        "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN3392.jpg",
-        "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN3401.jpg"
-      ],
+      "photos": ["medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2575.jpg", "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2765.jpg", "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2776.jpg", "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2782.jpg", "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN3392.jpg", "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN3401.jpg"],
       "sons": []
     },
     {
@@ -3662,9 +3426,7 @@ const DONNEES = {
     {
       "id": "Bucephala_albeola",
       "fr": "Garrot albéole",
-      "autres": [
-        "Petit Garrot"
-      ],
+      "autres": ["Petit Garrot"],
       "latin": "Bucephala albeola",
       "groupe": "Garrot",
       "famille": "Anatidae",
@@ -3697,9 +3459,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Garrulus_glandarius/photo/matteo cicciu/DSCN0871.jpg"
-      ],
+      "photos": ["medias_web/Garrulus_glandarius/photo/matteo cicciu/DSCN0871.jpg"],
       "sons": []
     },
     {
@@ -3842,17 +3602,13 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Ficedula_hypoleuca/photo/matteo cicciu/DSCN0684.jpg"
-      ],
+      "photos": ["medias_web/Ficedula_hypoleuca/photo/matteo cicciu/DSCN0684.jpg"],
       "sons": []
     },
     {
       "id": "Muscicapa_tyrrhenica",
       "fr": "Gobemouche tyrrhénien",
-      "autres": [
-        "Gobemouche méditerranéen"
-      ],
+      "autres": ["Gobemouche méditerranéen"],
       "latin": "Muscicapa tyrrhenica",
       "groupe": "Gobemouche",
       "famille": "Muscicapidae",
@@ -3865,9 +3621,7 @@ const DONNEES = {
     {
       "id": "Larus_glaucoides",
       "fr": "Goéland à ailes blanches",
-      "autres": [
-        "Goéland arctique"
-      ],
+      "autres": ["Goéland arctique"],
       "latin": "Larus glaucoides",
       "groupe": "Goéland",
       "famille": "Laridae",
@@ -3900,14 +3654,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6398.jpg",
-        "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6446.jpg",
-        "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6580.jpg",
-        "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6672.jpg",
-        "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN7621.jpg",
-        "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN7632.jpg"
-      ],
+      "photos": ["medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6398.jpg", "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6446.jpg", "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6580.jpg", "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6672.jpg", "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN7621.jpg", "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN7632.jpg"],
       "sons": []
     },
     {
@@ -3952,9 +3699,7 @@ const DONNEES = {
     {
       "id": "Larus_smithsonianus",
       "fr": "Goéland d'Amérique",
-      "autres": [
-        "Goéland hudsonien"
-      ],
+      "autres": ["Goéland hudsonien"],
       "latin": "Larus smithsonianus",
       "groupe": "Goéland",
       "famille": "Laridae",
@@ -3980,9 +3725,7 @@ const DONNEES = {
     {
       "id": "Larus_vegae",
       "fr": "Goéland de la Vega",
-      "autres": [
-        "Goéland de la Véga"
-      ],
+      "autres": ["Goéland de la Véga"],
       "latin": "Larus vegae",
       "groupe": "Goéland",
       "famille": "Laridae",
@@ -4028,9 +3771,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Larus_michahellis/photo/matteo cicciu/Goéland leucophée 1.jpg"
-      ],
+      "photos": ["medias_web/Larus_michahellis/photo/matteo cicciu/Goéland leucophée 1.jpg"],
       "sons": []
     },
     {
@@ -4043,12 +3784,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6368.jpg",
-        "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6589.jpg",
-        "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6624.jpg",
-        "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6887.jpg"
-      ],
+      "photos": ["medias_web/Larus_marinus/photo/matteo cicciu/DSCN6368.jpg", "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6589.jpg", "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6624.jpg", "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6887.jpg"],
       "sons": []
     },
     {
@@ -4111,20 +3847,8 @@ const DONNEES = {
       "groupe": "Hibou",
       "famille": "Strigidae",
       "ordre": "Strigiformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Centre-Val de Loire",
-        "Grand Est",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Milieux agricoles ouverts",
-        "Montagne",
-        "Falaises et milieux rocheux"
-      ],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Centre-Val de Loire", "Grand Est", "Nouvelle-Aquitaine", "Occitanie", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Milieux agricoles ouverts", "Montagne", "Falaises et milieux rocheux"],
       "photos": [],
       "sons": []
     },
@@ -4138,9 +3862,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Corvus_corax/photo/matteo cicciu/Grand corbeau 10 10 25.jpg"
-      ],
+      "photos": ["medias_web/Corvus_corax/photo/matteo cicciu/Grand corbeau 10 10 25.jpg"],
       "sons": []
     },
     {
@@ -4153,35 +3875,20 @@ const DONNEES = {
       "ordre": "Suliformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN1369.jpg",
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN2551.jpg",
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN2715.jpg",
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN4636.jpg",
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN7064.jpg",
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN7069.jpg",
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN8077.jpg",
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN9296.jpg",
-        "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN9966.jpg"
-      ],
+      "photos": ["medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN1369.jpg", "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN2551.jpg", "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN2715.jpg", "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN4636.jpg", "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN7064.jpg", "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN7069.jpg", "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN8077.jpg", "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN9296.jpg", "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN9966.jpg"],
       "sons": []
     },
     {
       "id": "Charadrius_hiaticula",
       "fr": "Grand Gravelot",
-      "autres": [
-        "Pluvier grand-gravelot"
-      ],
+      "autres": ["Pluvier grand-gravelot"],
       "latin": "Charadrius hiaticula",
       "groupe": "Gravelot",
       "famille": "Charadriidae",
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Charadrius_hiaticula/photo/matteo cicciu/DSCN6491.jpg",
-        "medias_web/Charadrius_hiaticula/photo/matteo cicciu/DSCN6504.jpg"
-      ],
+      "photos": ["medias_web/Charadrius_hiaticula/photo/matteo cicciu/DSCN6491.jpg", "medias_web/Charadrius_hiaticula/photo/matteo cicciu/DSCN6504.jpg"],
       "sons": []
     },
     {
@@ -4246,18 +3953,13 @@ const DONNEES = {
       "ordre": "Pelecaniformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Ardea_alba/photo/matteo cicciu/DSCN6763.jpg",
-        "medias_web/Ardea_alba/photo/matteo cicciu/DSCN8791.jpg"
-      ],
+      "photos": ["medias_web/Ardea_alba/photo/matteo cicciu/DSCN6763.jpg", "medias_web/Ardea_alba/photo/matteo cicciu/DSCN8791.jpg"],
       "sons": []
     },
     {
       "id": "Anarhynchus_alexandrinus",
       "fr": "Gravelot à collier interrompu",
-      "autres": [
-        "Pluvier à collier interrompu"
-      ],
+      "autres": ["Pluvier à collier interrompu"],
       "latin": "Anarhynchus alexandrinus",
       "groupe": "Gravelot",
       "famille": "Charadriidae",
@@ -4270,9 +3972,7 @@ const DONNEES = {
     {
       "id": "Anarhynchus_leschenaultii",
       "fr": "Gravelot de Leschenault",
-      "autres": [
-        "Pluvier de Leschenault"
-      ],
+      "autres": ["Pluvier de Leschenault"],
       "latin": "Anarhynchus leschenaultii",
       "groupe": "Gravelot",
       "famille": "Charadriidae",
@@ -4285,9 +3985,7 @@ const DONNEES = {
     {
       "id": "Charadrius_vociferus",
       "fr": "Gravelot kildir",
-      "autres": [
-        "Pluvier kildir"
-      ],
+      "autres": ["Pluvier kildir"],
       "latin": "Charadrius vociferus",
       "groupe": "Gravelot",
       "famille": "Charadriidae",
@@ -4300,9 +3998,7 @@ const DONNEES = {
     {
       "id": "Anarhynchus_mongolus",
       "fr": "Gravelot mongol",
-      "autres": [
-        "Pluvier de Mongolie"
-      ],
+      "autres": ["Pluvier de Mongolie"],
       "latin": "Anarhynchus mongolus",
       "groupe": "Gravelot",
       "famille": "Charadriidae",
@@ -4315,9 +4011,7 @@ const DONNEES = {
     {
       "id": "Anarhynchus_pecuarius",
       "fr": "Gravelot pâtre",
-      "autres": [
-        "Pluvier pâtre"
-      ],
+      "autres": ["Pluvier pâtre"],
       "latin": "Anarhynchus pecuarius",
       "groupe": "Gravelot",
       "famille": "Charadriidae",
@@ -4330,9 +4024,7 @@ const DONNEES = {
     {
       "id": "Charadrius_semipalmatus",
       "fr": "Gravelot semipalmé",
-      "autres": [
-        "Pluvier semipalmé"
-      ],
+      "autres": ["Pluvier semipalmé"],
       "latin": "Charadrius semipalmatus",
       "groupe": "Gravelot",
       "famille": "Charadriidae",
@@ -4404,15 +4096,7 @@ const DONNEES = {
       "ordre": "Podicipediformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN0093.jpg",
-        "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN0096.jpg",
-        "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN0875.jpg",
-        "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN0876.jpg",
-        "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN2328.jpg",
-        "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN2376.jpg",
-        "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN8137.jpg"
-      ],
+      "photos": ["medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN0093.jpg", "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN0096.jpg", "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN0875.jpg", "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN0876.jpg", "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN2328.jpg", "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN2376.jpg", "medias_web/Podiceps_cristatus/photo/matteo cicciu/DSCN8137.jpg"],
       "sons": []
     },
     {
@@ -4451,12 +4135,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Certhia_brachydactyla/photo/matteo cicciu/DSCN6367.jpg",
-        "medias_web/Certhia_brachydactyla/photo/matteo cicciu/DSCN6674.jpg",
-        "medias_web/Certhia_brachydactyla/photo/matteo cicciu/DSCN6682.jpg",
-        "medias_web/Certhia_brachydactyla/photo/matteo cicciu/DSCN7521.jpg"
-      ],
+      "photos": ["medias_web/Certhia_brachydactyla/photo/matteo cicciu/DSCN6367.jpg", "medias_web/Certhia_brachydactyla/photo/matteo cicciu/DSCN6674.jpg", "medias_web/Certhia_brachydactyla/photo/matteo cicciu/DSCN6682.jpg", "medias_web/Certhia_brachydactyla/photo/matteo cicciu/DSCN7521.jpg"],
       "sons": []
     },
     {
@@ -4599,10 +4278,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Turdus_viscivorus/photo/matteo cicciu/DSCN6437.jpg",
-        "medias_web/Turdus_viscivorus/photo/matteo cicciu/DSCN6444.jpg"
-      ],
+      "photos": ["medias_web/Turdus_viscivorus/photo/matteo cicciu/DSCN6437.jpg", "medias_web/Turdus_viscivorus/photo/matteo cicciu/DSCN6444.jpg"],
       "sons": []
     },
     {
@@ -4628,13 +4304,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Turdus_pilaris/photo/matteo cicciu/1 DSCN8233.jpg",
-        "medias_web/Turdus_pilaris/photo/matteo cicciu/1 DSCN8848.jpg",
-        "medias_web/Turdus_pilaris/photo/matteo cicciu/2 DSCN8233.jpg",
-        "medias_web/Turdus_pilaris/photo/matteo cicciu/DSCN9027.jpg",
-        "medias_web/Turdus_pilaris/photo/matteo cicciu/DSCN9035.jpg"
-      ],
+      "photos": ["medias_web/Turdus_pilaris/photo/matteo cicciu/1 DSCN8233.jpg", "medias_web/Turdus_pilaris/photo/matteo cicciu/1 DSCN8848.jpg", "medias_web/Turdus_pilaris/photo/matteo cicciu/2 DSCN8233.jpg", "medias_web/Turdus_pilaris/photo/matteo cicciu/DSCN9027.jpg", "medias_web/Turdus_pilaris/photo/matteo cicciu/DSCN9035.jpg"],
       "sons": []
     },
     {
@@ -4647,9 +4317,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Turdus_iliacus/photo/matteo cicciu/DSCN9193.jpg"
-      ],
+      "photos": ["medias_web/Turdus_iliacus/photo/matteo cicciu/DSCN9193.jpg"],
       "sons": []
     },
     {
@@ -4668,9 +4336,7 @@ const DONNEES = {
     {
       "id": "Turdus_obscurus",
       "fr": "Grive obscure",
-      "autres": [
-        "Merle obscur"
-      ],
+      "autres": ["Merle obscur"],
       "latin": "Turdus obscurus",
       "groupe": "Grive",
       "famille": "Turdidae",
@@ -4696,19 +4362,14 @@ const DONNEES = {
     {
       "id": "Coccothraustes_coccothraustes",
       "fr": "Grosbec casse-noyaux",
-      "autres": [
-        "Gros-bec casse-noyaux"
-      ],
+      "autres": ["Gros-bec casse-noyaux"],
       "latin": "Coccothraustes coccothraustes",
       "groupe": "Grosbec",
       "famille": "Fringillidae",
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Coccothraustes_coccothraustes/photo/matteo cicciu/DSCN8498.jpg",
-        "medias_web/Coccothraustes_coccothraustes/photo/matteo cicciu/DSCN8980.jpg"
-      ],
+      "photos": ["medias_web/Coccothraustes_coccothraustes/photo/matteo cicciu/DSCN8498.jpg", "medias_web/Coccothraustes_coccothraustes/photo/matteo cicciu/DSCN8980.jpg"],
       "sons": []
     },
     {
@@ -4734,10 +4395,7 @@ const DONNEES = {
       "ordre": "Gruiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Grus_grus/photo/matteo cicciu/DSCN5822.jpg",
-        "medias_web/Grus_grus/photo/matteo cicciu/DSCN5826.jpg"
-      ],
+      "photos": ["medias_web/Grus_grus/photo/matteo cicciu/DSCN5822.jpg", "medias_web/Grus_grus/photo/matteo cicciu/DSCN5826.jpg"],
       "sons": []
     },
     {
@@ -4776,12 +4434,7 @@ const DONNEES = {
       "ordre": "Coraciiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Merops_apiaster/photo/matteo cicciu/DSCN4050.jpg",
-        "medias_web/Merops_apiaster/photo/matteo cicciu/DSCN4253.jpg",
-        "medias_web/Merops_apiaster/photo/matteo cicciu/DSCN4295.jpg",
-        "medias_web/Merops_apiaster/photo/matteo cicciu/DSCN5987.jpg"
-      ],
+      "photos": ["medias_web/Merops_apiaster/photo/matteo cicciu/DSCN4050.jpg", "medias_web/Merops_apiaster/photo/matteo cicciu/DSCN4253.jpg", "medias_web/Merops_apiaster/photo/matteo cicciu/DSCN4295.jpg", "medias_web/Merops_apiaster/photo/matteo cicciu/DSCN5987.jpg"],
       "sons": []
     },
     {
@@ -4891,9 +4544,7 @@ const DONNEES = {
     {
       "id": "Uria_aalge",
       "fr": "Guillemot de Troïl",
-      "autres": [
-        "Guillemot marmette"
-      ],
+      "autres": ["Guillemot marmette"],
       "latin": "Uria aalge",
       "groupe": "Guillemot",
       "famille": "Alcidae",
@@ -4913,25 +4564,13 @@ const DONNEES = {
       "ordre": "Accipitriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Gypaetus_barbatus/photo/antoine_m (iNaturalist)/inat_340463197.jpg",
-        "medias_web/Gypaetus_barbatus/photo/ayest (iNaturalist)/inat_772425445.jpg",
-        "medias_web/Gypaetus_barbatus/photo/louisarseguet (iNaturalist)/inat_755031725.jpg",
-        "medias_web/Gypaetus_barbatus/photo/matteopaveto (iNaturalist)/inat_555623501.jpg",
-        "medias_web/Gypaetus_barbatus/photo/ortie75 (iNaturalist)/inat_515778102.jpg",
-        "medias_web/Gypaetus_barbatus/photo/quentd (iNaturalist)/inat_358608521.jpg",
-        "medias_web/Gypaetus_barbatus/photo/sophie_mowles (iNaturalist)/inat_203819086.jpg",
-        "medias_web/Gypaetus_barbatus/photo/spiderman_77 (iNaturalist)/inat_390348128.jpg",
-        "medias_web/Gypaetus_barbatus/photo/yann_lnv (iNaturalist)/inat_472908443.jpg"
-      ],
+      "photos": ["medias_web/Gypaetus_barbatus/photo/antoine_m (iNaturalist)/inat_340463197.jpg", "medias_web/Gypaetus_barbatus/photo/ayest (iNaturalist)/inat_772425445.jpg", "medias_web/Gypaetus_barbatus/photo/louisarseguet (iNaturalist)/inat_755031725.jpg", "medias_web/Gypaetus_barbatus/photo/matteopaveto (iNaturalist)/inat_555623501.jpg", "medias_web/Gypaetus_barbatus/photo/ortie75 (iNaturalist)/inat_515778102.jpg", "medias_web/Gypaetus_barbatus/photo/quentd (iNaturalist)/inat_358608521.jpg", "medias_web/Gypaetus_barbatus/photo/sophie_mowles (iNaturalist)/inat_203819086.jpg", "medias_web/Gypaetus_barbatus/photo/spiderman_77 (iNaturalist)/inat_390348128.jpg", "medias_web/Gypaetus_barbatus/photo/yann_lnv (iNaturalist)/inat_472908443.jpg"],
       "sons": []
     },
     {
       "id": "Clangula_hyemalis",
       "fr": "Harelde boréale",
-      "autres": [
-        "Harelde kakawi"
-      ],
+      "autres": ["Harelde kakawi"],
       "latin": "Clangula hyemalis",
       "groupe": "Harelde",
       "famille": "Anatidae",
@@ -4957,20 +4596,14 @@ const DONNEES = {
     {
       "id": "Mergus_merganser",
       "fr": "Harle bièvre",
-      "autres": [
-        "Grand Harle"
-      ],
+      "autres": ["Grand Harle"],
       "latin": "Mergus merganser",
       "groupe": "Harle",
       "famille": "Anatidae",
       "ordre": "Anseriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0201.jpg",
-        "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0216.jpg",
-        "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0236.jpg"
-      ],
+      "photos": ["medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0201.jpg", "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0216.jpg", "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0236.jpg"],
       "sons": []
     },
     {
@@ -5035,16 +4668,7 @@ const DONNEES = {
       "ordre": "Pelecaniformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0159.jpg",
-        "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0161.jpg",
-        "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0361.jpg",
-        "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3175.jpg",
-        "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3694.jpg",
-        "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9748.jpg",
-        "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9773.jpg",
-        "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9840.jpg"
-      ],
+      "photos": ["medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0159.jpg", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0161.jpg", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0361.jpg", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3175.jpg", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3694.jpg", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9748.jpg", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9773.jpg", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9840.jpg"],
       "sons": []
     },
     {
@@ -5070,10 +4694,7 @@ const DONNEES = {
       "ordre": "Pelecaniformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3443.jpg",
-        "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3458.jpg"
-      ],
+      "photos": ["medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3443.jpg", "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3458.jpg"],
       "sons": []
     },
     {
@@ -5112,10 +4733,7 @@ const DONNEES = {
       "ordre": "Pelecaniformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6206.jpg",
-        "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6213.jpg"
-      ],
+      "photos": ["medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6206.jpg", "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6213.jpg"],
       "sons": []
     },
     {
@@ -5152,24 +4770,8 @@ const DONNEES = {
       "groupe": "Hibou",
       "famille": "Strigidae",
       "ordre": "Strigiformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Bretagne",
-        "Centre-Val de Loire",
-        "Grand Est",
-        "Hauts-de-France",
-        "Île-de-France",
-        "Normandie",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Pays de la Loire",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Milieux agricoles ouverts",
-        "Zones humides"
-      ],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Milieux agricoles ouverts", "Zones humides"],
       "photos": [],
       "sons": []
     },
@@ -5181,27 +4783,8 @@ const DONNEES = {
       "groupe": "Hibou",
       "famille": "Strigidae",
       "ordre": "Strigiformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Bretagne",
-        "Centre-Val de Loire",
-        "Corse",
-        "Grand Est",
-        "Hauts-de-France",
-        "Île-de-France",
-        "Normandie",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Pays de la Loire",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Forêt de conifères",
-        "Bocage et haies",
-        "Milieux agricoles ouverts",
-        "Villes, parcs et jardins"
-      ],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Corse", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Forêt de conifères", "Bocage et haies", "Milieux agricoles ouverts", "Villes, parcs et jardins"],
       "photos": [],
       "sons": []
     },
@@ -5299,20 +4882,14 @@ const DONNEES = {
     {
       "id": "Hirundo_rustica",
       "fr": "Hirondelle rustique",
-      "autres": [
-        "Hirondelle de cheminée"
-      ],
+      "autres": ["Hirondelle de cheminée"],
       "latin": "Hirundo rustica",
       "groupe": "Hirondelle",
       "famille": "Hirundinidae",
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8733.jpg",
-        "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8744.jpg",
-        "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8747.jpg"
-      ],
+      "photos": ["medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8733.jpg", "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8744.jpg", "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8747.jpg"],
       "sons": []
     },
     {
@@ -5325,11 +4902,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Haematopus_ostralegus/photo/matteo cicciu/DSCN6857.jpg",
-        "medias_web/Haematopus_ostralegus/photo/matteo cicciu/DSCN6892.jpg",
-        "medias_web/Haematopus_ostralegus/photo/matteo cicciu/DSCN6902.jpg"
-      ],
+      "photos": ["medias_web/Haematopus_ostralegus/photo/matteo cicciu/DSCN6857.jpg", "medias_web/Haematopus_ostralegus/photo/matteo cicciu/DSCN6892.jpg", "medias_web/Haematopus_ostralegus/photo/matteo cicciu/DSCN6902.jpg"],
       "sons": []
     },
     {
@@ -5628,9 +5201,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Linaria_cannabina/photo/matteo cicciu/DSCN9685.jpg"
-      ],
+      "photos": ["medias_web/Linaria_cannabina/photo/matteo cicciu/DSCN9685.jpg"],
       "sons": []
     },
     {
@@ -5714,9 +5285,7 @@ const DONNEES = {
     {
       "id": "Oriolus_oriolus",
       "fr": "Loriot d'Europe",
-      "autres": [
-        "Loriot jaune"
-      ],
+      "autres": ["Loriot jaune"],
       "latin": "Oriolus oriolus",
       "groupe": "Loriot",
       "famille": "Oriolidae",
@@ -5892,23 +5461,13 @@ const DONNEES = {
       "ordre": "Coraciiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN2598.jpg",
-        "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN2677.jpg",
-        "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN3451.jpg",
-        "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN4112.jpg",
-        "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN4121.jpg",
-        "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN4137.jpg",
-        "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN4138.jpg"
-      ],
+      "photos": ["medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN2598.jpg", "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN2677.jpg", "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN3451.jpg", "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN4112.jpg", "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN4121.jpg", "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN4137.jpg", "medias_web/Alcedo_atthis/photo/matteo cicciu/DSCN4138.jpg"],
       "sons": []
     },
     {
       "id": "Ceryle_rudis",
       "fr": "Martin-pêcheur pie",
-      "autres": [
-        "Alcyon pie"
-      ],
+      "autres": ["Alcyon pie"],
       "latin": "Ceryle rudis",
       "groupe": "Martin-pêcheur",
       "famille": "Alcedinidae",
@@ -6032,16 +5591,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Turdus_merula/photo/matteo cicciu/DSCN2319.jpg",
-        "medias_web/Turdus_merula/photo/matteo cicciu/DSCN7151.jpg",
-        "medias_web/Turdus_merula/photo/matteo cicciu/DSCN8965.jpg",
-        "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9170.jpg",
-        "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9186.jpg",
-        "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9363.jpg",
-        "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9383.jpg",
-        "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9407.jpg"
-      ],
+      "photos": ["medias_web/Turdus_merula/photo/matteo cicciu/DSCN2319.jpg", "medias_web/Turdus_merula/photo/matteo cicciu/DSCN7151.jpg", "medias_web/Turdus_merula/photo/matteo cicciu/DSCN8965.jpg", "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9170.jpg", "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9186.jpg", "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9363.jpg", "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9383.jpg", "medias_web/Turdus_merula/photo/matteo cicciu/DSCN9407.jpg"],
       "sons": []
     },
     {
@@ -6053,10 +5603,7 @@ const DONNEES = {
       "famille": "Paridae",
       "ordre": "Passeriformes",
       "regions": [],
-      "habitats": [
-        "Forêt de feuillus",
-        "Zones humides"
-      ],
+      "habitats": ["Forêt de feuillus", "Zones humides"],
       "photos": [],
       "sons": []
     },
@@ -6068,32 +5615,9 @@ const DONNEES = {
       "groupe": "Mésange",
       "famille": "Paridae",
       "ordre": "Passeriformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Bretagne",
-        "Centre-Val de Loire",
-        "Corse",
-        "Grand Est",
-        "Hauts-de-France",
-        "Île-de-France",
-        "Normandie",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Pays de la Loire",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Forêt de feuillus",
-        "Bocage et haies",
-        "Villes, parcs et jardins"
-      ],
-      "photos": [
-        "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN2472.jpg",
-        "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN4801.jpg",
-        "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN6309.jpg",
-        "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN7092.jpg"
-      ],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Corse", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Forêt de feuillus", "Bocage et haies", "Villes, parcs et jardins"],
+      "photos": ["medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN2472.jpg", "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN4801.jpg", "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN6309.jpg", "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN7092.jpg"],
       "sons": []
     },
     {
@@ -6104,23 +5628,9 @@ const DONNEES = {
       "groupe": "Mésange",
       "famille": "Paridae",
       "ordre": "Passeriformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Centre-Val de Loire",
-        "Grand Est",
-        "Hauts-de-France",
-        "Île-de-France",
-        "Normandie",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Forêt de feuillus",
-        "Forêt de conifères",
-        "Zones humides",
-        "Montagne"
-      ],
-      "photos": [],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Centre-Val de Loire", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Forêt de feuillus", "Forêt de conifères", "Zones humides", "Montagne"],
+      "photos": ["medias_web/Poecile_montanus/photo/bferrero (iNaturalist)/inat_256254833.jpg", "medias_web/Poecile_montanus/photo/elimelech (iNaturalist)/inat_357423049.jpg", "medias_web/Poecile_montanus/photo/geum (iNaturalist)/inat_174023124.jpg"],
       "sons": []
     },
     {
@@ -6131,36 +5641,9 @@ const DONNEES = {
       "groupe": "Mésange",
       "famille": "Paridae",
       "ordre": "Passeriformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Bretagne",
-        "Centre-Val de Loire",
-        "Corse",
-        "Grand Est",
-        "Hauts-de-France",
-        "Île-de-France",
-        "Normandie",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Pays de la Loire",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Forêt de feuillus",
-        "Forêt de conifères",
-        "Bocage et haies",
-        "Villes, parcs et jardins"
-      ],
-      "photos": [
-        "medias_web/Parus_major/photo/matteo cicciu/DSCN5498.jpg",
-        "medias_web/Parus_major/photo/matteo cicciu/DSCN7105.jpg",
-        "medias_web/Parus_major/photo/matteo cicciu/DSCN7125.jpg",
-        "medias_web/Parus_major/photo/matteo cicciu/DSCN7494.jpg",
-        "medias_web/Parus_major/photo/matteo cicciu/DSCN7683.jpg",
-        "medias_web/Parus_major/photo/matteo cicciu/DSCN8376.jpg",
-        "medias_web/Parus_major/photo/matteo cicciu/DSCN8691.jpg"
-      ],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Corse", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Forêt de feuillus", "Forêt de conifères", "Bocage et haies", "Villes, parcs et jardins"],
+      "photos": ["medias_web/Parus_major/photo/matteo cicciu/DSCN5498.jpg", "medias_web/Parus_major/photo/matteo cicciu/DSCN7105.jpg", "medias_web/Parus_major/photo/matteo cicciu/DSCN7125.jpg", "medias_web/Parus_major/photo/matteo cicciu/DSCN7494.jpg", "medias_web/Parus_major/photo/matteo cicciu/DSCN7683.jpg", "medias_web/Parus_major/photo/matteo cicciu/DSCN8376.jpg", "medias_web/Parus_major/photo/matteo cicciu/DSCN8691.jpg"],
       "sons": []
     },
     {
@@ -6171,27 +5654,9 @@ const DONNEES = {
       "groupe": "Mésange",
       "famille": "Paridae",
       "ordre": "Passeriformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Bretagne",
-        "Centre-Val de Loire",
-        "Grand Est",
-        "Hauts-de-France",
-        "Île-de-France",
-        "Normandie",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Pays de la Loire",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Forêt de conifères",
-        "Montagne"
-      ],
-      "photos": [
-        "medias_web/Lophophanes_cristatus/photo/matteo cicciu/DSCN0940.jpg"
-      ],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Forêt de conifères", "Montagne"],
+      "photos": ["medias_web/Lophophanes_cristatus/photo/matteo cicciu/DSCN0940.jpg"],
       "sons": []
     },
     {
@@ -6202,26 +5667,9 @@ const DONNEES = {
       "groupe": "Mésange",
       "famille": "Paridae",
       "ordre": "Passeriformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Bretagne",
-        "Centre-Val de Loire",
-        "Corse",
-        "Grand Est",
-        "Hauts-de-France",
-        "Île-de-France",
-        "Normandie",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Pays de la Loire",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Forêt de conifères",
-        "Montagne"
-      ],
-      "photos": [],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Corse", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Forêt de conifères", "Montagne"],
+      "photos": ["medias_web/Periparus_ater/photo/ahmedm (iNaturalist)/inat_184311434.jpg", "medias_web/Periparus_ater/photo/antoine2684 (iNaturalist)/inat_735064977.jpg", "medias_web/Periparus_ater/photo/bastienlm (iNaturalist)/inat_460965131.jpg", "medias_web/Periparus_ater/photo/benoit_a (iNaturalist)/inat_623530648.jpg", "medias_web/Periparus_ater/photo/donalddavesne (iNaturalist)/inat_275527244.jpg", "medias_web/Periparus_ater/photo/eliot13 (iNaturalist)/inat_728081332.jpg", "medias_web/Periparus_ater/photo/feu_les_doudous (iNaturalist)/inat_476236963.jpg", "medias_web/Periparus_ater/photo/isidoreajar (iNaturalist)/inat_461915273.jpg", "medias_web/Periparus_ater/photo/martinedesmolles (iNaturalist)/inat_180704857.jpg", "medias_web/Periparus_ater/photo/thomascollin54 (iNaturalist)/inat_177836720.jpg", "medias_web/Periparus_ater/photo/ulysse_lafond (iNaturalist)/inat_489800223.jpg"],
       "sons": []
     },
     {
@@ -6232,24 +5680,8 @@ const DONNEES = {
       "groupe": "Mésange",
       "famille": "Paridae",
       "ordre": "Passeriformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Bretagne",
-        "Centre-Val de Loire",
-        "Grand Est",
-        "Hauts-de-France",
-        "Île-de-France",
-        "Normandie",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Pays de la Loire",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Forêt de feuillus",
-        "Bocage et haies"
-      ],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Grand Est", "Hauts-de-France", "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Forêt de feuillus", "Bocage et haies"],
       "photos": [],
       "sons": []
     },
@@ -6263,12 +5695,7 @@ const DONNEES = {
       "ordre": "Accipitriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN3310.jpg",
-        "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN8991.jpg",
-        "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN9527.jpg",
-        "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN9997.jpg"
-      ],
+      "photos": ["medias_web/Milvus_migrans/photo/matteo cicciu/DSCN3310.jpg", "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN8991.jpg", "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN9527.jpg", "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN9997.jpg"],
       "sons": []
     },
     {
@@ -6307,15 +5734,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN5988.jpg",
-        "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN8307.jpg",
-        "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN8411.jpg",
-        "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN8427.jpg",
-        "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN8432.jpg",
-        "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN9191.jpg",
-        "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN9230.jpg"
-      ],
+      "photos": ["medias_web/Passer_domesticus/photo/matteo cicciu/DSCN5988.jpg", "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN8307.jpg", "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN8411.jpg", "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN8427.jpg", "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN8432.jpg", "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN9191.jpg", "medias_web/Passer_domesticus/photo/matteo cicciu/DSCN9230.jpg"],
       "sons": []
     },
     {
@@ -6451,9 +5870,7 @@ const DONNEES = {
     {
       "id": "Rhodostethia_rosea",
       "fr": "Mouette de Ross",
-      "autres": [
-        "Mouette rosée"
-      ],
+      "autres": ["Mouette rosée"],
       "latin": "Rhodostethia rosea",
       "groupe": "Mouette",
       "famille": "Laridae",
@@ -6538,11 +5955,7 @@ const DONNEES = {
       "ordre": "Anseriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Netta_rufina/photo/matteo cicciu/DSCN0742.jpg",
-        "medias_web/Netta_rufina/photo/matteo cicciu/DSCN0747.jpg",
-        "medias_web/Netta_rufina/photo/matteo cicciu/DSCN0924.jpg"
-      ],
+      "photos": ["medias_web/Netta_rufina/photo/matteo cicciu/DSCN0742.jpg", "medias_web/Netta_rufina/photo/matteo cicciu/DSCN0747.jpg", "medias_web/Netta_rufina/photo/matteo cicciu/DSCN0924.jpg"],
       "sons": []
     },
     {
@@ -6561,9 +5974,7 @@ const DONNEES = {
     {
       "id": "Hydrobates_leucorhous",
       "fr": "Océanite culblanc",
-      "autres": [
-        "Océanite cul-blanc"
-      ],
+      "autres": ["Océanite cul-blanc"],
       "latin": "Hydrobates leucorhous",
       "groupe": "Océanite",
       "famille": "Hydrobatidae",
@@ -6674,10 +6085,7 @@ const DONNEES = {
       "ordre": "Anseriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Anser_anser/photo/matteo cicciu/DSCN1150.jpg",
-        "medias_web/Anser_anser/photo/matteo cicciu/DSCN4085.jpg"
-      ],
+      "photos": ["medias_web/Anser_anser/photo/matteo cicciu/DSCN1150.jpg", "medias_web/Anser_anser/photo/matteo cicciu/DSCN4085.jpg"],
       "sons": []
     },
     {
@@ -6748,9 +6156,7 @@ const DONNEES = {
     {
       "id": "Icterus_galbula",
       "fr": "Oriole de Baltimore",
-      "autres": [
-        "Oriole du Nord"
-      ],
+      "autres": ["Oriole du Nord"],
       "latin": "Icterus galbula",
       "groupe": "Oriole",
       "famille": "Icteridae",
@@ -6763,21 +6169,14 @@ const DONNEES = {
     {
       "id": "Aegithalos_caudatus",
       "fr": "Orite à longue queue",
-      "autres": [
-        "Mésange à longue queue"
-      ],
+      "autres": ["Mésange à longue queue"],
       "latin": "Aegithalos caudatus",
       "groupe": "Orite",
       "famille": "Aegithalidae",
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Aegithalos_caudatus/photo/matteo cicciu/DSCN0955.jpg",
-        "medias_web/Aegithalos_caudatus/photo/matteo cicciu/DSCN2799.jpg",
-        "medias_web/Aegithalos_caudatus/photo/matteo cicciu/DSCN2807.jpg",
-        "medias_web/Aegithalos_caudatus/photo/matteo cicciu/DSCN6511.jpg"
-      ],
+      "photos": ["medias_web/Aegithalos_caudatus/photo/matteo cicciu/DSCN0955.jpg", "medias_web/Aegithalos_caudatus/photo/matteo cicciu/DSCN2799.jpg", "medias_web/Aegithalos_caudatus/photo/matteo cicciu/DSCN2807.jpg", "medias_web/Aegithalos_caudatus/photo/matteo cicciu/DSCN6511.jpg"],
       "sons": []
     },
     {
@@ -6790,21 +6189,13 @@ const DONNEES = {
       "ordre": "Anseriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN6240.jpg",
-        "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN6257.jpg",
-        "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN6264.jpg",
-        "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN6646.jpg",
-        "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN9345.jpg"
-      ],
+      "photos": ["medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN6240.jpg", "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN6257.jpg", "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN6264.jpg", "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN6646.jpg", "medias_web/Alopochen_aegyptiaca/photo/matteo cicciu/DSCN9345.jpg"],
       "sons": []
     },
     {
       "id": "Otis_tarda",
       "fr": "Outarde barbue",
-      "autres": [
-        "Grande Outarde"
-      ],
+      "autres": ["Grande Outarde"],
       "latin": "Otis tarda",
       "groupe": "Outarde",
       "famille": "Otididae",
@@ -7077,20 +6468,14 @@ const DONNEES = {
     {
       "id": "Neophron_percnopterus",
       "fr": "Percnoptère d'Égypte",
-      "autres": [
-        "Vautour percnoptère"
-      ],
+      "autres": ["Vautour percnoptère"],
       "latin": "Neophron percnopterus",
       "groupe": "Vautour",
       "famille": "Accipitridae",
       "ordre": "Accipitriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Neophron_percnopterus/photo/davidediana (iNaturalist)/inat_666920149.jpg",
-        "medias_web/Neophron_percnopterus/photo/jip30 (iNaturalist)/inat_437843780.jpg",
-        "medias_web/Neophron_percnopterus/photo/phasecontrast (iNaturalist)/inat_562728939.jpg"
-      ],
+      "photos": ["medias_web/Neophron_percnopterus/photo/davidediana (iNaturalist)/inat_666920149.jpg", "medias_web/Neophron_percnopterus/photo/jip30 (iNaturalist)/inat_437843780.jpg", "medias_web/Neophron_percnopterus/photo/phasecontrast (iNaturalist)/inat_562728939.jpg"],
       "sons": []
     },
     {
@@ -7142,11 +6527,7 @@ const DONNEES = {
       "ordre": "Galliformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Perdix_perdix/photo/matteo cicciu/DSCN1312.jpg",
-        "medias_web/Perdix_perdix/photo/matteo cicciu/DSCN1323.jpg",
-        "medias_web/Perdix_perdix/photo/matteo cicciu/DSCN1356.jpg"
-      ],
+      "photos": ["medias_web/Perdix_perdix/photo/matteo cicciu/DSCN1312.jpg", "medias_web/Perdix_perdix/photo/matteo cicciu/DSCN1323.jpg", "medias_web/Perdix_perdix/photo/matteo cicciu/DSCN1356.jpg"],
       "sons": []
     },
     {
@@ -7159,20 +6540,13 @@ const DONNEES = {
       "ordre": "Galliformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Alectoris_rufa/photo/matteo cicciu/DSCN1433_10_10_2025.jpg",
-        "medias_web/Alectoris_rufa/photo/matteo cicciu/DSCN1449_10_10_2025.jpg",
-        "medias_web/Alectoris_rufa/photo/matteo cicciu/DSCN1454_10_10_2025.jpg",
-        "medias_web/Alectoris_rufa/photo/matteo cicciu/Perdrix rouge 2 10 10 25.jpg"
-      ],
+      "photos": ["medias_web/Alectoris_rufa/photo/matteo cicciu/DSCN1433_10_10_2025.jpg", "medias_web/Alectoris_rufa/photo/matteo cicciu/DSCN1449_10_10_2025.jpg", "medias_web/Alectoris_rufa/photo/matteo cicciu/DSCN1454_10_10_2025.jpg", "medias_web/Alectoris_rufa/photo/matteo cicciu/Perdrix rouge 2 10 10 25.jpg"],
       "sons": []
     },
     {
       "id": "Myiopsitta_monachus",
       "fr": "Perriche veuve",
-      "autres": [
-        "Conure veuve"
-      ],
+      "autres": ["Conure veuve"],
       "latin": "Myiopsitta monachus",
       "groupe": "Perriche",
       "famille": "Psittacidae",
@@ -7192,9 +6566,7 @@ const DONNEES = {
       "ordre": "Psittaciformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Psittacula_krameri/photo/matteo cicciu/perruche à collier 1.jpg"
-      ],
+      "photos": ["medias_web/Psittacula_krameri/photo/matteo cicciu/perruche à collier 1.jpg"],
       "sons": []
     },
     {
@@ -7205,30 +6577,15 @@ const DONNEES = {
       "groupe": "Hibou",
       "famille": "Strigidae",
       "ordre": "Strigiformes",
-      "regions": [
-        "Auvergne-Rhône-Alpes",
-        "Bourgogne-Franche-Comté",
-        "Centre-Val de Loire",
-        "Corse",
-        "Nouvelle-Aquitaine",
-        "Occitanie",
-        "Pays de la Loire",
-        "Provence-Alpes-Côte d'Azur"
-      ],
-      "habitats": [
-        "Forêt de feuillus",
-        "Bocage et haies",
-        "Villes, parcs et jardins"
-      ],
+      "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Centre-Val de Loire", "Corse", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+      "habitats": ["Forêt de feuillus", "Bocage et haies", "Villes, parcs et jardins"],
       "photos": [],
       "sons": []
     },
     {
       "id": "Thinornis_dubius",
       "fr": "Petit Gravelot",
-      "autres": [
-        "Pluvier petit-gravelot"
-      ],
+      "autres": ["Pluvier petit-gravelot"],
       "latin": "Thinornis dubius",
       "groupe": "Gravelot",
       "famille": "Charadriidae",
@@ -7404,15 +6761,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0303.jpg",
-        "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0321.jpg",
-        "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0345.jpg",
-        "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN2878.jpg",
-        "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7051.jpg",
-        "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7059.jpg",
-        "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7076.jpg"
-      ],
+      "photos": ["medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0303.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0321.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN0345.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN2878.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7051.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7059.jpg", "medias_web/Dendrocopos_major/photo/matteo cicciu/DSCN7076.jpg"],
       "sons": []
     },
     {
@@ -7425,14 +6774,7 @@ const DONNEES = {
       "ordre": "Piciformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7565.jpg",
-        "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7576.jpg",
-        "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7578.jpg",
-        "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7636.jpg",
-        "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7658.jpg",
-        "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN8671.jpg"
-      ],
+      "photos": ["medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7565.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7576.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7578.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7636.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN7658.jpg", "medias_web/Dryobates_minor/photo/matteo cicciu/DSCN8671.jpg"],
       "sons": []
     },
     {
@@ -7562,14 +6904,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2277.jpg",
-        "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2567.jpg",
-        "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2695.jpg",
-        "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN3472.jpg",
-        "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN3598.jpg",
-        "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN5438.jpg"
-      ],
+      "photos": ["medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2277.jpg", "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2567.jpg", "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN2695.jpg", "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN3472.jpg", "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN3598.jpg", "medias_web/Lanius_collurio/photo/matteo cicciu/DSCN5438.jpg"],
       "sons": []
     },
     {
@@ -7673,19 +7008,13 @@ const DONNEES = {
       "ordre": "Columbiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Columba_palumbus/photo/matteo cicciu/DSCN2732.jpg",
-        "medias_web/Columba_palumbus/photo/matteo cicciu/DSCN8245.jpg",
-        "medias_web/Columba_palumbus/photo/matteo cicciu/DSCN8284.jpg"
-      ],
+      "photos": ["medias_web/Columba_palumbus/photo/matteo cicciu/DSCN2732.jpg", "medias_web/Columba_palumbus/photo/matteo cicciu/DSCN8245.jpg", "medias_web/Columba_palumbus/photo/matteo cicciu/DSCN8284.jpg"],
       "sons": []
     },
     {
       "id": "Alca_torda",
       "fr": "Pingouin torda",
-      "autres": [
-        "Petit Pingouin"
-      ],
+      "autres": ["Petit Pingouin"],
       "latin": "Alca torda",
       "groupe": "Pingouin",
       "famille": "Alcidae",
@@ -7705,21 +7034,13 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Fringilla_coelebs/photo/matteo cicciu/DSCN2708.jpg",
-        "medias_web/Fringilla_coelebs/photo/matteo cicciu/DSCN6603.jpg",
-        "medias_web/Fringilla_coelebs/photo/matteo cicciu/DSCN6942.jpg",
-        "medias_web/Fringilla_coelebs/photo/matteo cicciu/DSCN8825.jpg",
-        "medias_web/Fringilla_coelebs/photo/matteo cicciu/Pinson des arbres 4.jpg"
-      ],
+      "photos": ["medias_web/Fringilla_coelebs/photo/matteo cicciu/DSCN2708.jpg", "medias_web/Fringilla_coelebs/photo/matteo cicciu/DSCN6603.jpg", "medias_web/Fringilla_coelebs/photo/matteo cicciu/DSCN6942.jpg", "medias_web/Fringilla_coelebs/photo/matteo cicciu/DSCN8825.jpg", "medias_web/Fringilla_coelebs/photo/matteo cicciu/Pinson des arbres 4.jpg"],
       "sons": []
     },
     {
       "id": "Fringilla_spodiogenys",
       "fr": "Pinson d'Afrique",
-      "autres": [
-        "Pinson des arbres africain"
-      ],
+      "autres": ["Pinson des arbres africain"],
       "latin": "Fringilla spodiogenys",
       "groupe": "Pinson",
       "famille": "Fringillidae",
@@ -7836,9 +7157,7 @@ const DONNEES = {
     {
       "id": "Anthus_rubescens",
       "fr": "Pipit d'Amérique",
-      "autres": [
-        "Pipit farlousane"
-      ],
+      "autres": ["Pipit farlousane"],
       "latin": "Anthus rubescens",
       "groupe": "Pipit",
       "famille": "Motacillidae",
@@ -7858,11 +7177,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Anthus_pratensis/photo/matteo cicciu/DSCN6040.jpg",
-        "medias_web/Anthus_pratensis/photo/matteo cicciu/DSCN6064.jpg",
-        "medias_web/Anthus_pratensis/photo/matteo cicciu/DSCN7521.jpg"
-      ],
+      "photos": ["medias_web/Anthus_pratensis/photo/matteo cicciu/DSCN6040.jpg", "medias_web/Anthus_pratensis/photo/matteo cicciu/DSCN6064.jpg", "medias_web/Anthus_pratensis/photo/matteo cicciu/DSCN7521.jpg"],
       "sons": []
     },
     {
@@ -7959,9 +7274,7 @@ const DONNEES = {
     {
       "id": "Gavia_immer",
       "fr": "Plongeon imbrin",
-      "autres": [
-        "Plongeon huard"
-      ],
+      "autres": ["Plongeon huard"],
       "latin": "Gavia immer",
       "groupe": "Plongeon",
       "famille": "Gaviidae",
@@ -8260,9 +7573,7 @@ const DONNEES = {
     {
       "id": "Calonectris_borealis",
       "fr": "Puffin boréal",
-      "autres": [
-        "Puffin cendré"
-      ],
+      "autres": ["Puffin cendré"],
       "latin": "Calonectris borealis",
       "groupe": "Puffin",
       "famille": "Procellariidae",
@@ -8581,16 +7892,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN2412.jpg",
-        "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6391.jpg",
-        "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6416.jpg",
-        "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6470.jpg",
-        "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6531.jpg",
-        "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6539.jpg",
-        "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6569.jpg",
-        "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN7677.jpg"
-      ],
+      "photos": ["medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN2412.jpg", "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6391.jpg", "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6416.jpg", "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6470.jpg", "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6531.jpg", "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6539.jpg", "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN6569.jpg", "medias_web/Erithacus_rubecula/photo/matteo cicciu/DSCN7677.jpg"],
       "sons": []
     },
     {
@@ -8603,10 +7905,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Phoenicurus_phoenicurus/photo/matteo cicciu/DSCN2078.jpg",
-        "medias_web/Phoenicurus_phoenicurus/photo/matteo cicciu/DSCN9274.jpg"
-      ],
+      "photos": ["medias_web/Phoenicurus_phoenicurus/photo/matteo cicciu/DSCN2078.jpg", "medias_web/Phoenicurus_phoenicurus/photo/matteo cicciu/DSCN9274.jpg"],
       "sons": []
     },
     {
@@ -8632,11 +7931,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Phoenicurus_ochruros/photo/matteo cicciu/DSCN2510.jpg",
-        "medias_web/Phoenicurus_ochruros/photo/matteo cicciu/DSCN4564.jpg",
-        "medias_web/Phoenicurus_ochruros/photo/matteo cicciu/DSCN4577.jpg"
-      ],
+      "photos": ["medias_web/Phoenicurus_ochruros/photo/matteo cicciu/DSCN2510.jpg", "medias_web/Phoenicurus_ochruros/photo/matteo cicciu/DSCN4564.jpg", "medias_web/Phoenicurus_ochruros/photo/matteo cicciu/DSCN4577.jpg"],
       "sons": []
     },
     {
@@ -8675,9 +7970,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Acrocephalus_scirpaceus/photo/matteo cicciu/DSCN4323.jpg"
-      ],
+      "photos": ["medias_web/Acrocephalus_scirpaceus/photo/matteo cicciu/DSCN4323.jpg"],
       "sons": []
     },
     {
@@ -8774,9 +8067,7 @@ const DONNEES = {
     {
       "id": "Marmaronetta_angustirostris",
       "fr": "Sarcelle marbrée",
-      "autres": [
-        "Marmaronette marbrée"
-      ],
+      "autres": ["Marmaronette marbrée"],
       "latin": "Marmaronetta angustirostris",
       "groupe": "Sarcelle",
       "famille": "Anatidae",
@@ -8802,9 +8093,7 @@ const DONNEES = {
     {
       "id": "Chersophilus_duponti",
       "fr": "Sirli de Dupont",
-      "autres": [
-        "Alouette de Dupont"
-      ],
+      "autres": ["Alouette de Dupont"],
       "latin": "Chersophilus duponti",
       "groupe": "Sirli",
       "famille": "Alaudidae",
@@ -8895,9 +8184,7 @@ const DONNEES = {
     {
       "id": "Thalasseus_albididorsalis",
       "fr": "Sterne à dos pâle",
-      "autres": [
-        "Sterne d'Afrique"
-      ],
+      "autres": ["Sterne d'Afrique"],
       "latin": "Thalasseus albididorsalis",
       "groupe": "Sterne",
       "famille": "Laridae",
@@ -9034,9 +8321,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Sternula_albifrons/photo/matteo cicciu/DSCN6768.jpg"
-      ],
+      "photos": ["medias_web/Sternula_albifrons/photo/matteo cicciu/DSCN6768.jpg"],
       "sons": []
     },
     {
@@ -9049,10 +8334,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Sterna_hirundo/photo/matteo cicciu/DSCN9956.jpg",
-        "medias_web/Sterna_hirundo/photo/matteo cicciu/DSCN9971.jpg"
-      ],
+      "photos": ["medias_web/Sterna_hirundo/photo/matteo cicciu/DSCN9956.jpg", "medias_web/Sterna_hirundo/photo/matteo cicciu/DSCN9971.jpg"],
       "sons": []
     },
     {
@@ -9162,9 +8444,7 @@ const DONNEES = {
     {
       "id": "Piranga_olivacea",
       "fr": "Piranga écarlate",
-      "autres": [
-        "Tangara écarlate"
-      ],
+      "autres": ["Tangara écarlate"],
       "latin": "Piranga olivacea",
       "groupe": "Piranga",
       "famille": "Cardinalidae",
@@ -9177,9 +8457,7 @@ const DONNEES = {
     {
       "id": "Saxicola_torquatus",
       "fr": "Tarier d'Afrique",
-      "autres": [
-        "Tarier africain"
-      ],
+      "autres": ["Tarier africain"],
       "latin": "Saxicola torquatus",
       "groupe": "Tarier",
       "famille": "Muscicapidae",
@@ -9225,15 +8503,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN1803.jpg",
-        "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN3883.jpg",
-        "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN3906.jpg",
-        "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN6108.jpg",
-        "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN6127.jpg",
-        "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN7468.jpg",
-        "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN7894.jpg"
-      ],
+      "photos": ["medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN1803.jpg", "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN3883.jpg", "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN3906.jpg", "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN6108.jpg", "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN6127.jpg", "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN7468.jpg", "medias_web/Saxicola_rubicola/photo/matteo cicciu/DSCN7894.jpg"],
       "sons": []
     },
     {
@@ -9298,13 +8568,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN6979.jpg",
-        "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN7014.jpg",
-        "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN7111.jpg",
-        "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN7123.jpg",
-        "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN7124.jpg"
-      ],
+      "photos": ["medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN6979.jpg", "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN7014.jpg", "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN7111.jpg", "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN7123.jpg", "medias_web/Arenaria_interpres/photo/matteo cicciu/DSCN7124.jpg"],
       "sons": []
     },
     {
@@ -9317,10 +8581,7 @@ const DONNEES = {
       "ordre": "Columbiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Streptopelia_turtur/photo/matteo cicciu/DSCN2731.jpg",
-        "medias_web/Streptopelia_turtur/photo/matteo cicciu/DSCN2743.jpg"
-      ],
+      "photos": ["medias_web/Streptopelia_turtur/photo/matteo cicciu/DSCN2731.jpg", "medias_web/Streptopelia_turtur/photo/matteo cicciu/DSCN2743.jpg"],
       "sons": []
     },
     {
@@ -9372,13 +8633,7 @@ const DONNEES = {
       "ordre": "Columbiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN5932.jpg",
-        "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN6623.jpg",
-        "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN7696.jpg",
-        "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN8938.jpg",
-        "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN9358.jpg"
-      ],
+      "photos": ["medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN5932.jpg", "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN6623.jpg", "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN7696.jpg", "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN8938.jpg", "medias_web/Streptopelia_decaocto/photo/matteo cicciu/DSCN9358.jpg"],
       "sons": []
     },
     {
@@ -9456,11 +8711,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/DSCN1404_10_10_2025.jpg",
-        "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/Traquet motteux 1 10 10 25.jpg",
-        "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/Traquet motteux 2 10 10 25.jpg"
-      ],
+      "photos": ["medias_web/Oenanthe_oenanthe/photo/matteo cicciu/DSCN1404_10_10_2025.jpg", "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/Traquet motteux 1 10 10 25.jpg", "medias_web/Oenanthe_oenanthe/photo/matteo cicciu/Traquet motteux 2 10 10 25.jpg"],
       "sons": []
     },
     {
@@ -9544,9 +8795,7 @@ const DONNEES = {
     {
       "id": "Turnix_sylvaticus",
       "fr": "Turnix mugissant",
-      "autres": [
-        "Turnix d'Andalousie"
-      ],
+      "autres": ["Turnix d'Andalousie"],
       "latin": "Turnix sylvaticus",
       "groupe": "Turnix",
       "famille": "Turnicidae",
@@ -9598,9 +8847,7 @@ const DONNEES = {
     {
       "id": "Vanellus_spinosus",
       "fr": "Vanneau éperonné",
-      "autres": [
-        "Vanneau à éperons"
-      ],
+      "autres": ["Vanneau à éperons"],
       "latin": "Vanellus spinosus",
       "groupe": "Vanneau",
       "famille": "Charadriidae",
@@ -9620,12 +8867,7 @@ const DONNEES = {
       "ordre": "Charadriiformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2719.jpg",
-        "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2720.jpg",
-        "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2722.jpg",
-        "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2739.jpg"
-      ],
+      "photos": ["medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2719.jpg", "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2720.jpg", "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2722.jpg", "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2739.jpg"],
       "sons": []
     },
     {
@@ -9677,18 +8919,7 @@ const DONNEES = {
       "ordre": "Accipitriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_304379875.jpg",
-        "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_312765084.jpg",
-        "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_580042646.jpg",
-        "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_606078066.jpg",
-        "medias_web/Gyps_fulvus/photo/jakob (iNaturalist)/inat_476839087.jpg",
-        "medias_web/Gyps_fulvus/photo/qginsecthunter (iNaturalist)/inat_288414919.jpg",
-        "medias_web/Gyps_fulvus/photo/quentin_fort (iNaturalist)/inat_196720317.jpg",
-        "medias_web/Gyps_fulvus/photo/ricnat (iNaturalist)/inat_30586634.jpg",
-        "medias_web/Gyps_fulvus/photo/thibautv (iNaturalist)/inat_461860322.jpg",
-        "medias_web/Gyps_fulvus/photo/triskellbreizh (iNaturalist)/inat_453461596.jpg"
-      ],
+      "photos": ["medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_304379875.jpg", "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_304379966.jpg", "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_312765084.jpg", "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_580042646.jpg", "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_606078066.jpg", "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_692552230.jpg", "medias_web/Gyps_fulvus/photo/jakob (iNaturalist)/inat_476839087.jpg", "medias_web/Gyps_fulvus/photo/matthieu_gauvain (iNaturalist)/inat_110677230.jpg", "medias_web/Gyps_fulvus/photo/qginsecthunter (iNaturalist)/inat_288414919.jpg", "medias_web/Gyps_fulvus/photo/quentin_fort (iNaturalist)/inat_196720317.jpg", "medias_web/Gyps_fulvus/photo/ricnat (iNaturalist)/inat_30586634.jpg", "medias_web/Gyps_fulvus/photo/thibautv (iNaturalist)/inat_461860322.jpg", "medias_web/Gyps_fulvus/photo/triskellbreizh (iNaturalist)/inat_453461596.jpg", "medias_web/Gyps_fulvus/photo/yannick70601 (iNaturalist)/inat_767487095.jpg"],
       "sons": []
     },
     {
@@ -9701,16 +8932,7 @@ const DONNEES = {
       "ordre": "Accipitriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Aegypius_monachus/photo/adrien_tly (iNaturalist)/inat_184552255.jpg",
-        "medias_web/Aegypius_monachus/photo/davidediana (iNaturalist)/inat_580040850.jpg",
-        "medias_web/Aegypius_monachus/photo/fcbaurens (iNaturalist)/inat_506810014.jpg",
-        "medias_web/Aegypius_monachus/photo/jujurenoult (iNaturalist)/inat_254254075.jpg",
-        "medias_web/Aegypius_monachus/photo/quentin_fort (iNaturalist)/inat_197012375.jpg",
-        "medias_web/Aegypius_monachus/photo/regiscamponovo (iNaturalist)/inat_355932804.jpg",
-        "medias_web/Aegypius_monachus/photo/rolandgodon (iNaturalist)/inat_112243265.jpg",
-        "medias_web/Aegypius_monachus/photo/timon-lepidus (iNaturalist)/inat_455368138.jpg"
-      ],
+      "photos": ["medias_web/Aegypius_monachus/photo/adrien_tly (iNaturalist)/inat_184552255.jpg", "medias_web/Aegypius_monachus/photo/davidediana (iNaturalist)/inat_580040850.jpg", "medias_web/Aegypius_monachus/photo/fcbaurens (iNaturalist)/inat_506810014.jpg", "medias_web/Aegypius_monachus/photo/jujurenoult (iNaturalist)/inat_254254075.jpg", "medias_web/Aegypius_monachus/photo/quentin_fort (iNaturalist)/inat_197012375.jpg", "medias_web/Aegypius_monachus/photo/regiscamponovo (iNaturalist)/inat_355932804.jpg", "medias_web/Aegypius_monachus/photo/rolandgodon (iNaturalist)/inat_112243265.jpg", "medias_web/Aegypius_monachus/photo/timon-lepidus (iNaturalist)/inat_455368138.jpg"],
       "sons": []
     },
     {
@@ -9762,18 +8984,13 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": [
-        "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN4230.jpg",
-        "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN8738.jpg"
-      ],
+      "photos": ["medias_web/Chloris_chloris/photo/matteo cicciu/DSCN4230.jpg", "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN8738.jpg"],
       "sons": []
     },
     {
       "id": "Vireo_olivaceus",
       "fr": "Viréo aux yeux rouges",
-      "autres": [
-        "Viréo à œil rouge"
-      ],
+      "autres": ["Viréo à œil rouge"],
       "latin": "Vireo olivaceus",
       "groupe": "Viréo",
       "famille": "Vireonidae",
@@ -10026,6 +9243,9 @@ const DONNEES = {
     "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN4801.jpg": 218931,
     "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN6309.jpg": 159356,
     "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN7092.jpg": 235576,
+    "medias_web/Poecile_montanus/photo/bferrero (iNaturalist)/inat_256254833.jpg": 287161,
+    "medias_web/Poecile_montanus/photo/elimelech (iNaturalist)/inat_357423049.jpg": 163109,
+    "medias_web/Poecile_montanus/photo/geum (iNaturalist)/inat_174023124.jpg": 187330,
     "medias_web/Parus_major/photo/matteo cicciu/DSCN5498.jpg": 194616,
     "medias_web/Parus_major/photo/matteo cicciu/DSCN7105.jpg": 204091,
     "medias_web/Parus_major/photo/matteo cicciu/DSCN7125.jpg": 222005,
@@ -10034,6 +9254,17 @@ const DONNEES = {
     "medias_web/Parus_major/photo/matteo cicciu/DSCN8376.jpg": 208221,
     "medias_web/Parus_major/photo/matteo cicciu/DSCN8691.jpg": 212393,
     "medias_web/Lophophanes_cristatus/photo/matteo cicciu/DSCN0940.jpg": 185656,
+    "medias_web/Periparus_ater/photo/ahmedm (iNaturalist)/inat_184311434.jpg": 302938,
+    "medias_web/Periparus_ater/photo/antoine2684 (iNaturalist)/inat_735064977.jpg": 118749,
+    "medias_web/Periparus_ater/photo/bastienlm (iNaturalist)/inat_460965131.jpg": 242747,
+    "medias_web/Periparus_ater/photo/benoit_a (iNaturalist)/inat_623530648.jpg": 151053,
+    "medias_web/Periparus_ater/photo/donalddavesne (iNaturalist)/inat_275527244.jpg": 306641,
+    "medias_web/Periparus_ater/photo/eliot13 (iNaturalist)/inat_728081332.jpg": 207044,
+    "medias_web/Periparus_ater/photo/feu_les_doudous (iNaturalist)/inat_476236963.jpg": 245481,
+    "medias_web/Periparus_ater/photo/isidoreajar (iNaturalist)/inat_461915273.jpg": 281370,
+    "medias_web/Periparus_ater/photo/martinedesmolles (iNaturalist)/inat_180704857.jpg": 166250,
+    "medias_web/Periparus_ater/photo/thomascollin54 (iNaturalist)/inat_177836720.jpg": 129379,
+    "medias_web/Periparus_ater/photo/ulysse_lafond (iNaturalist)/inat_489800223.jpg": 590222,
     "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN3310.jpg": 251331,
     "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN8991.jpg": 382117,
     "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN9527.jpg": 62653,
@@ -10144,15 +9375,19 @@ const DONNEES = {
     "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2722.jpg": 365771,
     "medias_web/Vanellus_vanellus/photo/matteo cicciu/DSCN2739.jpg": 470328,
     "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_304379875.jpg": 189237,
+    "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_304379966.jpg": 145505,
     "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_312765084.jpg": 235439,
     "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_580042646.jpg": 208969,
     "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_606078066.jpg": 260225,
+    "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_692552230.jpg": 157597,
     "medias_web/Gyps_fulvus/photo/jakob (iNaturalist)/inat_476839087.jpg": 518792,
+    "medias_web/Gyps_fulvus/photo/matthieu_gauvain (iNaturalist)/inat_110677230.jpg": 748506,
     "medias_web/Gyps_fulvus/photo/qginsecthunter (iNaturalist)/inat_288414919.jpg": 97908,
     "medias_web/Gyps_fulvus/photo/quentin_fort (iNaturalist)/inat_196720317.jpg": 93548,
     "medias_web/Gyps_fulvus/photo/ricnat (iNaturalist)/inat_30586634.jpg": 111290,
     "medias_web/Gyps_fulvus/photo/thibautv (iNaturalist)/inat_461860322.jpg": 309316,
     "medias_web/Gyps_fulvus/photo/triskellbreizh (iNaturalist)/inat_453461596.jpg": 295559,
+    "medias_web/Gyps_fulvus/photo/yannick70601 (iNaturalist)/inat_767487095.jpg": 89782,
     "medias_web/Aegypius_monachus/photo/adrien_tly (iNaturalist)/inat_184552255.jpg": 189654,
     "medias_web/Aegypius_monachus/photo/davidediana (iNaturalist)/inat_580040850.jpg": 168160,
     "medias_web/Aegypius_monachus/photo/fcbaurens (iNaturalist)/inat_506810014.jpg": 82260,
@@ -10906,6 +10141,21 @@ const DONNEES = {
     "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN7092.jpg": {
       "auteur": "matteo cicciu"
     },
+    "medias_web/Poecile_montanus/photo/bferrero (iNaturalist)/inat_256254833.jpg": {
+      "auteur": "bferrero",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/148771294"
+    },
+    "medias_web/Poecile_montanus/photo/elimelech (iNaturalist)/inat_357423049.jpg": {
+      "auteur": "elimelech",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/202382022"
+    },
+    "medias_web/Poecile_montanus/photo/geum (iNaturalist)/inat_174023124.jpg": {
+      "auteur": "François-Xavier Taxil",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/103905861"
+    },
     "medias_web/Parus_major/photo/matteo cicciu/DSCN5498.jpg": {
       "auteur": "matteo cicciu"
     },
@@ -10929,6 +10179,61 @@ const DONNEES = {
     },
     "medias_web/Lophophanes_cristatus/photo/matteo cicciu/DSCN0940.jpg": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Periparus_ater/photo/ahmedm (iNaturalist)/inat_184311434.jpg": {
+      "auteur": "ahmedm",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/109362852"
+    },
+    "medias_web/Periparus_ater/photo/antoine2684 (iNaturalist)/inat_735064977.jpg": {
+      "auteur": "Antoine Thivolle",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/400553831"
+    },
+    "medias_web/Periparus_ater/photo/bastienlm (iNaturalist)/inat_460965131.jpg": {
+      "auteur": "Bastien Le Mort",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/257018401"
+    },
+    "medias_web/Periparus_ater/photo/benoit_a (iNaturalist)/inat_623530648.jpg": {
+      "auteur": "Benoit_A",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/342403864"
+    },
+    "medias_web/Periparus_ater/photo/donalddavesne (iNaturalist)/inat_275527244.jpg": {
+      "auteur": "Donald Davesne",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/159472964"
+    },
+    "medias_web/Periparus_ater/photo/eliot13 (iNaturalist)/inat_728081332.jpg": {
+      "auteur": "eliot13",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/396999775"
+    },
+    "medias_web/Periparus_ater/photo/feu_les_doudous (iNaturalist)/inat_476236963.jpg": {
+      "auteur": "Julien Joseph",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/265160034"
+    },
+    "medias_web/Periparus_ater/photo/isidoreajar (iNaturalist)/inat_461915273.jpg": {
+      "auteur": "Jonathan M",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/257489299"
+    },
+    "medias_web/Periparus_ater/photo/martinedesmolles (iNaturalist)/inat_180704857.jpg": {
+      "auteur": "martinedesmolles",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/107441597"
+    },
+    "medias_web/Periparus_ater/photo/thomascollin54 (iNaturalist)/inat_177836720.jpg": {
+      "auteur": "thomascollin54",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/105923479"
+    },
+    "medias_web/Periparus_ater/photo/ulysse_lafond (iNaturalist)/inat_489800223.jpg": {
+      "auteur": "ulysse_lafond",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/272258587"
     },
     "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN3310.jpg": {
       "auteur": "matteo cicciu"
@@ -11268,6 +10573,9 @@ const DONNEES = {
       "licence": "CC BY-NC",
       "lien": "https://www.inaturalist.org/observations/175157711"
     },
+    "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_304379966.jpg": {
+      "auteur": "davidediana (iNaturalist)"
+    },
     "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_312765084.jpg": {
       "auteur": "Davide Diana",
       "licence": "CC BY-NC",
@@ -11283,10 +10591,16 @@ const DONNEES = {
       "licence": "CC BY-NC",
       "lien": "https://www.inaturalist.org/observations/333818874"
     },
+    "medias_web/Gyps_fulvus/photo/davidediana (iNaturalist)/inat_692552230.jpg": {
+      "auteur": "davidediana (iNaturalist)"
+    },
     "medias_web/Gyps_fulvus/photo/jakob (iNaturalist)/inat_476839087.jpg": {
       "auteur": "Jakob Fahr",
       "licence": "CC BY-NC",
       "lien": "https://www.inaturalist.org/observations/265469519"
+    },
+    "medias_web/Gyps_fulvus/photo/matthieu_gauvain (iNaturalist)/inat_110677230.jpg": {
+      "auteur": "matthieu_gauvain (iNaturalist)"
     },
     "medias_web/Gyps_fulvus/photo/qginsecthunter (iNaturalist)/inat_288414919.jpg": {
       "auteur": "Quentin Gaillard",
@@ -11312,6 +10626,9 @@ const DONNEES = {
       "auteur": "Marion Goascoz",
       "licence": "CC BY-NC",
       "lien": "https://www.inaturalist.org/observations/253272372"
+    },
+    "medias_web/Gyps_fulvus/photo/yannick70601 (iNaturalist)/inat_767487095.jpg": {
+      "auteur": "yannick70601 (iNaturalist)"
     },
     "medias_web/Aegypius_monachus/photo/adrien_tly (iNaturalist)/inat_184552255.jpg": {
       "auteur": "Adrien Tran Lu Y",
@@ -12296,6 +11613,21 @@ const DONNEES = {
     "medias_web/Cyanistes_caeruleus/photo/matteo cicciu/DSCN7092.jpg": {
       "date": "2024-01-04"
     },
+    "medias_web/Poecile_montanus/photo/bferrero (iNaturalist)/inat_256254833.jpg": {
+      "date": "2023-02-14",
+      "lat": 45.315,
+      "lon": 7.046
+    },
+    "medias_web/Poecile_montanus/photo/elimelech (iNaturalist)/inat_357423049.jpg": {
+      "date": "2024-03-08",
+      "lat": 44.234,
+      "lon": 7.167
+    },
+    "medias_web/Poecile_montanus/photo/geum (iNaturalist)/inat_174023124.jpg": {
+      "date": "2020-10-18",
+      "lat": 44.595,
+      "lon": 5.946
+    },
     "medias_web/Parus_major/photo/matteo cicciu/DSCN5498.jpg": {
       "date": "2023-10-01"
     },
@@ -12321,6 +11653,61 @@ const DONNEES = {
       "date": "2025-09-15",
       "lat": 43.153,
       "lon": 5.557
+    },
+    "medias_web/Periparus_ater/photo/ahmedm (iNaturalist)/inat_184311434.jpg": {
+      "date": "2022-03-19",
+      "lat": 45.676,
+      "lon": 6.576
+    },
+    "medias_web/Periparus_ater/photo/antoine2684 (iNaturalist)/inat_735064977.jpg": {
+      "date": "2026-07-01",
+      "lat": 44.775,
+      "lon": 6.472
+    },
+    "medias_web/Periparus_ater/photo/bastienlm (iNaturalist)/inat_460965131.jpg": {
+      "date": "2025-01-01",
+      "lat": 44.775,
+      "lon": 6.98
+    },
+    "medias_web/Periparus_ater/photo/benoit_a (iNaturalist)/inat_623530648.jpg": {
+      "date": "2026-03-11",
+      "lat": 42.793,
+      "lon": 1.596
+    },
+    "medias_web/Periparus_ater/photo/donalddavesne (iNaturalist)/inat_275527244.jpg": {
+      "date": "2023-04-30",
+      "lat": 48.378,
+      "lon": 2.577
+    },
+    "medias_web/Periparus_ater/photo/eliot13 (iNaturalist)/inat_728081332.jpg": {
+      "date": "2026-07-03",
+      "lat": 43.694,
+      "lon": 6.604
+    },
+    "medias_web/Periparus_ater/photo/feu_les_doudous (iNaturalist)/inat_476236963.jpg": {
+      "date": "2025-03-12",
+      "lat": 45.315,
+      "lon": 5.765
+    },
+    "medias_web/Periparus_ater/photo/isidoreajar (iNaturalist)/inat_461915273.jpg": {
+      "date": "2025-01-05",
+      "lat": 43.874,
+      "lon": 5.124
+    },
+    "medias_web/Periparus_ater/photo/martinedesmolles (iNaturalist)/inat_180704857.jpg": {
+      "date": "2022-02-24",
+      "lat": 45.495,
+      "lon": 5.012
+    },
+    "medias_web/Periparus_ater/photo/thomascollin54 (iNaturalist)/inat_177836720.jpg": {
+      "date": "2022-01-15",
+      "lat": 44.054,
+      "lon": 3.635
+    },
+    "medias_web/Periparus_ater/photo/ulysse_lafond (iNaturalist)/inat_489800223.jpg": {
+      "date": "2025-04-20",
+      "lat": 46.396,
+      "lon": 6.14
     },
     "medias_web/Milvus_migrans/photo/matteo cicciu/DSCN3310.jpg": {
       "date": "2024-06-16",
@@ -12820,6 +12207,6 @@ const DONNEES = {
       "date": "2024-03-30"
     }
   },
-  "taille_base": 174612
+  "taille_base": 174338
 };
-DONNEES.taille_base += 362655;
+DONNEES.taille_base += 372057;
