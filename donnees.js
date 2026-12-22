@@ -885,7 +885,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4504.webp", "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4509.webp"],
+      "photos": ["medias_web/Motacilla_cinerea/photo/cedrix_612 (iNaturalist)/inat_347344814.webp", "medias_web/Motacilla_cinerea/photo/donalddavesne (iNaturalist)/inat_635499755.webp", "medias_web/Motacilla_cinerea/photo/eliot13 (iNaturalist)/inat_683997548.webp", "medias_web/Motacilla_cinerea/photo/fabien52851 (iNaturalist)/inat_602100344.webp", "medias_web/Motacilla_cinerea/photo/lubingodin (iNaturalist)/inat_288616027.webp", "medias_web/Motacilla_cinerea/photo/martinedesmolles (iNaturalist)/inat_102538408.webp", "medias_web/Motacilla_cinerea/photo/pdubois (iNaturalist)/inat_107601600.webp", "medias_web/Motacilla_cinerea/photo/pierrecorbrion (iNaturalist)/inat_263008555.webp", "medias_web/Motacilla_cinerea/photo/quentin_benet_cibois (iNaturalist)/inat_478010304.webp", "medias_web/Motacilla_cinerea/photo/seriousdom (iNaturalist)/inat_552660279.webp"],
       "sons": []
     },
     {
@@ -911,7 +911,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5645.webp", "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5686.webp"],
+      "photos": ["medias_web/Motacilla_flava/photo/acebo (iNaturalist)/inat_275794993.webp", "medias_web/Motacilla_flava/photo/david_laloi (iNaturalist)/inat_361519475.webp", "medias_web/Motacilla_flava/photo/florent_p (iNaturalist)/inat_486297983.webp", "medias_web/Motacilla_flava/photo/malwenld (iNaturalist)/inat_422173273.webp", "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5645.webp", "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5686.webp", "medias_web/Motacilla_flava/photo/matthieu_gauvain (iNaturalist)/inat_125975091.webp", "medias_web/Motacilla_flava/photo/maxencekosica (iNaturalist)/inat_726567584.webp", "medias_web/Motacilla_flava/photo/murielle3 (iNaturalist)/inat_48849665.webp", "medias_web/Motacilla_flava/photo/odlc (iNaturalist)/inat_508894592.webp", "medias_web/Motacilla_flava/photo/shamgar-brook (iNaturalist)/inat_119593421.webp", "medias_web/Motacilla_flava/photo/xavh (iNaturalist)/inat_643039186.webp"],
       "sons": []
     },
     {
@@ -1730,7 +1730,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0041.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0050.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2423.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2471.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4084.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4232.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN9163.webp"],
+      "photos": ["medias_web/Carduelis_carduelis/photo/bvcruz (iNaturalist)/inat_470039420.webp", "medias_web/Carduelis_carduelis/photo/joanneschmbn (iNaturalist)/inat_632570204.webp", "medias_web/Carduelis_carduelis/photo/johndreynolds (iNaturalist)/inat_169804758.webp", "medias_web/Carduelis_carduelis/photo/luisgalzo (iNaturalist)/inat_177029603.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0050.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2471.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4232.webp", "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN9163.webp", "medias_web/Carduelis_carduelis/photo/michibird (iNaturalist)/inat_217852900.webp", "medias_web/Carduelis_carduelis/photo/sylvainm_53 (iNaturalist)/inat_339051672.webp"],
       "sons": []
     },
     {
@@ -2562,7 +2562,7 @@ const DONNEES = {
       "ordre": "Strigiformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Tyto_alba/photo/amand_in (iNaturalist)/inat_506354864.webp", "medias_web/Tyto_alba/photo/didierlc (iNaturalist)/inat_456832318.webp", "medias_web/Tyto_alba/photo/eliot_rbls (iNaturalist)/inat_469690857.webp", "medias_web/Tyto_alba/photo/estebanprat (iNaturalist)/inat_542360608.webp", "medias_web/Tyto_alba/photo/jeanlouiscarlo (iNaturalist)/inat_456287219.webp", "medias_web/Tyto_alba/photo/martin_galli (iNaturalist)/inat_710195243.webp", "medias_web/Tyto_alba/photo/paullouisv (iNaturalist)/inat_760696462.webp", "medias_web/Tyto_alba/photo/quentd (iNaturalist)/inat_551729008.webp", "medias_web/Tyto_alba/photo/quercus53 (iNaturalist)/inat_542938569.webp", "medias_web/Tyto_alba/photo/tariamok (iNaturalist)/inat_230043249.webp"],
       "sons": []
     },
     {
@@ -3160,7 +3160,7 @@ const DONNEES = {
       "ordre": "Phoenicopteriformes",
       "regions": [],
       "habitats": [],
-      "photos": [],
+      "photos": ["medias_web/Phoenicopterus_roseus/photo/andreacala (iNaturalist)/inat_239626971.webp", "medias_web/Phoenicopterus_roseus/photo/bernardjulien06000 (iNaturalist)/inat_196358310.webp", "medias_web/Phoenicopterus_roseus/photo/berzou (iNaturalist)/inat_238422163.webp", "medias_web/Phoenicopterus_roseus/photo/davidediana (iNaturalist)/inat_286264973.webp", "medias_web/Phoenicopterus_roseus/photo/dawicho (iNaturalist)/inat_426065457.webp", "medias_web/Phoenicopterus_roseus/photo/dawicho (iNaturalist)/inat_467884612.webp", "medias_web/Phoenicopterus_roseus/photo/oscar_wainwright (iNaturalist)/inat_603467885.webp", "medias_web/Phoenicopterus_roseus/photo/pech34 (iNaturalist)/inat_548965209.webp", "medias_web/Phoenicopterus_roseus/photo/quentd (iNaturalist)/inat_600628501.webp", "medias_web/Phoenicopterus_roseus/photo/sergemonneret (iNaturalist)/inat_409794159.webp", "medias_web/Phoenicopterus_roseus/photo/sylvain_naturaliste (iNaturalist)/inat_344125422.webp", "medias_web/Phoenicopterus_roseus/photo/tim_david (iNaturalist)/inat_768649559.webp", "medias_web/Phoenicopterus_roseus/photo/waonselniewit (iNaturalist)/inat_319691271.webp"],
       "sons": []
     },
     {
@@ -3459,7 +3459,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Garrulus_glandarius/photo/matteo cicciu/DSCN0871.webp"],
+      "photos": ["medias_web/Garrulus_glandarius/photo/alexislours (iNaturalist)/inat_117209356.webp", "medias_web/Garrulus_glandarius/photo/baldwin22 (iNaturalist)/inat_325221578.webp", "medias_web/Garrulus_glandarius/photo/kriss_e (iNaturalist)/inat_110393292.webp", "medias_web/Garrulus_glandarius/photo/mattblissett (iNaturalist)/inat_59618050.webp", "medias_web/Garrulus_glandarius/photo/matteo cicciu/DSCN0871.webp", "medias_web/Garrulus_glandarius/photo/matthieu_gauvain (iNaturalist)/inat_561756806.webp", "medias_web/Garrulus_glandarius/photo/matthieuthomas (iNaturalist)/inat_598586775.webp", "medias_web/Garrulus_glandarius/photo/pas28 (iNaturalist)/inat_49249585.webp", "medias_web/Garrulus_glandarius/photo/qginsecthunter (iNaturalist)/inat_710379903.webp", "medias_web/Garrulus_glandarius/photo/thomas99508 (iNaturalist)/inat_760291600.webp"],
       "sons": []
     },
     {
@@ -3849,7 +3849,7 @@ const DONNEES = {
       "ordre": "Strigiformes",
       "regions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Centre-Val de Loire", "Grand Est", "Nouvelle-Aquitaine", "Occitanie", "Provence-Alpes-Côte d'Azur"],
       "habitats": ["Milieux agricoles ouverts", "Montagne", "Falaises et milieux rocheux"],
-      "photos": [],
+      "photos": ["medias_web/Bubo_bubo/photo/georges95091 (iNaturalist)/inat_612163897.webp", "medias_web/Bubo_bubo/photo/liambigeard (iNaturalist)/inat_466966477.webp", "medias_web/Bubo_bubo/photo/matthieu_gauvain (iNaturalist)/inat_577266027.webp", "medias_web/Bubo_bubo/photo/pdubois (iNaturalist)/inat_308388593.webp", "medias_web/Bubo_bubo/photo/pdubois (iNaturalist)/inat_341503017.webp", "medias_web/Bubo_bubo/photo/pech34 (iNaturalist)/inat_550866847.webp", "medias_web/Bubo_bubo/photo/pech34 (iNaturalist)/inat_550870208.webp", "medias_web/Bubo_bubo/photo/theodgs (iNaturalist)/inat_661591746.webp"],
       "sons": []
     },
     {
@@ -4668,7 +4668,7 @@ const DONNEES = {
       "ordre": "Pelecaniformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0159.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0161.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0361.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3175.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3694.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9748.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9773.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9840.webp"],
+      "photos": ["medias_web/Ardea_cinerea/photo/alexislours (iNaturalist)/inat_181829126.webp", "medias_web/Ardea_cinerea/photo/alexislours (iNaturalist)/inat_183434921.webp", "medias_web/Ardea_cinerea/photo/annaollivier (iNaturalist)/inat_589004237.webp", "medias_web/Ardea_cinerea/photo/donalddavesne (iNaturalist)/inat_255418188.webp", "medias_web/Ardea_cinerea/photo/joanneschmbn (iNaturalist)/inat_576373005.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0161.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0361.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3694.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9748.webp", "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9840.webp", "medias_web/Ardea_cinerea/photo/nina_si (iNaturalist)/inat_754274904.webp"],
       "sons": []
     },
     {
@@ -4733,7 +4733,7 @@ const DONNEES = {
       "ordre": "Pelecaniformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6206.webp", "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6213.webp"],
+      "photos": ["medias_web/Ardea_purpurea/photo/anatole_perdrizet (iNaturalist)/inat_571780593.webp", "medias_web/Ardea_purpurea/photo/antoine2684 (iNaturalist)/inat_608195583.webp", "medias_web/Ardea_purpurea/photo/cgoudour (iNaturalist)/inat_490715865.webp", "medias_web/Ardea_purpurea/photo/donalddavesne (iNaturalist)/inat_669485704.webp", "medias_web/Ardea_purpurea/photo/eric_v (iNaturalist)/inat_23627657.webp", "medias_web/Ardea_purpurea/photo/gatrixs (iNaturalist)/inat_661746486.webp", "medias_web/Ardea_purpurea/photo/gatrixs (iNaturalist)/inat_703511084.webp", "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6206.webp", "medias_web/Ardea_purpurea/photo/olivier_morel (iNaturalist)/inat_243244398.webp", "medias_web/Ardea_purpurea/photo/photo-nature (iNaturalist)/inat_652170257.webp", "medias_web/Ardea_purpurea/photo/sandralamberts (iNaturalist)/inat_754857985.webp"],
       "sons": []
     },
     {
@@ -8932,7 +8932,7 @@ const DONNEES = {
       "ordre": "Passeriformes",
       "regions": [],
       "habitats": [],
-      "photos": ["medias_web/Chloris_chloris/photo/matteo cicciu/DSCN4230.webp", "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN8738.webp"],
+      "photos": ["medias_web/Chloris_chloris/photo/ahmedm (iNaturalist)/inat_180554535.webp", "medias_web/Chloris_chloris/photo/berzou (iNaturalist)/inat_348708042.webp", "medias_web/Chloris_chloris/photo/gypbarb (iNaturalist)/inat_652000747.webp", "medias_web/Chloris_chloris/photo/kriss_e (iNaturalist)/inat_110396591.webp", "medias_web/Chloris_chloris/photo/louis_duchesne (iNaturalist)/inat_193123870.webp", "medias_web/Chloris_chloris/photo/martinedesmolles (iNaturalist)/inat_185707566.webp", "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN4230.webp", "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN8738.webp", "medias_web/Chloris_chloris/photo/matthieu_gauvain (iNaturalist)/inat_80508388.webp", "medias_web/Chloris_chloris/photo/quercus53 (iNaturalist)/inat_542265515.webp"],
       "sons": []
     },
     {
@@ -8970,8 +8970,16 @@ const DONNEES = {
     "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4183.webp": 107978,
     "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4188.webp": 127774,
     "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4430.webp": 62100,
-    "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4504.webp": 134086,
-    "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4509.webp": 82746,
+    "medias_web/Motacilla_cinerea/photo/cedrix_612 (iNaturalist)/inat_347344814.webp": 80626,
+    "medias_web/Motacilla_cinerea/photo/donalddavesne (iNaturalist)/inat_635499755.webp": 150998,
+    "medias_web/Motacilla_cinerea/photo/eliot13 (iNaturalist)/inat_683997548.webp": 100372,
+    "medias_web/Motacilla_cinerea/photo/fabien52851 (iNaturalist)/inat_602100344.webp": 59972,
+    "medias_web/Motacilla_cinerea/photo/lubingodin (iNaturalist)/inat_288616027.webp": 146524,
+    "medias_web/Motacilla_cinerea/photo/martinedesmolles (iNaturalist)/inat_102538408.webp": 179320,
+    "medias_web/Motacilla_cinerea/photo/pdubois (iNaturalist)/inat_107601600.webp": 75826,
+    "medias_web/Motacilla_cinerea/photo/pierrecorbrion (iNaturalist)/inat_263008555.webp": 40682,
+    "medias_web/Motacilla_cinerea/photo/quentin_benet_cibois (iNaturalist)/inat_478010304.webp": 122378,
+    "medias_web/Motacilla_cinerea/photo/seriousdom (iNaturalist)/inat_552660279.webp": 49876,
     "medias_web/Motacilla_alba/photo/matteo cicciu/Bergeronnette grise 2.webp": 54796,
     "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN0440.webp": 45738,
     "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN0447.webp": 23760,
@@ -8983,8 +8991,18 @@ const DONNEES = {
     "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN8348.webp": 61740,
     "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN9322.webp": 163112,
     "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN9342.webp": 130752,
+    "medias_web/Motacilla_flava/photo/acebo (iNaturalist)/inat_275794993.webp": 27420,
+    "medias_web/Motacilla_flava/photo/david_laloi (iNaturalist)/inat_361519475.webp": 38072,
+    "medias_web/Motacilla_flava/photo/florent_p (iNaturalist)/inat_486297983.webp": 56020,
+    "medias_web/Motacilla_flava/photo/malwenld (iNaturalist)/inat_422173273.webp": 65416,
     "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5645.webp": 87796,
     "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5686.webp": 57160,
+    "medias_web/Motacilla_flava/photo/matthieu_gauvain (iNaturalist)/inat_125975091.webp": 36566,
+    "medias_web/Motacilla_flava/photo/maxencekosica (iNaturalist)/inat_726567584.webp": 72644,
+    "medias_web/Motacilla_flava/photo/murielle3 (iNaturalist)/inat_48849665.webp": 40076,
+    "medias_web/Motacilla_flava/photo/odlc (iNaturalist)/inat_508894592.webp": 24146,
+    "medias_web/Motacilla_flava/photo/shamgar-brook (iNaturalist)/inat_119593421.webp": 53776,
+    "medias_web/Motacilla_flava/photo/xavh (iNaturalist)/inat_643039186.webp": 67636,
     "medias_web/Nycticorax_nycticorax/photo/matteo cicciu/DSCN2495.webp": 119544,
     "medias_web/Nycticorax_nycticorax/photo/matteo cicciu/DSCN2506.webp": 65622,
     "medias_web/Pyrrhula_pyrrhula/photo/matteo cicciu/DSCN7522.webp": 82412,
@@ -9008,13 +9026,16 @@ const DONNEES = {
     "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8660.webp": 45216,
     "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8673.webp": 65568,
     "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8801.webp": 71800,
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0041.webp": 85698,
+    "medias_web/Carduelis_carduelis/photo/bvcruz (iNaturalist)/inat_470039420.webp": 68244,
+    "medias_web/Carduelis_carduelis/photo/joanneschmbn (iNaturalist)/inat_632570204.webp": 39330,
+    "medias_web/Carduelis_carduelis/photo/johndreynolds (iNaturalist)/inat_169804758.webp": 179050,
+    "medias_web/Carduelis_carduelis/photo/luisgalzo (iNaturalist)/inat_177029603.webp": 76240,
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0050.webp": 22270,
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2423.webp": 78064,
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2471.webp": 160902,
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4084.webp": 79482,
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4232.webp": 90330,
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN9163.webp": 42414,
+    "medias_web/Carduelis_carduelis/photo/michibird (iNaturalist)/inat_217852900.webp": 48166,
+    "medias_web/Carduelis_carduelis/photo/sylvainm_53 (iNaturalist)/inat_339051672.webp": 94094,
     "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN2625.webp": 53608,
     "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN2718.webp": 90362,
     "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN4866.webp": 82156,
@@ -9055,6 +9076,16 @@ const DONNEES = {
     "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9490.webp": 36732,
     "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9630.webp": 29964,
     "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9807.webp": 60140,
+    "medias_web/Tyto_alba/photo/amand_in (iNaturalist)/inat_506354864.webp": 39654,
+    "medias_web/Tyto_alba/photo/didierlc (iNaturalist)/inat_456832318.webp": 38592,
+    "medias_web/Tyto_alba/photo/eliot_rbls (iNaturalist)/inat_469690857.webp": 59956,
+    "medias_web/Tyto_alba/photo/estebanprat (iNaturalist)/inat_542360608.webp": 21380,
+    "medias_web/Tyto_alba/photo/jeanlouiscarlo (iNaturalist)/inat_456287219.webp": 56924,
+    "medias_web/Tyto_alba/photo/martin_galli (iNaturalist)/inat_710195243.webp": 50744,
+    "medias_web/Tyto_alba/photo/paullouisv (iNaturalist)/inat_760696462.webp": 16358,
+    "medias_web/Tyto_alba/photo/quentd (iNaturalist)/inat_551729008.webp": 12810,
+    "medias_web/Tyto_alba/photo/quercus53 (iNaturalist)/inat_542938569.webp": 55190,
+    "medias_web/Tyto_alba/photo/tariamok (iNaturalist)/inat_230043249.webp": 190398,
     "medias_web/Sturnus_vulgaris/photo/anatole_perdrizet (iNaturalist)/inat_254689730.webp": 47182,
     "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN4598.webp": 48928,
     "medias_web/Sturnus_vulgaris/photo/matteo cicciu/DSCN4646.webp": 27874,
@@ -9085,6 +9116,19 @@ const DONNEES = {
     "medias_web/Sylvia_atricapilla/photo/peterchristiaen (iNaturalist)/inat_423281840.webp": 85016,
     "medias_web/Sylvia_atricapilla/photo/prinia08 (iNaturalist)/inat_728112887.webp": 42518,
     "medias_web/Curruca_communis/photo/matteo cicciu/DSCN4219.webp": 81134,
+    "medias_web/Phoenicopterus_roseus/photo/andreacala (iNaturalist)/inat_239626971.webp": 79250,
+    "medias_web/Phoenicopterus_roseus/photo/bernardjulien06000 (iNaturalist)/inat_196358310.webp": 189732,
+    "medias_web/Phoenicopterus_roseus/photo/berzou (iNaturalist)/inat_238422163.webp": 9418,
+    "medias_web/Phoenicopterus_roseus/photo/davidediana (iNaturalist)/inat_286264973.webp": 21856,
+    "medias_web/Phoenicopterus_roseus/photo/dawicho (iNaturalist)/inat_426065457.webp": 25196,
+    "medias_web/Phoenicopterus_roseus/photo/dawicho (iNaturalist)/inat_467884612.webp": 24674,
+    "medias_web/Phoenicopterus_roseus/photo/oscar_wainwright (iNaturalist)/inat_603467885.webp": 20646,
+    "medias_web/Phoenicopterus_roseus/photo/pech34 (iNaturalist)/inat_548965209.webp": 49218,
+    "medias_web/Phoenicopterus_roseus/photo/quentd (iNaturalist)/inat_600628501.webp": 56404,
+    "medias_web/Phoenicopterus_roseus/photo/sergemonneret (iNaturalist)/inat_409794159.webp": 88646,
+    "medias_web/Phoenicopterus_roseus/photo/sylvain_naturaliste (iNaturalist)/inat_344125422.webp": 13030,
+    "medias_web/Phoenicopterus_roseus/photo/tim_david (iNaturalist)/inat_768649559.webp": 49272,
+    "medias_web/Phoenicopterus_roseus/photo/waonselniewit (iNaturalist)/inat_319691271.webp": 163830,
     "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0089.webp": 130666,
     "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0105.webp": 62370,
     "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0127.webp": 120062,
@@ -9095,7 +9139,16 @@ const DONNEES = {
     "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN2782.webp": 72528,
     "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN3392.webp": 60204,
     "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN3401.webp": 44728,
+    "medias_web/Garrulus_glandarius/photo/alexislours (iNaturalist)/inat_117209356.webp": 73444,
+    "medias_web/Garrulus_glandarius/photo/baldwin22 (iNaturalist)/inat_325221578.webp": 159666,
+    "medias_web/Garrulus_glandarius/photo/kriss_e (iNaturalist)/inat_110393292.webp": 52650,
+    "medias_web/Garrulus_glandarius/photo/mattblissett (iNaturalist)/inat_59618050.webp": 83718,
     "medias_web/Garrulus_glandarius/photo/matteo cicciu/DSCN0871.webp": 98738,
+    "medias_web/Garrulus_glandarius/photo/matthieu_gauvain (iNaturalist)/inat_561756806.webp": 43968,
+    "medias_web/Garrulus_glandarius/photo/matthieuthomas (iNaturalist)/inat_598586775.webp": 135330,
+    "medias_web/Garrulus_glandarius/photo/pas28 (iNaturalist)/inat_49249585.webp": 29560,
+    "medias_web/Garrulus_glandarius/photo/qginsecthunter (iNaturalist)/inat_710379903.webp": 66510,
+    "medias_web/Garrulus_glandarius/photo/thomas99508 (iNaturalist)/inat_760291600.webp": 50548,
     "medias_web/Ficedula_hypoleuca/photo/matteo cicciu/DSCN0684.webp": 55472,
     "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6398.webp": 58034,
     "medias_web/Larus_argentatus/photo/matteo cicciu/DSCN6446.webp": 34968,
@@ -9108,6 +9161,14 @@ const DONNEES = {
     "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6589.webp": 33112,
     "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6624.webp": 57664,
     "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6887.webp": 50614,
+    "medias_web/Bubo_bubo/photo/georges95091 (iNaturalist)/inat_612163897.webp": 193636,
+    "medias_web/Bubo_bubo/photo/liambigeard (iNaturalist)/inat_466966477.webp": 45568,
+    "medias_web/Bubo_bubo/photo/matthieu_gauvain (iNaturalist)/inat_577266027.webp": 136030,
+    "medias_web/Bubo_bubo/photo/pdubois (iNaturalist)/inat_308388593.webp": 76082,
+    "medias_web/Bubo_bubo/photo/pdubois (iNaturalist)/inat_341503017.webp": 91910,
+    "medias_web/Bubo_bubo/photo/pech34 (iNaturalist)/inat_550866847.webp": 171000,
+    "medias_web/Bubo_bubo/photo/pech34 (iNaturalist)/inat_550870208.webp": 107152,
+    "medias_web/Bubo_bubo/photo/theodgs (iNaturalist)/inat_661591746.webp": 99492,
     "medias_web/Corvus_corax/photo/matteo cicciu/Grand corbeau 10 10 25.webp": 38644,
     "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN1369.webp": 61788,
     "medias_web/Phalacrocorax_carbo/photo/matteo cicciu/DSCN2551.webp": 42544,
@@ -9161,18 +9222,30 @@ const DONNEES = {
     "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0201.webp": 107094,
     "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0216.webp": 121108,
     "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0236.webp": 115320,
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0159.webp": 285864,
+    "medias_web/Ardea_cinerea/photo/alexislours (iNaturalist)/inat_181829126.webp": 36972,
+    "medias_web/Ardea_cinerea/photo/alexislours (iNaturalist)/inat_183434921.webp": 210698,
+    "medias_web/Ardea_cinerea/photo/annaollivier (iNaturalist)/inat_589004237.webp": 112596,
+    "medias_web/Ardea_cinerea/photo/donalddavesne (iNaturalist)/inat_255418188.webp": 46332,
+    "medias_web/Ardea_cinerea/photo/joanneschmbn (iNaturalist)/inat_576373005.webp": 26306,
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0161.webp": 65980,
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0361.webp": 81946,
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3175.webp": 59972,
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3694.webp": 136460,
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9748.webp": 138502,
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9773.webp": 129590,
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9840.webp": 90290,
+    "medias_web/Ardea_cinerea/photo/nina_si (iNaturalist)/inat_754274904.webp": 25400,
     "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3443.webp": 84454,
     "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3458.webp": 86778,
+    "medias_web/Ardea_purpurea/photo/anatole_perdrizet (iNaturalist)/inat_571780593.webp": 187206,
+    "medias_web/Ardea_purpurea/photo/antoine2684 (iNaturalist)/inat_608195583.webp": 173622,
+    "medias_web/Ardea_purpurea/photo/cgoudour (iNaturalist)/inat_490715865.webp": 13998,
+    "medias_web/Ardea_purpurea/photo/donalddavesne (iNaturalist)/inat_669485704.webp": 10036,
+    "medias_web/Ardea_purpurea/photo/eric_v (iNaturalist)/inat_23627657.webp": 9864,
+    "medias_web/Ardea_purpurea/photo/gatrixs (iNaturalist)/inat_661746486.webp": 82862,
+    "medias_web/Ardea_purpurea/photo/gatrixs (iNaturalist)/inat_703511084.webp": 44492,
     "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6206.webp": 34850,
-    "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6213.webp": 33758,
+    "medias_web/Ardea_purpurea/photo/olivier_morel (iNaturalist)/inat_243244398.webp": 180660,
+    "medias_web/Ardea_purpurea/photo/photo-nature (iNaturalist)/inat_652170257.webp": 155358,
+    "medias_web/Ardea_purpurea/photo/sandralamberts (iNaturalist)/inat_754857985.webp": 116346,
     "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8733.webp": 37114,
     "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8744.webp": 60566,
     "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8747.webp": 76246,
@@ -9464,8 +9537,16 @@ const DONNEES = {
     "medias_web/Aegypius_monachus/photo/regiscamponovo (iNaturalist)/inat_355932804.webp": 13428,
     "medias_web/Aegypius_monachus/photo/rolandgodon (iNaturalist)/inat_112243265.webp": 23458,
     "medias_web/Aegypius_monachus/photo/timon-lepidus (iNaturalist)/inat_455368138.webp": 308396,
+    "medias_web/Chloris_chloris/photo/ahmedm (iNaturalist)/inat_180554535.webp": 29794,
+    "medias_web/Chloris_chloris/photo/berzou (iNaturalist)/inat_348708042.webp": 35004,
+    "medias_web/Chloris_chloris/photo/gypbarb (iNaturalist)/inat_652000747.webp": 109922,
+    "medias_web/Chloris_chloris/photo/kriss_e (iNaturalist)/inat_110396591.webp": 53082,
+    "medias_web/Chloris_chloris/photo/louis_duchesne (iNaturalist)/inat_193123870.webp": 72398,
+    "medias_web/Chloris_chloris/photo/martinedesmolles (iNaturalist)/inat_185707566.webp": 56572,
     "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN4230.webp": 111022,
-    "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN8738.webp": 13920
+    "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN8738.webp": 13920,
+    "medias_web/Chloris_chloris/photo/matthieu_gauvain (iNaturalist)/inat_80508388.webp": 41436,
+    "medias_web/Chloris_chloris/photo/quercus53 (iNaturalist)/inat_542265515.webp": 142686
   },
   "credits": {
     "medias_web/Egretta_garzetta/photo/matteo cicciu/DSCN0137.webp": {
@@ -9528,11 +9609,55 @@ const DONNEES = {
     "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4430.webp": {
       "auteur": "matteo cicciu"
     },
-    "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4504.webp": {
-      "auteur": "matteo cicciu"
+    "medias_web/Motacilla_cinerea/photo/cedrix_612 (iNaturalist)/inat_347344814.webp": {
+      "auteur": "Cedrix_612",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/197241526"
     },
-    "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4509.webp": {
-      "auteur": "matteo cicciu"
+    "medias_web/Motacilla_cinerea/photo/donalddavesne (iNaturalist)/inat_635499755.webp": {
+      "auteur": "Donald Davesne",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/348453903"
+    },
+    "medias_web/Motacilla_cinerea/photo/eliot13 (iNaturalist)/inat_683997548.webp": {
+      "auteur": "eliot13",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/374231794"
+    },
+    "medias_web/Motacilla_cinerea/photo/fabien52851 (iNaturalist)/inat_602100344.webp": {
+      "auteur": "Fabien52851",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/331849901"
+    },
+    "medias_web/Motacilla_cinerea/photo/lubingodin (iNaturalist)/inat_288616027.webp": {
+      "auteur": "Lubin",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/166657391"
+    },
+    "medias_web/Motacilla_cinerea/photo/martinedesmolles (iNaturalist)/inat_102538408.webp": {
+      "auteur": "martinedesmolles",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/63845771"
+    },
+    "medias_web/Motacilla_cinerea/photo/pdubois (iNaturalist)/inat_107601600.webp": {
+      "auteur": "Pascal Dubois",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/66709595"
+    },
+    "medias_web/Motacilla_cinerea/photo/pierrecorbrion (iNaturalist)/inat_263008555.webp": {
+      "auteur": "Pierre Corbrion",
+      "licence": "CC BY-NC-SA",
+      "lien": "https://www.inaturalist.org/observations/152362387"
+    },
+    "medias_web/Motacilla_cinerea/photo/quentin_benet_cibois (iNaturalist)/inat_478010304.webp": {
+      "auteur": "Quentin Benet-Cibois",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/266021731"
+    },
+    "medias_web/Motacilla_cinerea/photo/seriousdom (iNaturalist)/inat_552660279.webp": {
+      "auteur": "Dominique H.",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/306456808"
     },
     "medias_web/Motacilla_alba/photo/matteo cicciu/Bergeronnette grise 2.webp": {
       "auteur": "matteo cicciu"
@@ -9567,11 +9692,61 @@ const DONNEES = {
     "medias_web/Motacilla_alba/photo/matteo cicciu/DSCN9342.webp": {
       "auteur": "matteo cicciu"
     },
+    "medias_web/Motacilla_flava/photo/acebo (iNaturalist)/inat_275794993.webp": {
+      "auteur": "acebo",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/159621368"
+    },
+    "medias_web/Motacilla_flava/photo/david_laloi (iNaturalist)/inat_361519475.webp": {
+      "auteur": "David LALOI",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/204520587"
+    },
+    "medias_web/Motacilla_flava/photo/florent_p (iNaturalist)/inat_486297983.webp": {
+      "auteur": "florent_p",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/270404060"
+    },
+    "medias_web/Motacilla_flava/photo/malwenld (iNaturalist)/inat_422173273.webp": {
+      "auteur": "malwenld",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/237234246"
+    },
     "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5645.webp": {
       "auteur": "matteo cicciu"
     },
     "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5686.webp": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Motacilla_flava/photo/matthieu_gauvain (iNaturalist)/inat_125975091.webp": {
+      "auteur": "Matthieu Gauvain",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/77031883"
+    },
+    "medias_web/Motacilla_flava/photo/maxencekosica (iNaturalist)/inat_726567584.webp": {
+      "auteur": "MaxKSC",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/396203053"
+    },
+    "medias_web/Motacilla_flava/photo/murielle3 (iNaturalist)/inat_48849665.webp": {
+      "auteur": "Murielle Desrois",
+      "licence": "CC0",
+      "lien": "https://www.inaturalist.org/observations/31224488"
+    },
+    "medias_web/Motacilla_flava/photo/odlc (iNaturalist)/inat_508894592.webp": {
+      "auteur": "odlc",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/283227445"
+    },
+    "medias_web/Motacilla_flava/photo/shamgar-brook (iNaturalist)/inat_119593421.webp": {
+      "auteur": "Shamgar Brook",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/73204040"
+    },
+    "medias_web/Motacilla_flava/photo/xavh (iNaturalist)/inat_643039186.webp": {
+      "auteur": "xavh",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/352319427"
     },
     "medias_web/Nycticorax_nycticorax/photo/matteo cicciu/DSCN2495.webp": {
       "auteur": "matteo cicciu"
@@ -9642,19 +9817,30 @@ const DONNEES = {
     "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8801.webp": {
       "auteur": "matteo cicciu"
     },
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0041.webp": {
-      "auteur": "matteo cicciu"
+    "medias_web/Carduelis_carduelis/photo/bvcruz (iNaturalist)/inat_470039420.webp": {
+      "auteur": "Blaise Verrier-Cruz",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/261614603"
+    },
+    "medias_web/Carduelis_carduelis/photo/joanneschmbn (iNaturalist)/inat_632570204.webp": {
+      "auteur": "joanneschmbn",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/346974621"
+    },
+    "medias_web/Carduelis_carduelis/photo/johndreynolds (iNaturalist)/inat_169804758.webp": {
+      "auteur": "John D Reynolds",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/101672317"
+    },
+    "medias_web/Carduelis_carduelis/photo/luisgalzo (iNaturalist)/inat_177029603.webp": {
+      "auteur": "luisgalzo",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/105501036"
     },
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0050.webp": {
       "auteur": "matteo cicciu"
     },
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2423.webp": {
-      "auteur": "matteo cicciu"
-    },
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2471.webp": {
-      "auteur": "matteo cicciu"
-    },
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4084.webp": {
       "auteur": "matteo cicciu"
     },
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4232.webp": {
@@ -9662,6 +9848,16 @@ const DONNEES = {
     },
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN9163.webp": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Carduelis_carduelis/photo/michibird (iNaturalist)/inat_217852900.webp": {
+      "auteur": "michibird",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/128263289"
+    },
+    "medias_web/Carduelis_carduelis/photo/sylvainm_53 (iNaturalist)/inat_339051672.webp": {
+      "auteur": "Sylvain Montagner",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/193052154"
     },
     "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN2625.webp": {
       "auteur": "matteo cicciu"
@@ -9783,6 +9979,56 @@ const DONNEES = {
     "medias_web/Cygnus_olor/photo/matteo cicciu/DSCN9807.webp": {
       "auteur": "matteo cicciu"
     },
+    "medias_web/Tyto_alba/photo/amand_in (iNaturalist)/inat_506354864.webp": {
+      "auteur": "Amandine DOUILLARD",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/281867250"
+    },
+    "medias_web/Tyto_alba/photo/didierlc (iNaturalist)/inat_456832318.webp": {
+      "auteur": "DidierLC",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/254974180"
+    },
+    "medias_web/Tyto_alba/photo/eliot_rbls (iNaturalist)/inat_469690857.webp": {
+      "auteur": "eliot_rbls",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/261440447"
+    },
+    "medias_web/Tyto_alba/photo/estebanprat (iNaturalist)/inat_542360608.webp": {
+      "auteur": "Esteban PRAT",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/301000915"
+    },
+    "medias_web/Tyto_alba/photo/jeanlouiscarlo (iNaturalist)/inat_456287219.webp": {
+      "auteur": "Carlo",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/254705818"
+    },
+    "medias_web/Tyto_alba/photo/martin_galli (iNaturalist)/inat_710195243.webp": {
+      "auteur": "Martin Galli",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/387815763"
+    },
+    "medias_web/Tyto_alba/photo/paullouisv (iNaturalist)/inat_760696462.webp": {
+      "auteur": "paullouisv",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/413322586"
+    },
+    "medias_web/Tyto_alba/photo/quentd (iNaturalist)/inat_551729008.webp": {
+      "auteur": "Quentin",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/305970381"
+    },
+    "medias_web/Tyto_alba/photo/quercus53 (iNaturalist)/inat_542938569.webp": {
+      "auteur": "Rémy Vannier",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/301306338"
+    },
+    "medias_web/Tyto_alba/photo/tariamok (iNaturalist)/inat_230043249.webp": {
+      "auteur": "tariamok",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/134915114"
+    },
     "medias_web/Sturnus_vulgaris/photo/anatole_perdrizet (iNaturalist)/inat_254689730.webp": {
       "auteur": "anatole_perdrizet",
       "licence": "CC BY-NC",
@@ -9893,6 +10139,71 @@ const DONNEES = {
     "medias_web/Curruca_communis/photo/matteo cicciu/DSCN4219.webp": {
       "auteur": "matteo cicciu"
     },
+    "medias_web/Phoenicopterus_roseus/photo/andreacala (iNaturalist)/inat_239626971.webp": {
+      "auteur": "Andrea Kreuzhage",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/140029302"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/bernardjulien06000 (iNaturalist)/inat_196358310.webp": {
+      "auteur": "bernardjulien06000",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/116332775"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/berzou (iNaturalist)/inat_238422163.webp": {
+      "auteur": "Bernard Noguès",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/139401147"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/davidediana (iNaturalist)/inat_286264973.webp": {
+      "auteur": "Davide Diana",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/165378111"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/dawicho (iNaturalist)/inat_426065457.webp": {
+      "auteur": "David Torres",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/239249133"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/dawicho (iNaturalist)/inat_467884612.webp": {
+      "auteur": "David Torres",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/260529230"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/oscar_wainwright (iNaturalist)/inat_603467885.webp": {
+      "auteur": "Oscar Wainwright",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/332515301"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/pech34 (iNaturalist)/inat_548965209.webp": {
+      "auteur": "mpech",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/304513068"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/quentd (iNaturalist)/inat_600628501.webp": {
+      "auteur": "Quentin",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/331131543"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/sergemonneret (iNaturalist)/inat_409794159.webp": {
+      "auteur": "sergemonneret",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/230776082"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/sylvain_naturaliste (iNaturalist)/inat_344125422.webp": {
+      "auteur": "Sylvain G",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/195587795"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/tim_david (iNaturalist)/inat_768649559.webp": {
+      "auteur": "tim_david",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/417293875"
+    },
+    "medias_web/Phoenicopterus_roseus/photo/waonselniewit (iNaturalist)/inat_319691271.webp": {
+      "auteur": "waonselniewit",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/183261747"
+    },
     "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0089.webp": {
       "auteur": "matteo cicciu"
     },
@@ -9923,8 +10234,53 @@ const DONNEES = {
     "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN3401.webp": {
       "auteur": "matteo cicciu"
     },
+    "medias_web/Garrulus_glandarius/photo/alexislours (iNaturalist)/inat_117209356.webp": {
+      "auteur": "Alexis Lours",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/71941146"
+    },
+    "medias_web/Garrulus_glandarius/photo/baldwin22 (iNaturalist)/inat_325221578.webp": {
+      "auteur": "baldwin22",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/186135943"
+    },
+    "medias_web/Garrulus_glandarius/photo/kriss_e (iNaturalist)/inat_110393292.webp": {
+      "auteur": "kriss_e",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/68213644"
+    },
+    "medias_web/Garrulus_glandarius/photo/mattblissett (iNaturalist)/inat_59618050.webp": {
+      "auteur": "Matthew Blissett",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/37589334"
+    },
     "medias_web/Garrulus_glandarius/photo/matteo cicciu/DSCN0871.webp": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Garrulus_glandarius/photo/matthieu_gauvain (iNaturalist)/inat_561756806.webp": {
+      "auteur": "Matthieu Gauvain",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/311201118"
+    },
+    "medias_web/Garrulus_glandarius/photo/matthieuthomas (iNaturalist)/inat_598586775.webp": {
+      "auteur": "Matthieu Thomas",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/330139418"
+    },
+    "medias_web/Garrulus_glandarius/photo/pas28 (iNaturalist)/inat_49249585.webp": {
+      "auteur": "pas28",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/31465984"
+    },
+    "medias_web/Garrulus_glandarius/photo/qginsecthunter (iNaturalist)/inat_710379903.webp": {
+      "auteur": "Quentin Gaillard",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/387911665"
+    },
+    "medias_web/Garrulus_glandarius/photo/thomas99508 (iNaturalist)/inat_760291600.webp": {
+      "auteur": "Thomas Pastor",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/413121639"
     },
     "medias_web/Ficedula_hypoleuca/photo/matteo cicciu/DSCN0684.webp": {
       "auteur": "matteo cicciu"
@@ -9961,6 +10317,46 @@ const DONNEES = {
     },
     "medias_web/Larus_marinus/photo/matteo cicciu/DSCN6887.webp": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Bubo_bubo/photo/georges95091 (iNaturalist)/inat_612163897.webp": {
+      "auteur": "Georges Olioso",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/336824334"
+    },
+    "medias_web/Bubo_bubo/photo/liambigeard (iNaturalist)/inat_466966477.webp": {
+      "auteur": "liambigeard",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/260067038"
+    },
+    "medias_web/Bubo_bubo/photo/matthieu_gauvain (iNaturalist)/inat_577266027.webp": {
+      "auteur": "Matthieu Gauvain",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/319352181"
+    },
+    "medias_web/Bubo_bubo/photo/pdubois (iNaturalist)/inat_308388593.webp": {
+      "auteur": "Pascal Dubois",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/177320836"
+    },
+    "medias_web/Bubo_bubo/photo/pdubois (iNaturalist)/inat_341503017.webp": {
+      "auteur": "Pascal Dubois",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/194301423"
+    },
+    "medias_web/Bubo_bubo/photo/pech34 (iNaturalist)/inat_550866847.webp": {
+      "auteur": "mpech",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/305517935"
+    },
+    "medias_web/Bubo_bubo/photo/pech34 (iNaturalist)/inat_550870208.webp": {
+      "auteur": "mpech",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/305519934"
+    },
+    "medias_web/Bubo_bubo/photo/theodgs (iNaturalist)/inat_661591746.webp": {
+      "auteur": "Théo",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/362482468"
     },
     "medias_web/Corvus_corax/photo/matteo cicciu/Grand corbeau 10 10 25.webp": {
       "auteur": "matteo cicciu"
@@ -10139,16 +10535,35 @@ const DONNEES = {
     "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0236.webp": {
       "auteur": "matteo cicciu"
     },
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0159.webp": {
-      "auteur": "matteo cicciu"
+    "medias_web/Ardea_cinerea/photo/alexislours (iNaturalist)/inat_181829126.webp": {
+      "auteur": "Alexis Lours",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/108042236"
+    },
+    "medias_web/Ardea_cinerea/photo/alexislours (iNaturalist)/inat_183434921.webp": {
+      "auteur": "Alexis Lours",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/108900497"
+    },
+    "medias_web/Ardea_cinerea/photo/annaollivier (iNaturalist)/inat_589004237.webp": {
+      "auteur": "AnnaOLL",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/325327116"
+    },
+    "medias_web/Ardea_cinerea/photo/donalddavesne (iNaturalist)/inat_255418188.webp": {
+      "auteur": "Donald Davesne",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/148333719"
+    },
+    "medias_web/Ardea_cinerea/photo/joanneschmbn (iNaturalist)/inat_576373005.webp": {
+      "auteur": "joanneschmbn",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/318883478"
     },
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0161.webp": {
       "auteur": "matteo cicciu"
     },
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0361.webp": {
-      "auteur": "matteo cicciu"
-    },
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3175.webp": {
       "auteur": "matteo cicciu"
     },
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3694.webp": {
@@ -10157,11 +10572,13 @@ const DONNEES = {
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9748.webp": {
       "auteur": "matteo cicciu"
     },
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9773.webp": {
-      "auteur": "matteo cicciu"
-    },
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9840.webp": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Ardea_cinerea/photo/nina_si (iNaturalist)/inat_754274904.webp": {
+      "auteur": "Nina Sivel-Ibos",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/410154610"
     },
     "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3443.webp": {
       "auteur": "matteo cicciu"
@@ -10169,11 +10586,58 @@ const DONNEES = {
     "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3458.webp": {
       "auteur": "matteo cicciu"
     },
+    "medias_web/Ardea_purpurea/photo/anatole_perdrizet (iNaturalist)/inat_571780593.webp": {
+      "auteur": "anatole_perdrizet",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/316468152"
+    },
+    "medias_web/Ardea_purpurea/photo/antoine2684 (iNaturalist)/inat_608195583.webp": {
+      "auteur": "Antoine Thivolle",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/334875603"
+    },
+    "medias_web/Ardea_purpurea/photo/cgoudour (iNaturalist)/inat_490715865.webp": {
+      "auteur": "cgoudour",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/272398262"
+    },
+    "medias_web/Ardea_purpurea/photo/donalddavesne (iNaturalist)/inat_669485704.webp": {
+      "auteur": "Donald Davesne",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/366639870"
+    },
+    "medias_web/Ardea_purpurea/photo/eric_v (iNaturalist)/inat_23627657.webp": {
+      "auteur": "Eric Verna",
+      "licence": "CC BY-SA",
+      "lien": "https://www.inaturalist.org/observations/15806845"
+    },
+    "medias_web/Ardea_purpurea/photo/gatrixs (iNaturalist)/inat_661746486.webp": {
+      "auteur": "gatrixs",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/362563245"
+    },
+    "medias_web/Ardea_purpurea/photo/gatrixs (iNaturalist)/inat_703511084.webp": {
+      "auteur": "gatrixs",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/384330476"
+    },
     "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6206.webp": {
       "auteur": "matteo cicciu"
     },
-    "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6213.webp": {
-      "auteur": "matteo cicciu"
+    "medias_web/Ardea_purpurea/photo/olivier_morel (iNaturalist)/inat_243244398.webp": {
+      "auteur": "Olivier Morel",
+      "licence": "CC BY",
+      "lien": "https://www.inaturalist.org/observations/141927511"
+    },
+    "medias_web/Ardea_purpurea/photo/photo-nature (iNaturalist)/inat_652170257.webp": {
+      "auteur": "Clement Rivier Photos",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/357561058"
+    },
+    "medias_web/Ardea_purpurea/photo/sandralamberts (iNaturalist)/inat_754857985.webp": {
+      "auteur": "A Lamberts",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/410439105"
     },
     "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8733.webp": {
       "auteur": "matteo cicciu"
@@ -11354,11 +11818,51 @@ const DONNEES = {
       "licence": "CC BY-NC",
       "lien": "https://www.inaturalist.org/observations/254250728"
     },
+    "medias_web/Chloris_chloris/photo/ahmedm (iNaturalist)/inat_180554535.webp": {
+      "auteur": "ahmedm",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/107362587"
+    },
+    "medias_web/Chloris_chloris/photo/berzou (iNaturalist)/inat_348708042.webp": {
+      "auteur": "Bernard Noguès",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/197917079"
+    },
+    "medias_web/Chloris_chloris/photo/gypbarb (iNaturalist)/inat_652000747.webp": {
+      "auteur": "gypbarb",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/357470315"
+    },
+    "medias_web/Chloris_chloris/photo/kriss_e (iNaturalist)/inat_110396591.webp": {
+      "auteur": "kriss_e",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/68214920"
+    },
+    "medias_web/Chloris_chloris/photo/louis_duchesne (iNaturalist)/inat_193123870.webp": {
+      "auteur": "louis_duchesne",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/114361781"
+    },
+    "medias_web/Chloris_chloris/photo/martinedesmolles (iNaturalist)/inat_185707566.webp": {
+      "auteur": "martinedesmolles",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/110117669"
+    },
     "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN4230.webp": {
       "auteur": "matteo cicciu"
     },
     "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN8738.webp": {
       "auteur": "matteo cicciu"
+    },
+    "medias_web/Chloris_chloris/photo/matthieu_gauvain (iNaturalist)/inat_80508388.webp": {
+      "auteur": "Matthieu Gauvain",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/50695514"
+    },
+    "medias_web/Chloris_chloris/photo/quercus53 (iNaturalist)/inat_542265515.webp": {
+      "auteur": "Rémy Vannier",
+      "licence": "CC BY-NC",
+      "lien": "https://www.inaturalist.org/observations/300941898"
     }
   },
   "infos_photos": {
@@ -11436,11 +11940,55 @@ const DONNEES = {
     "medias_web/Gallinago_gallinago/photo/matteo cicciu/DSCN4430.webp": {
       "date": "2023-09-23"
     },
-    "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4504.webp": {
-      "date": "2023-09-23"
+    "medias_web/Motacilla_cinerea/photo/cedrix_612 (iNaturalist)/inat_347344814.webp": {
+      "date": "2016-08-09",
+      "lat": 44.775,
+      "lon": 4.442
     },
-    "medias_web/Motacilla_cinerea/photo/matteo cicciu/DSCN4509.webp": {
-      "date": "2023-09-23"
+    "medias_web/Motacilla_cinerea/photo/donalddavesne (iNaturalist)/inat_635499755.webp": {
+      "date": "2026-04-05",
+      "lat": 48.378,
+      "lon": -1.221
+    },
+    "medias_web/Motacilla_cinerea/photo/eliot13 (iNaturalist)/inat_683997548.webp": {
+      "date": "2026-06-21",
+      "lat": 43.874,
+      "lon": 7.124
+    },
+    "medias_web/Motacilla_cinerea/photo/fabien52851 (iNaturalist)/inat_602100344.webp": {
+      "date": "2025-12-13",
+      "lat": 43.514,
+      "lon": 7.081
+    },
+    "medias_web/Motacilla_cinerea/photo/lubingodin (iNaturalist)/inat_288616027.webp": {
+      "date": "2023-06-07",
+      "lat": 46.036,
+      "lon": 6.618
+    },
+    "medias_web/Motacilla_cinerea/photo/martinedesmolles (iNaturalist)/inat_102538408.webp": {
+      "date": "2020-10-28",
+      "lat": 45.495,
+      "lon": 4.755
+    },
+    "medias_web/Motacilla_cinerea/photo/pdubois (iNaturalist)/inat_107601600.webp": {
+      "date": "2020-12-06",
+      "lat": 45.315,
+      "lon": 4.74
+    },
+    "medias_web/Motacilla_cinerea/photo/pierrecorbrion (iNaturalist)/inat_263008555.webp": {
+      "date": "2023-03-16",
+      "lat": 48.919,
+      "lon": 2.879
+    },
+    "medias_web/Motacilla_cinerea/photo/quentin_benet_cibois (iNaturalist)/inat_478010304.webp": {
+      "date": "2025-03-13",
+      "lat": 48.198,
+      "lon": -0.405
+    },
+    "medias_web/Motacilla_cinerea/photo/seriousdom (iNaturalist)/inat_552660279.webp": {
+      "date": "2025-02-23",
+      "lat": 44.775,
+      "lon": 1.142
     },
     "medias_web/Motacilla_alba/photo/matteo cicciu/Bergeronnette grise 2.webp": {
       "date": "2024-07-24",
@@ -11489,6 +12037,26 @@ const DONNEES = {
       "lat": 47.297,
       "lon": 5.446
     },
+    "medias_web/Motacilla_flava/photo/acebo (iNaturalist)/inat_275794993.webp": {
+      "date": "2023-05-02",
+      "lat": 50.18,
+      "lon": 1.548
+    },
+    "medias_web/Motacilla_flava/photo/david_laloi (iNaturalist)/inat_361519475.webp": {
+      "date": "2007-04-29",
+      "lat": 48.378,
+      "lon": 2.848
+    },
+    "medias_web/Motacilla_flava/photo/florent_p (iNaturalist)/inat_486297983.webp": {
+      "date": "2025-04-12",
+      "lat": 49.82,
+      "lon": 0.419
+    },
+    "medias_web/Motacilla_flava/photo/malwenld (iNaturalist)/inat_422173273.webp": {
+      "date": "2024-08-21",
+      "lat": 47.658,
+      "lon": -3.344
+    },
     "medias_web/Motacilla_flava/photo/matteo cicciu/DSCN5645.webp": {
       "date": "2024-08-03",
       "lat": 47.297,
@@ -11498,6 +12066,36 @@ const DONNEES = {
       "date": "2024-08-03",
       "lat": 47.297,
       "lon": 5.446
+    },
+    "medias_web/Motacilla_flava/photo/matthieu_gauvain (iNaturalist)/inat_125975091.webp": {
+      "date": "2021-05-03",
+      "lat": 48.739,
+      "lon": 4.781
+    },
+    "medias_web/Motacilla_flava/photo/maxencekosica (iNaturalist)/inat_726567584.webp": {
+      "date": "2026-08-30",
+      "lat": 43.514,
+      "lon": 3.851
+    },
+    "medias_web/Motacilla_flava/photo/murielle3 (iNaturalist)/inat_48849665.webp": {
+      "date": "2019-08-21",
+      "lat": 44.775,
+      "lon": -0.635
+    },
+    "medias_web/Motacilla_flava/photo/odlc (iNaturalist)/inat_508894592.webp": {
+      "date": "2025-05-18",
+      "lat": 43.153,
+      "lon": 1.605
+    },
+    "medias_web/Motacilla_flava/photo/shamgar-brook (iNaturalist)/inat_119593421.webp": {
+      "date": "2021-04-07",
+      "lat": 43.333,
+      "lon": 5.326
+    },
+    "medias_web/Motacilla_flava/photo/xavh (iNaturalist)/inat_643039186.webp": {
+      "date": "2026-04-23",
+      "lat": 49.099,
+      "lon": -0.138
     },
     "medias_web/Nycticorax_nycticorax/photo/matteo cicciu/DSCN2495.webp": {
       "date": "2023-07-22"
@@ -11580,24 +12178,33 @@ const DONNEES = {
     "medias_web/Anas_platyrhynchos/photo/matteo cicciu/DSCN8801.webp": {
       "date": "2024-03-31"
     },
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0041.webp": {
-      "date": "2025-06-16",
-      "lat": 47.297,
-      "lon": 5.446
+    "medias_web/Carduelis_carduelis/photo/bvcruz (iNaturalist)/inat_470039420.webp": {
+      "date": "2025-02-14",
+      "lat": 50.36,
+      "lon": 3.53
+    },
+    "medias_web/Carduelis_carduelis/photo/joanneschmbn (iNaturalist)/inat_632570204.webp": {
+      "date": "2026-04-03",
+      "lat": 45.856,
+      "lon": 4.786
+    },
+    "medias_web/Carduelis_carduelis/photo/johndreynolds (iNaturalist)/inat_169804758.webp": {
+      "date": "2016-11-23",
+      "lat": 43.514,
+      "lon": 3.851
+    },
+    "medias_web/Carduelis_carduelis/photo/luisgalzo (iNaturalist)/inat_177029603.webp": {
+      "date": "2022-01-24",
+      "lat": 43.694,
+      "lon": 3.613
     },
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN0050.webp": {
       "date": "2025-06-16",
       "lat": 47.297,
       "lon": 5.446
     },
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2423.webp": {
-      "date": "2023-07-22"
-    },
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN2471.webp": {
       "date": "2023-07-22"
-    },
-    "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4084.webp": {
-      "date": "2023-08-16"
     },
     "medias_web/Carduelis_carduelis/photo/matteo cicciu/DSCN4232.webp": {
       "date": "2023-08-16"
@@ -11606,6 +12213,16 @@ const DONNEES = {
       "date": "2025-06-23",
       "lat": 47.297,
       "lon": 5.446
+    },
+    "medias_web/Carduelis_carduelis/photo/michibird (iNaturalist)/inat_217852900.webp": {
+      "date": "2022-07-17",
+      "lat": 42.613,
+      "lon": 8.691
+    },
+    "medias_web/Carduelis_carduelis/photo/sylvainm_53 (iNaturalist)/inat_339051672.webp": {
+      "date": "2019-01-22",
+      "lat": 48.378,
+      "lon": -0.136
     },
     "medias_web/Tringa_ochropus/photo/matteo cicciu/DSCN2625.webp": {
       "date": "2023-07-24"
@@ -11767,6 +12384,56 @@ const DONNEES = {
       "lat": 47.117,
       "lon": 5.428
     },
+    "medias_web/Tyto_alba/photo/amand_in (iNaturalist)/inat_506354864.webp": {
+      "date": "2025-05-12",
+      "lat": 44.595,
+      "lon": -0.127
+    },
+    "medias_web/Tyto_alba/photo/didierlc (iNaturalist)/inat_456832318.webp": {
+      "date": "2024-12-13",
+      "lat": 47.477,
+      "lon": -0.4
+    },
+    "medias_web/Tyto_alba/photo/eliot_rbls (iNaturalist)/inat_469690857.webp": {
+      "date": "2025-02-11",
+      "lat": 43.514,
+      "lon": 4.596
+    },
+    "medias_web/Tyto_alba/photo/estebanprat (iNaturalist)/inat_542360608.webp": {
+      "date": "2025-05-20",
+      "lat": 43.514,
+      "lon": 0.124
+    },
+    "medias_web/Tyto_alba/photo/jeanlouiscarlo (iNaturalist)/inat_456287219.webp": {
+      "date": "2008-09-30",
+      "lat": 46.216,
+      "lon": 6.901
+    },
+    "medias_web/Tyto_alba/photo/martin_galli (iNaturalist)/inat_710195243.webp": {
+      "date": "2026-08-02",
+      "lat": 42.973,
+      "lon": 1.108
+    },
+    "medias_web/Tyto_alba/photo/paullouisv (iNaturalist)/inat_760696462.webp": {
+      "date": "2014-03-02",
+      "lat": 45.856,
+      "lon": 5.045
+    },
+    "medias_web/Tyto_alba/photo/quentd (iNaturalist)/inat_551729008.webp": {
+      "date": "2025-08-12",
+      "lat": 42.613,
+      "lon": 9.426
+    },
+    "medias_web/Tyto_alba/photo/quercus53 (iNaturalist)/inat_542938569.webp": {
+      "date": "2012-06-17",
+      "lat": 48.378,
+      "lon": -0.136
+    },
+    "medias_web/Tyto_alba/photo/tariamok (iNaturalist)/inat_230043249.webp": {
+      "date": "2022-08-17",
+      "lat": 45.856,
+      "lon": 0.905
+    },
     "medias_web/Sturnus_vulgaris/photo/anatole_perdrizet (iNaturalist)/inat_254689730.webp": {
       "date": "2021-02-19",
       "lat": 48.739,
@@ -11891,6 +12558,71 @@ const DONNEES = {
       "lat": 47.297,
       "lon": 5.446
     },
+    "medias_web/Phoenicopterus_roseus/photo/andreacala (iNaturalist)/inat_239626971.webp": {
+      "date": "2022-10-23",
+      "lat": 43.514,
+      "lon": 4.348
+    },
+    "medias_web/Phoenicopterus_roseus/photo/bernardjulien06000 (iNaturalist)/inat_196358310.webp": {
+      "date": "2022-05-09",
+      "lat": 43.694,
+      "lon": 7.102
+    },
+    "medias_web/Phoenicopterus_roseus/photo/berzou (iNaturalist)/inat_238422163.webp": {
+      "date": "2022-10-18",
+      "lat": 43.694,
+      "lon": 4.361
+    },
+    "medias_web/Phoenicopterus_roseus/photo/davidediana (iNaturalist)/inat_286264973.webp": {
+      "date": "2023-06-03",
+      "lat": 43.514,
+      "lon": 4.348
+    },
+    "medias_web/Phoenicopterus_roseus/photo/dawicho (iNaturalist)/inat_426065457.webp": {
+      "date": "2024-09-01",
+      "lat": 43.514,
+      "lon": 4.348
+    },
+    "medias_web/Phoenicopterus_roseus/photo/dawicho (iNaturalist)/inat_467884612.webp": {
+      "date": "2025-02-01",
+      "lat": 43.514,
+      "lon": 4.348
+    },
+    "medias_web/Phoenicopterus_roseus/photo/oscar_wainwright (iNaturalist)/inat_603467885.webp": {
+      "date": "2025-09-14",
+      "lat": 43.514,
+      "lon": 4.348
+    },
+    "medias_web/Phoenicopterus_roseus/photo/pech34 (iNaturalist)/inat_548965209.webp": {
+      "date": "2015-09-06",
+      "lat": 43.514,
+      "lon": 4.845
+    },
+    "medias_web/Phoenicopterus_roseus/photo/quentd (iNaturalist)/inat_600628501.webp": {
+      "date": "2025-12-17",
+      "lat": 42.613,
+      "lon": 9.426
+    },
+    "medias_web/Phoenicopterus_roseus/photo/sergemonneret (iNaturalist)/inat_409794159.webp": {
+      "date": "2024-05-22",
+      "lat": 43.514,
+      "lon": 5.342
+    },
+    "medias_web/Phoenicopterus_roseus/photo/sylvain_naturaliste (iNaturalist)/inat_344125422.webp": {
+      "date": "2023-12-30",
+      "lat": 43.153,
+      "lon": 3.087
+    },
+    "medias_web/Phoenicopterus_roseus/photo/tim_david (iNaturalist)/inat_768649559.webp": {
+      "date": "2021-10-23",
+      "lat": 43.514,
+      "lon": -1.366
+    },
+    "medias_web/Phoenicopterus_roseus/photo/waonselniewit (iNaturalist)/inat_319691271.webp": {
+      "date": "2023-09-08",
+      "lat": 43.514,
+      "lon": 4.348
+    },
     "medias_web/Fulica_atra/photo/matteo cicciu/DSCN0089.webp": {
       "date": "2024-04-14"
     },
@@ -11923,10 +12655,55 @@ const DONNEES = {
     "medias_web/Gallinula_chloropus/photo/matteo cicciu/DSCN3401.webp": {
       "date": "2023-08-09"
     },
+    "medias_web/Garrulus_glandarius/photo/alexislours (iNaturalist)/inat_117209356.webp": {
+      "date": "2021-03-24",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Garrulus_glandarius/photo/baldwin22 (iNaturalist)/inat_325221578.webp": {
+      "date": "2011-02-15",
+      "lat": 48.378,
+      "lon": -2.035
+    },
+    "medias_web/Garrulus_glandarius/photo/kriss_e (iNaturalist)/inat_110393292.webp": {
+      "date": "2019-11-03",
+      "lat": 48.559,
+      "lon": 7.759
+    },
+    "medias_web/Garrulus_glandarius/photo/mattblissett (iNaturalist)/inat_59618050.webp": {
+      "date": "2019-04-08",
+      "lat": 48.378,
+      "lon": 2.848
+    },
     "medias_web/Garrulus_glandarius/photo/matteo cicciu/DSCN0871.webp": {
       "date": "2025-09-15",
       "lat": 43.153,
       "lon": 5.557
+    },
+    "medias_web/Garrulus_glandarius/photo/matthieu_gauvain (iNaturalist)/inat_561756806.webp": {
+      "date": "2025-04-04",
+      "lat": 44.775,
+      "lon": 3.934
+    },
+    "medias_web/Garrulus_glandarius/photo/matthieuthomas (iNaturalist)/inat_598586775.webp": {
+      "date": "2025-12-08",
+      "lat": 48.919,
+      "lon": 2.605
+    },
+    "medias_web/Garrulus_glandarius/photo/pas28 (iNaturalist)/inat_49249585.webp": {
+      "date": "2019-08-13",
+      "lat": 48.559,
+      "lon": 1.77
+    },
+    "medias_web/Garrulus_glandarius/photo/qginsecthunter (iNaturalist)/inat_710379903.webp": {
+      "date": "2026-07-17",
+      "lat": 46.577,
+      "lon": 6.16
+    },
+    "medias_web/Garrulus_glandarius/photo/thomas99508 (iNaturalist)/inat_760291600.webp": {
+      "date": "2026-11-01",
+      "lat": 44.955,
+      "lon": 3.947
     },
     "medias_web/Ficedula_hypoleuca/photo/matteo cicciu/DSCN0684.webp": {
       "date": "2025-09-01",
@@ -11985,6 +12762,46 @@ const DONNEES = {
       "date": "2024-08-13",
       "lat": 48.198,
       "lon": -4.19
+    },
+    "medias_web/Bubo_bubo/photo/georges95091 (iNaturalist)/inat_612163897.webp": {
+      "date": "1983-07-02",
+      "lat": 43.874,
+      "lon": 5.374
+    },
+    "medias_web/Bubo_bubo/photo/liambigeard (iNaturalist)/inat_466966477.webp": {
+      "date": "2025-01-24",
+      "lat": 43.514,
+      "lon": 3.603
+    },
+    "medias_web/Bubo_bubo/photo/matthieu_gauvain (iNaturalist)/inat_577266027.webp": {
+      "date": "2025-05-08",
+      "lat": 44.234,
+      "lon": 5.407
+    },
+    "medias_web/Bubo_bubo/photo/pdubois (iNaturalist)/inat_308388593.webp": {
+      "date": "2023-07-03",
+      "lat": 45.315,
+      "lon": 4.74
+    },
+    "medias_web/Bubo_bubo/photo/pdubois (iNaturalist)/inat_341503017.webp": {
+      "date": "2009-05-31",
+      "lat": 45.315,
+      "lon": 4.74
+    },
+    "medias_web/Bubo_bubo/photo/pech34 (iNaturalist)/inat_550866847.webp": {
+      "date": "2023-02-17",
+      "lat": 43.694,
+      "lon": 3.863
+    },
+    "medias_web/Bubo_bubo/photo/pech34 (iNaturalist)/inat_550870208.webp": {
+      "date": "2023-02-25",
+      "lat": 43.694,
+      "lon": 3.863
+    },
+    "medias_web/Bubo_bubo/photo/theodgs (iNaturalist)/inat_661591746.webp": {
+      "date": "2026-05-17",
+      "lat": 42.973,
+      "lon": 2.832
     },
     "medias_web/Corvus_corax/photo/matteo cicciu/Grand corbeau 10 10 25.webp": {
       "date": "2025-10-10",
@@ -12195,17 +13012,36 @@ const DONNEES = {
     "medias_web/Mergus_merganser/photo/matteo cicciu/DSCN0236.webp": {
       "date": "2024-04-24"
     },
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0159.webp": {
-      "date": "2024-04-14"
+    "medias_web/Ardea_cinerea/photo/alexislours (iNaturalist)/inat_181829126.webp": {
+      "date": "2022-03-06",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Ardea_cinerea/photo/alexislours (iNaturalist)/inat_183434921.webp": {
+      "date": "2022-03-18",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Ardea_cinerea/photo/annaollivier (iNaturalist)/inat_589004237.webp": {
+      "date": "2025-06-01",
+      "lat": 49.82,
+      "lon": 2.374
+    },
+    "medias_web/Ardea_cinerea/photo/donalddavesne (iNaturalist)/inat_255418188.webp": {
+      "date": "2023-02-05",
+      "lat": 48.919,
+      "lon": 2.331
+    },
+    "medias_web/Ardea_cinerea/photo/joanneschmbn (iNaturalist)/inat_576373005.webp": {
+      "date": "2025-10-05",
+      "lat": 45.856,
+      "lon": 4.786
     },
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0161.webp": {
       "date": "2024-04-14"
     },
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN0361.webp": {
       "date": "2024-04-14"
-    },
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3175.webp": {
-      "date": "2023-08-06"
     },
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN3694.webp": {
       "date": "2024-06-23",
@@ -12215,11 +13051,13 @@ const DONNEES = {
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9748.webp": {
       "date": "2024-04-14"
     },
-    "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9773.webp": {
-      "date": "2024-04-14"
-    },
     "medias_web/Ardea_cinerea/photo/matteo cicciu/DSCN9840.webp": {
       "date": "2024-04-14"
+    },
+    "medias_web/Ardea_cinerea/photo/nina_si (iNaturalist)/inat_754274904.webp": {
+      "date": "2026-10-22",
+      "lat": 48.378,
+      "lon": 2.577
     },
     "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3443.webp": {
       "date": "2023-08-09"
@@ -12227,15 +13065,60 @@ const DONNEES = {
     "medias_web/Ardea_ibis/photo/matteo cicciu/DSCN3458.webp": {
       "date": "2023-08-09"
     },
+    "medias_web/Ardea_purpurea/photo/anatole_perdrizet (iNaturalist)/inat_571780593.webp": {
+      "date": "2025-06-09",
+      "lat": 48.559,
+      "lon": 4.764
+    },
+    "medias_web/Ardea_purpurea/photo/antoine2684 (iNaturalist)/inat_608195583.webp": {
+      "date": "2022-04-02",
+      "lat": 43.694,
+      "lon": 7.102
+    },
+    "medias_web/Ardea_purpurea/photo/cgoudour (iNaturalist)/inat_490715865.webp": {
+      "date": "2025-04-23",
+      "lat": 43.694,
+      "lon": 4.361
+    },
+    "medias_web/Ardea_purpurea/photo/donalddavesne (iNaturalist)/inat_669485704.webp": {
+      "date": "2026-05-23",
+      "lat": 43.694,
+      "lon": 4.361
+    },
+    "medias_web/Ardea_purpurea/photo/eric_v (iNaturalist)/inat_23627657.webp": {
+      "date": "2018-08-09",
+      "lat": 46.216,
+      "lon": -1.172
+    },
+    "medias_web/Ardea_purpurea/photo/gatrixs (iNaturalist)/inat_661746486.webp": {
+      "date": "2026-05-17",
+      "lat": 48.559,
+      "lon": 4.764
+    },
+    "medias_web/Ardea_purpurea/photo/gatrixs (iNaturalist)/inat_703511084.webp": {
+      "date": "2026-07-19",
+      "lat": 46.757,
+      "lon": 1.183
+    },
     "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6206.webp": {
       "date": "2024-08-06",
       "lat": 47.297,
       "lon": 5.446
     },
-    "medias_web/Ardea_purpurea/photo/matteo cicciu/DSCN6213.webp": {
-      "date": "2024-08-06",
-      "lat": 47.297,
-      "lon": 5.446
+    "medias_web/Ardea_purpurea/photo/olivier_morel (iNaturalist)/inat_243244398.webp": {
+      "date": "2022-04-09",
+      "lat": 43.694,
+      "lon": 7.102
+    },
+    "medias_web/Ardea_purpurea/photo/photo-nature (iNaturalist)/inat_652170257.webp": {
+      "date": "2026-05-02",
+      "lat": 46.396,
+      "lon": -0.914
+    },
+    "medias_web/Ardea_purpurea/photo/sandralamberts (iNaturalist)/inat_754857985.webp": {
+      "date": "2013-07-21",
+      "lat": 46.757,
+      "lon": 1.183
     },
     "medias_web/Hirundo_rustica/photo/matteo cicciu/DSCN8733.webp": {
       "date": "2025-06-19",
@@ -13496,6 +14379,36 @@ const DONNEES = {
       "lat": 44.234,
       "lon": 3.143
     },
+    "medias_web/Chloris_chloris/photo/ahmedm (iNaturalist)/inat_180554535.webp": {
+      "date": "2016-07-01",
+      "lat": 45.495,
+      "lon": 4.498
+    },
+    "medias_web/Chloris_chloris/photo/berzou (iNaturalist)/inat_348708042.webp": {
+      "date": "2024-01-29",
+      "lat": 43.153,
+      "lon": 6.051
+    },
+    "medias_web/Chloris_chloris/photo/gypbarb (iNaturalist)/inat_652000747.webp": {
+      "date": "2026-05-02",
+      "lat": 46.036,
+      "lon": 3.244
+    },
+    "medias_web/Chloris_chloris/photo/kriss_e (iNaturalist)/inat_110396591.webp": {
+      "date": "2020-03-31",
+      "lat": 48.559,
+      "lon": 7.759
+    },
+    "medias_web/Chloris_chloris/photo/louis_duchesne (iNaturalist)/inat_193123870.webp": {
+      "date": "2022-04-10",
+      "lat": 48.739,
+      "lon": 1.776
+    },
+    "medias_web/Chloris_chloris/photo/martinedesmolles (iNaturalist)/inat_185707566.webp": {
+      "date": "2022-04-01",
+      "lat": 45.495,
+      "lon": 5.012
+    },
     "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN4230.webp": {
       "date": "2024-07-05",
       "lat": 47.297,
@@ -13503,8 +14416,18 @@ const DONNEES = {
     },
     "medias_web/Chloris_chloris/photo/matteo cicciu/DSCN8738.webp": {
       "date": "2024-03-30"
+    },
+    "medias_web/Chloris_chloris/photo/matthieu_gauvain (iNaturalist)/inat_80508388.webp": {
+      "date": "2020-06-21",
+      "lat": 49.459,
+      "lon": 3.742
+    },
+    "medias_web/Chloris_chloris/photo/quercus53 (iNaturalist)/inat_542265515.webp": {
+      "date": "2013-04-01",
+      "lat": 48.378,
+      "lon": -0.136
     }
   },
   "taille_base": 175192
 };
-DONNEES.taille_base += 441342;
+DONNEES.taille_base += 488328;
