@@ -514,6 +514,9 @@ const LISTES_PROPOSEES = [
   { id: 'p-pics', icone: 'pic', nom: 'Pics', desc: 'Les 8 pics de France et le Torcol fourmilier',
     ids: ['Picus_viridis', 'Picus_canus', 'Dryocopus_martius', 'Dendrocopos_major', 'Dendrocoptes_medius',
           'Dryobates_minor', 'Dendrocopos_leucotos', 'Picoides_tridactylus', 'Jynx_torquilla'] },
+  { id: 'p-hiboux', icone: 'hibou', nom: 'Hiboux et chouettes', desc: 'Les 9 rapaces nocturnes de France',
+    ids: ['Tyto_alba', 'Strix_aluco', 'Athene_noctua', 'Aegolius_funereus', 'Glaucidium_passerinum',
+          'Bubo_bubo', 'Asio_otus', 'Asio_flammeus', 'Otus_scops'] },
 ];
 const listesProposees = () => [{ ...listeToutes(), icone: 'moineau' },
   ...LISTES_PROPOSEES.map(p => ({ id: p.id, icone: p.icone, nom: p.nom, desc: p.desc, type: 'main', ids: p.ids, fixe: true }))];
