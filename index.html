@@ -331,9 +331,10 @@
     border-radius: 0; padding: 9px 4px; text-align: left; color: var(--texte); }
   .liste-galerie button:hover { background: var(--vert-clair); }
   .liste-galerie .latin { color: var(--gris); font-style: italic; flex: 1; }
-  .nav-galerie { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-  .galerie-photo .cadre-photo { display: block; text-align: center; }
-  .galerie-photo .titre-espece { margin: 0 0 8px; }
+  .grille-galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .grille-galerie .cadre-photo { display: flex; align-items: center; justify-content: center; max-width: none; background: #1c221b; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; }
+  .grille-galerie .cadre-photo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; border-radius: 0; }
+  .grille-galerie .infos-photo { transform: scale(.85); transform-origin: top left; }
   /* --- quiz photo : mise en page ordinateur --- */
   .zone-infos, .consigne-cote, .nsp-bas { display: none; }
   .infos-grand { display: flex; align-items: center; gap: 16px; }
@@ -578,7 +579,7 @@ window.addEventListener('popstate', ev => {
     else if (etat.ecran === 'apropos') ecranAPropos();
     else if (etat.ecran === 'avis') ecranAvis();
     else if (etat.ecran === 'photos') ecranPhotosEspeces();
-    else if (etat.ecran === 'galerie' && parId[etat.id]) ecranGalerie(parId[etat.id], etat.n || 0);
+    else if (etat.ecran === 'galerie' && parId[etat.id]) ecranGalerie(parId[etat.id]);
     else ecranAccueil();
   } finally { depuisHistorique = false; }
 });
@@ -1188,7 +1189,7 @@ function ecranPhotosEspeces() {
   const compte = el('div', { class: 'petit', style: 'margin-bottom:6px' });
   const liste = el('div', { class: 'liste-galerie' });
   const lignes = avecPhotos.map(e => {
-    const b = el('button', { onclick: () => ecranGalerie(e, 0) },
+    const b = el('button', { onclick: () => ecranGalerie(e) },
       el('b', { text: e.fr }), el('span', { class: 'latin', text: e.latin }), el('span', { class: 'petit', text: `📷 ${e.photos.length}` }));
     b.dataset.cherche = normaliser([e.fr, ...e.autres, e.latin].join(' | '));
     return b;
@@ -1211,30 +1212,19 @@ function ecranPhotosEspeces() {
     el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Retour', onclick: revenir })));
   setTimeout(() => champ.focus(), 0);
 }
-function ecranGalerie(e, n) {
-  n = Math.max(0, Math.min(n, e.photos.length - 1));
-  noterEcran({ ecran: 'galerie', id: e.id, n });
+function ecranGalerie(e) {
+  noterEcran({ ecran: 'galerie', id: e.id });
   vider();
-  const media = e.photos[n];
-  const cadre = el('div', { class: 'cadre-photo' }, el('img', { src: media, alt: e.fr }), credit(media), infosPhoto(media));
-  rendreZoomable(cadre);
-  const aller = k => ecranGalerie(e, (k + e.photos.length) % e.photos.length);
-  const plusieurs = e.photos.length > 1;
-  app.append(el('div', { class: 'carte question jeu-photo galerie-photo' },
-      el('h2', { class: 'titre-espece' }, e.fr, ' ', el('span', { class: 'latin petit', text: e.latin })), cadre,
-      el('div', { class: 'nav-galerie' },
-        el('button', { text: '← Précédente', disabled: plusieurs ? false : '', onclick: () => aller(n - 1) }),
-        el('span', { text: `${n + 1} / ${e.photos.length}` }),
-        el('button', { class: 'principal', text: 'Suivante →', disabled: plusieurs ? false : '', onclick: () => aller(n + 1) }))),
+  // Toutes les photos côte à côte (grille), on fait défiler la page si besoin
+  const grille = el('div', { class: 'grille-galerie' }, e.photos.map(media => {
+    const cadre = el('div', { class: 'cadre-photo' }, el('img', { src: media, alt: e.fr, loading: 'lazy' }), credit(media), infosPhoto(media));
+    rendreZoomable(cadre);
+    return cadre;
+  }));
+  app.append(el('h2', { class: 'titre-espece' }, e.fr, ' ', el('span', { class: 'latin petit', text: e.latin }),
+      el('span', { class: 'petit', text: ` · ${e.photos.length} photo${e.photos.length > 1 ? 's' : ''}` })),
+    grille,
     el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Autres espèces', onclick: revenir })));
-  // flèches du clavier
-  const touche = ev => {
-    if (!app.contains(cadre)) return document.removeEventListener('keydown', touche);
-    if (visionneuseOuverte || !plusieurs) return;
-    if (ev.key === 'ArrowRight') { document.removeEventListener('keydown', touche); aller(n + 1); }
-    if (ev.key === 'ArrowLeft') { document.removeEventListener('keydown', touche); aller(n - 1); }
-  };
-  document.addEventListener('keydown', touche);
 }
 
 // --- Quiz en cours gardé en mémoire ---
