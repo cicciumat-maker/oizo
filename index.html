@@ -604,6 +604,17 @@ function ecranAccueil() {
   horsLigneAutomatique();
   const listes = chargerListes();
 
+  // --- Téléchargement hors ligne interrompu ---
+  const enPause = HORS_LIGNE_POSSIBLE && !telechargementActif ? telechargementEnPause() : null;
+  if (enPause) {
+    app.append(el('div', { class: 'carte ligne reprise' },
+      el('div', {}, el('b', { text: '⏸ Téléchargement en pause' }),
+        el('div', { class: 'petit', text: `${enPause.nom} · le téléchargement hors ligne s’est arrêté avant la fin` })),
+      el('div', { class: 'boutons' },
+        el('button', { class: 'lien', text: 'Annuler', onclick: async () => { await annulerTelechargement(enPause); ecranAccueil(); } }),
+        el('button', { class: 'principal', text: 'Reprendre', onclick: () => reprendreTelechargement(enPause) }))));
+  }
+
   // --- Révision laissée en cours la dernière fois ---
   const enCours = quizSauve();
   if (enCours) {
@@ -630,7 +641,8 @@ function ecranAccueil() {
       el('div', { class: 'boutons' },
         // Listes créées : « Supprimer » est dans la page Modifier
         proposee ? null : el('button', { class: 'lien', text: 'Modifier', onclick: () => ecranEditeur(i) }),
-        el('button', { class: 'lien', text: !hl.telechargee ? '⬇ Hors ligne' : hl.manquants.length ? '⬇ Mettre à jour' : 'Gérer',
+        // (liste déjà téléchargée et à jour : pas de bouton, le badge « ✓ Hors ligne » suffit)
+        hl.telechargee && !hl.manquants.length ? null : el('button', { class: 'lien', text: !hl.telechargee ? '⬇ Hors ligne' : '⬇ Mettre à jour',
           title: 'Télécharger cette liste pour l’utiliser sans réseau', onclick: () => fenetreHorsLigne(l) }),
         el('button', { class: 'principal', text: 'Réviser', disabled: nb === 0 ? '' : false, onclick: () => ecranConfig(l) })));
   };
@@ -1950,6 +1962,11 @@ async function telecharger(l, aTelecharger, tous, zoneBas, f) {
     texte.textContent = `${fait} / ${aTelecharger.length} fichiers · ${formaterPoids(poidsFait)} sur ${formaterPoids(total)}`;
   };
   maj();
+  // Téléchargement noté « en cours » : s'il est interrompu (réseau coupé, appli fermée, plantage),
+  // il est mis en pause et on peut le reprendre là où il s'était arrêté
+  localStorage.setItem(CLE_HL_EN_COURS, JSON.stringify({ id: l.id }));
+  telechargementActif = l.id;
+  const surReseau = () => { window.removeEventListener('online', surReseau); if (zoneBas.isConnected) reprendreTelechargement(l, f); };
   try {
     const cache = await caches.open(CACHE_MEDIAS);
     // 8 fichiers à la fois (au lieu d'un par un) : beaucoup plus rapide,
@@ -1960,6 +1977,7 @@ async function telecharger(l, aTelecharger, tous, zoneBas, f) {
       while (file.length && !erreur) {
         const fichier = file.shift();
         try {
+          if (await cache.match(fichier)) { fait++; poidsFait += taille(fichier); maj(); continue; }   // déjà là (téléchargement repris)
           const r = await fetch(fichier);
           if (!r.ok) throw new Error(fichier);
           await cache.put(fichier, r);
@@ -1967,7 +1985,7 @@ async function telecharger(l, aTelecharger, tous, zoneBas, f) {
         } catch (e) { erreur = erreur || e; }
       }
     };
-    await Promise.all(Array.from({ length: 8 }, ouvrier));
+    await Promise.all(Array.from({ length: 8 }, ouvrier)).finally(() => { telechargementActif = null; });
     if (erreur) throw erreur;
     const hl = chargerHL();
     // Si on télécharge moins qu'avant (ex. photos seules au lieu de photos + sons),
@@ -1975,6 +1993,7 @@ async function telecharger(l, aTelecharger, tous, zoneBas, f) {
     const garder = new Set([...tous, ...Object.entries(hl).filter(([id]) => id !== l.id).flatMap(([, x]) => x)]);
     for (const ancien of hl[l.id] || []) if (!garder.has(ancien)) await cache.delete(ancien);
     hl[l.id] = tous; sauverHL(hl);
+    localStorage.removeItem(CLE_HL_EN_COURS);
     zoneBas.replaceChildren(el('div', { class: 'retour ok', style: 'width:100%' },
       el('b', { text: '✓ Liste disponible hors ligne' }),
       el('div', { class: 'correction', text: `L’application pèse maintenant ${formaterPoids(poidsApplication())}.` })),
@@ -1982,10 +2001,39 @@ async function telecharger(l, aTelecharger, tous, zoneBas, f) {
     zoneBas.append(el('button', { class: 'principal', text: 'OK', onclick: () => { f.fermer(); ecranAccueil(); } }));
     zoneBas.style.flexDirection = 'column';
   } catch (err) {
-    zoneBas.replaceChildren(el('div', { class: 'retour ko', style: 'width:100%', text: 'Le téléchargement s’est interrompu (réseau coupé ?). Réessaie : ce qui a déjà été téléchargé ne sera pas refait.' }),
-      el('button', { text: 'Fermer', onclick: () => { f.fermer(); ecranAccueil(); } }));
+    telechargementActif = null;
+    zoneBas.replaceChildren(el('div', { class: 'retour ko', style: 'width:100%' },
+        el('b', { text: `⏸ Téléchargement en pause (${fait} / ${aTelecharger.length} fichiers)` }),
+        el('div', { class: 'correction', text: 'Le réseau semble coupé. Le téléchargement reprendra tout seul quand le réseau reviendra. Ce qui est déjà téléchargé est gardé.' })),
+      el('button', { text: 'Fermer', onclick: () => { window.removeEventListener('online', surReseau); f.fermer(); ecranAccueil(); } }),
+      el('button', { class: 'principal', text: 'Reprendre maintenant', onclick: () => { window.removeEventListener('online', surReseau); reprendreTelechargement(l, f); } }));
+    window.addEventListener('online', surReseau);
     zoneBas.style.flexDirection = 'column';
   }
+}
+
+// --- Téléchargement en pause ---
+const CLE_HL_EN_COURS = 'oizo_hors_ligne_en_cours';
+let telechargementActif = null;   // liste en train d'être téléchargée en ce moment
+function telechargementEnPause() {
+  let d; try { d = JSON.parse(localStorage.getItem(CLE_HL_EN_COURS)); } catch {}
+  const l = d && trouverListe(d.id);
+  if (!l) { localStorage.removeItem(CLE_HL_EN_COURS); return null; }
+  return l;
+}
+function reprendreTelechargement(l, f = null) {
+  const zoneBas = el('div', { class: 'bas' });
+  const contenu = [el('h2', { text: 'Télécharger pour le hors ligne' }), el('div', { class: 'petit' }, el('b', { text: l.nom })), zoneBas];
+  if (f) f.voile.querySelector('.fenetre').replaceChildren(...contenu); else f = ouvrirFenetre(contenu);
+  const etat = etatHorsLigne(l, typeHL(l));
+  telecharger(l, etat.manquants, etat.medias, zoneBas, f);
+}
+// Annuler : on efface les fichiers déjà pris qui ne servent à aucune autre liste
+async function annulerTelechargement(l) {
+  localStorage.removeItem(CLE_HL_EN_COURS);
+  if (!HORS_LIGNE_POSSIBLE) return;
+  const deja = fichiersTelecharges(chargerHL()), cache = await caches.open(CACHE_MEDIAS);
+  for (const fichier of mediasDeListe(l, 'tous')) if (!deja.has(fichier)) await cache.delete(fichier);
 }
 
 // Fichiers qui ne servent plus à aucune autre liste téléchargée
