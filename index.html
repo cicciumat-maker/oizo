@@ -1369,7 +1369,8 @@ function infosPhoto(fichier, grand = false) {
   const i = (DONNEES.infos_photos && DONNEES.infos_photos[fichier]) || {};
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', `-10 -10 ${CARTE_FRANCE.w + 20} ${CARTE_FRANCE.h + 20}`);
+  // marge de 40 autour de la carte : le point rouge (rayon 26 + contour) n'est jamais coupé, même sur la côte ou la frontière
+  svg.setAttribute('viewBox', `-40 -40 ${CARTE_FRANCE.w + 80} ${CARTE_FRANCE.h + 80}`);
   svg.setAttribute('class', 'mini-carte');
   const connu = i.lat != null && i.lon != null;
   for (const d of Object.values(CARTE_FRANCE.regions)) {
@@ -1377,7 +1378,9 @@ function infosPhoto(fichier, grand = false) {
   }
   if (connu) {
     const p = CARTE_FRANCE.projection;
-    const x = (i.lon * p.cos - p.minx) * p.echelle, y = (-i.lat - p.miny) * p.echelle;
+    // une photo prise en mer ou juste hors de France : le point reste au bord de la carte
+    const borne = (v, max) => Math.min(max, Math.max(0, v));
+    const x = borne((i.lon * p.cos - p.minx) * p.echelle, CARTE_FRANCE.w), y = borne((-i.lat - p.miny) * p.echelle, CARTE_FRANCE.h);
     const point = document.createElementNS(NS, 'circle');
     point.setAttribute('cx', x); point.setAttribute('cy', y); point.setAttribute('r', 26); point.setAttribute('class', 'point');
     svg.append(point);
