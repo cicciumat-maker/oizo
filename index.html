@@ -35,6 +35,7 @@
   h3 { font-size: 1rem; margin: 20px 0 8px; color: var(--gris); font-weight: 600; }
   .carte { background: var(--surface); border: 1px solid var(--bord); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
   .ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .carte.reprise { border: 2px solid var(--vert); }
   .petit { color: var(--gris); font-size: .9rem; }
   button { font: inherit; border-radius: 8px; border: 1px solid var(--bord); background: var(--surface); padding: 9px 14px; cursor: pointer; color: var(--texte); }
   /* survol seulement avec une souris (sur téléphone, le bouton touché resterait coloré) */
@@ -314,6 +315,25 @@
   html.nuit .voile { background: rgba(0, 0, 0, .6); }
   #bouton-nuit { margin-left: auto; background: none; border: 1px solid rgba(255,255,255,.35); color: white; padding: 5px 10px; font-size: 1.05rem; line-height: 1; }
   #bouton-nuit:hover { border-color: white; }
+  /* --- menu ☰ --- */
+  header { position: relative; }
+  #bouton-menu { background: none; border: 1px solid rgba(255,255,255,.35); color: white; padding: 5px 10px; font-size: 1.05rem; line-height: 1; }
+  #bouton-menu:hover { border-color: white; }
+  body.en-quiz #bouton-menu { display: none; }   /* pendant un quiz, le menu est caché */
+  .menu-principal { position: absolute; top: 100%; right: 12px; z-index: 40; background: var(--surface); color: var(--texte); border: 1px solid var(--bord);
+    border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 6px; min-width: 230px; display: grid; }
+  .menu-principal button { background: none; border: none; text-align: left; padding: 10px 12px; border-radius: 8px; color: var(--texte); font-size: .98rem; }
+  .menu-principal button:hover { background: var(--vert-clair); }
+  .page-texte p { line-height: 1.55; margin: 0 0 12px; }
+  .page-texte h3 { margin: 18px 0 6px; }
+  .liste-galerie { max-height: 60vh; overflow-y: auto; }
+  .liste-galerie button { display: flex; justify-content: space-between; gap: 10px; width: 100%; background: none; border: none; border-bottom: 1px solid var(--bord);
+    border-radius: 0; padding: 9px 4px; text-align: left; color: var(--texte); }
+  .liste-galerie button:hover { background: var(--vert-clair); }
+  .liste-galerie .latin { color: var(--gris); font-style: italic; flex: 1; }
+  .nav-galerie { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .galerie-photo .cadre-photo { display: block; text-align: center; }
+  .galerie-photo .titre-espece { margin: 0 0 8px; }
   /* --- quiz photo : mise en page ordinateur --- */
   .zone-infos, .consigne-cote, .nsp-bas { display: none; }
   .infos-grand { display: flex; align-items: center; gap: 16px; }
@@ -379,7 +399,7 @@
 </style>
 </head>
 <body>
-<header><h1 id="logo">🐦 OIZO</h1><span>Apprendre les oiseaux de France</span><button id="bouton-nuit" title="Mode nuit / mode jour"></button></header>
+<header><h1 id="logo">🐦 OIZO</h1><span>Apprendre les oiseaux de France</span><button id="bouton-nuit" title="Mode nuit / mode jour"></button><button id="bouton-menu" title="Menu" aria-expanded="false">☰</button></header>
 <main id="app"></main>
 
 <script src="donnees.js"></script>
@@ -527,14 +547,18 @@ const trouverListe = id => listesProposees().find(l => l.id === id) || chargerLi
 //  Chaque écran est noté dans l'historique du navigateur. Pendant un quiz,
 //  le retour est bloqué pour ne pas perdre la série en cours par erreur.
 // =====================================================================
-const PROFONDEUR = { accueil: 0, editeur: 1, config: 1, jeu: 1, quiz: 2 };
+const PROFONDEUR = { accueil: 0, editeur: 1, config: 1, jeu: 1, apropos: 1, avis: 1, photos: 1, galerie: 2, quiz: 2 };
 let depuisHistorique = false, enQuiz = false;
 function noterEcran(etat) {
   if (depuisHistorique) return;
   etat.profondeur = PROFONDEUR[etat.ecran];
   if (!history.state) history.replaceState({ ecran: 'accueil', profondeur: 0 }, '');
   const avant = history.state.profondeur;
+  const quittaitQuiz = enQuiz;
   enQuiz = etat.ecran === 'quiz';
+  document.body.classList.toggle('en-quiz', enQuiz);
+  fermerMenu();
+  if (quittaitQuiz && !enQuiz) oublierQuiz();   // on quitte le quiz : il est terminé
   if (etat.profondeur > avant) history.pushState(etat, '');
   else if (etat.profondeur === avant) history.replaceState(etat, '');
   else history.go(etat.profondeur - avant);   // on revient dans l'historique au lieu de l'allonger
@@ -551,6 +575,10 @@ window.addEventListener('popstate', ev => {
     if (etat.ecran === 'editeur' && (etat.index == null || listes[etat.index])) ecranEditeur(etat.index);
     else if (etat.ecran === 'config' && liste) ecranConfig(liste);
     else if (etat.ecran === 'jeu') ecranJeuDuJour();
+    else if (etat.ecran === 'apropos') ecranAPropos();
+    else if (etat.ecran === 'avis') ecranAvis();
+    else if (etat.ecran === 'photos') ecranPhotosEspeces();
+    else if (etat.ecran === 'galerie' && parId[etat.id]) ecranGalerie(parId[etat.id], etat.n || 0);
     else ecranAccueil();
   } finally { depuisHistorique = false; }
 });
@@ -572,6 +600,18 @@ function ecranAccueil() {
   vider();
   horsLigneAutomatique();
   const listes = chargerListes();
+
+  // --- Révision laissée en cours la dernière fois ---
+  const enCours = quizSauve();
+  if (enCours) {
+    const nomEx = enCours.exo === 'photo' ? 'photos' : enCours.exo === 'son' ? 'chants' : 'noms latins';
+    app.append(el('div', { class: 'carte ligne reprise' },
+      el('div', {}, el('b', { text: 'Révision en cours' }),
+        el('div', { class: 'petit', text: `${(enCours.liste && enCours.liste.nom) || 'Liste'} · ${nomEx}` + (enCours.series ? ` · série ${enCours.numeroSerie}` : '') })),
+      el('div', { class: 'boutons' },
+        el('button', { class: 'lien', text: 'Abandonner', onclick: () => { oublierQuiz(); ecranAccueil(); } }),
+        el('button', { class: 'principal', text: 'Reprendre ma révision', onclick: reprendreQuiz }))));
+  }
 
   // --- Jeu du jour ---
   app.append(carteJeuDuJour());
@@ -749,7 +789,9 @@ function ecranEditeur(index) {
   // --- Filtres : 2 menus déroulants + petite carte ---
   const groupes = [...new Set(ESPECES.map(e => e.groupe))].sort((a, b) => a.localeCompare(b, 'fr'));
   const ordres = [...new Set(ESPECES.map(e => e.ordre).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-  const zoneCarte = el('div', { class: 'zone-mini-carte' });
+  // Le filtre Habitat et la carte des régions sont masqués pour l'instant (mettre true pour les remettre)
+  const AFFICHER_HABITAT_ET_CARTE = false;
+  const zoneCarte = el('div', { class: 'zone-mini-carte', style: AFFICHER_HABITAT_ET_CARTE ? '' : 'display:none' });
   const champsMedias = [];   // champs « au moins N photos / sons »
   // Familles proposées : seulement celles des ordres choisis (toutes si aucun ordre choisi)
   const famillesDispo = () => {
@@ -761,7 +803,7 @@ function ecranEditeur(index) {
   document.body.classList.add('page-editeur');
   const colGauche = el('div', { class: 'col-gauche' }), colDroite = el('div', { class: 'col-droite' });
   app.append(el('div', { class: 'editeur-colonnes' }, colGauche, colDroite));
-  const menus = [deroulant('Ordre', ordres, 'ordres'), menuFamille, deroulant('Habitat', DONNEES.habitats, 'habitats')];
+  const menus = [deroulant('Ordre', ordres, 'ordres'), menuFamille, ...(AFFICHER_HABITAT_ET_CARTE ? [deroulant('Habitat', DONNEES.habitats, 'habitats')] : [])];
   // Bouton pour enlever d'un coup tous les filtres (menus, régions et recherche)
   const boutonEffacer = el('button', { class: 'lien effacer-filtres', text: '✕ Enlever les filtres', onclick: () => {
     menus.forEach(m => m.effacer());
@@ -812,9 +854,9 @@ function ecranEditeur(index) {
   function infoFiltres() {
     const texte = el('div', { class: 'info-texte', style: 'display:none' },
       el('div', {}, el('b', { text: 'Dans un même filtre, les choix s’additionnent. ' }),
-        'Avec 2 régions cochées, tu obtiens les espèces de l’une ou de l’autre.'),
+        'Avec 2 familles cochées, tu obtiens les espèces de l’une ou de l’autre.'),
       el('div', { style: 'margin-top:6px' }, el('b', { text: 'Entre filtres différents, les choix se combinent. ' }),
-        'Hibou + Bretagne donne les hiboux de Bretagne.'));
+        'La famille Mésange + au moins 5 photos donne les mésanges qui ont au moins 5 photos.'));
     const bouton = el('button', { class: 'lien bouton-info', title: 'Comment fonctionnent les filtres ?',
       html: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><circle class="plein" cx="12" cy="7.4" r="1.4"/><path d="M12 11v6.5"/></svg>',
       onclick: () => { texte.style.display = texte.style.display === 'none' ? '' : 'none'; } });
@@ -1084,6 +1126,155 @@ function ecranConfig(liste) {
 //  Fausse ou "je ne sais pas" = correction, et elle va dans les erreurs.
 //  À la fin du tour : retravailler les erreurs, ou arrêter.
 // =====================================================================
+// =====================================================================
+//  MENU ☰ : À propos, Donner ton avis, Photos par espèce
+// =====================================================================
+let menuOuvert = null;
+function fermerMenu() {
+  if (!menuOuvert) return;
+  menuOuvert.remove(); menuOuvert = null;
+  document.getElementById('bouton-menu').setAttribute('aria-expanded', 'false');
+}
+function basculerMenu(ev) {
+  ev.stopPropagation();
+  if (menuOuvert) return fermerMenu();
+  const choix = (texte, ecran) => el('button', { text: texte, onclick: () => { fermerMenu(); ecran(); } });
+  menuOuvert = el('div', { class: 'menu-principal' },
+    choix('📷  Photos par espèce', ecranPhotosEspeces),
+    choix('ℹ️  À propos du site', ecranAPropos),
+    choix('✉️  Donner ton avis', ecranAvis));
+  document.querySelector('header').append(menuOuvert);
+  document.getElementById('bouton-menu').setAttribute('aria-expanded', 'true');
+}
+document.addEventListener('click', ev => { if (menuOuvert && !menuOuvert.contains(ev.target)) fermerMenu(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fermerMenu(); });
+
+// À propos : premier texte, à relire et corriger
+function ecranAPropos() {
+  noterEcran({ ecran: 'apropos' });
+  vider();
+  const nbPhotos = ESPECES.reduce((n, e) => n + e.photos.length, 0);
+  app.append(el('h2', { text: 'À propos d’OIZO' }),
+    el('div', { class: 'carte page-texte' },
+      el('h3', { text: 'L’objectif' }),
+      el('p', { text: 'OIZO sert à apprendre à reconnaître les oiseaux de France, à son rythme : en photo, par leur nom latin et bientôt par leur chant. Les quiz reviennent plus souvent sur les espèces où tu te trompes, jusqu’à ce que tu les reconnaisses sur plusieurs photos différentes.' }),
+      el('h3', { text: 'Les espèces' }),
+      el('p', { text: `Le site compte aujourd’hui ${ESPECES.length} espèces d’oiseaux présentes en France. [À compléter : comment la liste des espèces a été choisie.]` }),
+      el('h3', { text: 'Les photos' }),
+      el('p', { text: `Les ${nbPhotos} photos viennent pour la plupart d’iNaturalist, un site où des naturalistes partagent leurs observations. Seules des observations faites en France et publiées sous licence libre sont utilisées. Le nom de chaque auteur est affiché sur la photo, avec un lien vers l’observation d’origine. La petite carte indique où la photo a été prise, à 20 km près.` }),
+      el('h3', { text: 'La construction du site' }),
+      el('p', { text: 'Le site a été construit avec l’aide de Claude, une intelligence artificielle : elle a écrit le code à partir des idées et des choix de l’auteur, qui a sélectionné les espèces et les photos et testé chaque étape.' }),
+      el('p', { class: 'petit', text: '[Texte provisoire, à relire et à corriger.]' })),
+    el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Retour', onclick: revenir })));
+}
+
+// Donner ton avis : l'adresse sera ajoutée plus tard
+function ecranAvis() {
+  noterEcran({ ecran: 'avis' });
+  vider();
+  app.append(el('h2', { text: 'Donner ton avis' }),
+    el('div', { class: 'carte page-texte' },
+      el('p', { text: 'Une erreur dans un nom, une photo mal identifiée, une idée pour améliorer le site ? Tes retours sont les bienvenus.' }),
+      el('p', { class: 'petit', text: 'L’adresse pour envoyer tes retours sera bientôt ajoutée ici.' })),
+    el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Retour', onclick: revenir })));
+}
+
+// Photos par espèce : recherche, puis les photos une par une
+function ecranPhotosEspeces() {
+  noterEcran({ ecran: 'photos' });
+  vider();
+  const avecPhotos = ESPECES.filter(e => e.photos.length).sort(triFr);
+  const champ = el('input', { type: 'text', class: 'recherche', placeholder: '🔍 Rechercher une espèce (nom français ou latin)…', autocomplete: 'off' });
+  const compte = el('div', { class: 'petit', style: 'margin-bottom:6px' });
+  const liste = el('div', { class: 'liste-galerie' });
+  const lignes = avecPhotos.map(e => {
+    const b = el('button', { onclick: () => ecranGalerie(e, 0) },
+      el('b', { text: e.fr }), el('span', { class: 'latin', text: e.latin }), el('span', { class: 'petit', text: `📷 ${e.photos.length}` }));
+    b.dataset.cherche = normaliser([e.fr, ...e.autres, e.latin].join(' | '));
+    return b;
+  });
+  liste.append(...lignes);
+  const filtrer = () => {
+    const mots = normaliser(champ.value).split(' ').filter(Boolean);
+    let n = 0;
+    lignes.forEach(b => { const ok = mots.every(m => (' ' + b.dataset.cherche).includes(' ' + m)); b.style.display = ok ? '' : 'none'; if (ok) n++; });
+    compte.textContent = `${n} espèce${n > 1 ? 's' : ''} avec des photos`;
+  };
+  champ.addEventListener('input', filtrer);
+  champ.addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter') return;
+    const visibles = lignes.filter(b => b.style.display !== 'none');
+    if (visibles.length === 1) visibles[0].click();
+  });
+  filtrer();
+  app.append(el('h2', { text: 'Photos par espèce' }), champ, el('div', { class: 'carte' }, compte, liste),
+    el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Retour', onclick: revenir })));
+  setTimeout(() => champ.focus(), 0);
+}
+function ecranGalerie(e, n) {
+  n = Math.max(0, Math.min(n, e.photos.length - 1));
+  noterEcran({ ecran: 'galerie', id: e.id, n });
+  vider();
+  const media = e.photos[n];
+  const cadre = el('div', { class: 'cadre-photo' }, el('img', { src: media, alt: e.fr }), credit(media), infosPhoto(media));
+  rendreZoomable(cadre);
+  const aller = k => ecranGalerie(e, (k + e.photos.length) % e.photos.length);
+  const plusieurs = e.photos.length > 1;
+  app.append(el('div', { class: 'carte question jeu-photo galerie-photo' },
+      el('h2', { class: 'titre-espece' }, e.fr, ' ', el('span', { class: 'latin petit', text: e.latin })), cadre,
+      el('div', { class: 'nav-galerie' },
+        el('button', { text: '← Précédente', disabled: plusieurs ? false : '', onclick: () => aller(n - 1) }),
+        el('span', { text: `${n + 1} / ${e.photos.length}` }),
+        el('button', { class: 'principal', text: 'Suivante →', disabled: plusieurs ? false : '', onclick: () => aller(n + 1) }))),
+    el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Autres espèces', onclick: revenir })));
+  // flèches du clavier
+  const touche = ev => {
+    if (!app.contains(cadre)) return document.removeEventListener('keydown', touche);
+    if (visionneuseOuverte || !plusieurs) return;
+    if (ev.key === 'ArrowRight') { document.removeEventListener('keydown', touche); aller(n + 1); }
+    if (ev.key === 'ArrowLeft') { document.removeEventListener('keydown', touche); aller(n - 1); }
+  };
+  document.addEventListener('keydown', touche);
+}
+
+// --- Quiz en cours gardé en mémoire ---
+// Rafraîchir la page : le quiz reprend tout seul.
+// Fermer le site et revenir plus tard : bouton « Reprendre ma révision » sur l'accueil.
+// (le repère dans sessionStorage disparaît quand on ferme l'onglet, pas quand on rafraîchit)
+const CLE_QUIZ = 'oizo_quiz_en_cours', stockageQuiz = localStorage;
+const quizSauve = () => { try { const d = JSON.parse(stockageQuiz.getItem(CLE_QUIZ)); return d && d.v === 1 ? d : null; } catch { return null; } };
+function sauverQuiz(s, extra = {}) {
+  const ids = a => (a || []).map(e => e.id);
+  try {
+    sessionStorage.setItem('oizo_quiz_onglet', '1');
+    stockageQuiz.setItem(CLE_QUIZ, JSON.stringify({ v: 1, liste: s.liste, exo: s.exo, mode: s.mode, langue: s.langue,
+      especes: ids(s.especes), aReviser: ids(s.aReviser), file: ids(s.file), erreurs: ids(s.erreurs),
+      total: s.total, justes: s.justes, tour: s.tour, series: !!s.series, bonnes: s.bonnes, ratees: s.ratees, vus: s.vus,
+      numeroSerie: s.numeroSerie, faites: s.faites, dansSerie: s.dansSerie, derniere: s.derniere, ...extra }));
+  } catch { /* stockage plein ou interdit : tant pis, le quiz continue */ }
+}
+function oublierQuiz() { try { stockageQuiz.removeItem(CLE_QUIZ); sessionStorage.removeItem('oizo_quiz_onglet'); } catch {} }
+function reprendreQuiz() {
+  const d = quizSauve();
+  if (!d) return false;
+  const esp = ids => (ids || []).map(id => parId[id]).filter(Boolean);
+  const s = { liste: d.liste, exo: d.exo, mode: d.mode, langue: d.langue, especes: esp(d.especes), aReviser: esp(d.aReviser),
+    file: esp(d.file), erreurs: esp(d.erreurs), total: d.total, justes: d.justes, tour: d.tour };
+  if (d.series) Object.assign(s, { series: true, bonnes: d.bonnes || {}, ratees: d.ratees || {}, vus: d.vus || {},
+    numeroSerie: d.numeroSerie, faites: d.faites, dansSerie: d.dansSerie || {}, derniere: d.derniere });
+  if (!s.aReviser.length) { oublierQuiz(); return false; }
+  // Repris depuis l'accueil : on ajoute l'écran de réglages dans l'historique, comme pour un quiz lancé normalement
+  if (!history.state || !history.state.profondeur) {
+    if (!history.state) history.replaceState({ ecran: 'accueil', profondeur: 0 }, '');
+    history.pushState({ ecran: 'config', id: s.liste && s.liste.id, profondeur: 1 }, '');
+  }
+  noterEcran({ ecran: 'quiz' });
+  if (d.fin === 'serie') finDeSerie(s);
+  else if (d.fin === 'tour') finDeTour(s);
+  else { if (d.courante && parId[d.courante.id]) s.reprise = d.courante; questionSuivante(s); }
+  return true;
+}
+
 function lancerQuiz(cfg) {
   noterEcran({ ecran: 'quiz' });
   // Photos et sons : fonctionnement en séries (voir plus bas)
@@ -1094,18 +1285,18 @@ function lancerQuiz(cfg) {
 
 // =====================================================================
 //  SÉRIES (quiz photo et son)
-//  - Séries de 10 questions ; chaque question tire une espèce au hasard.
+//  - Séries de 20 questions ; chaque question tire une espèce au hasard.
 //  - Une espèce peut tomber jusqu'à 3 fois par série, avec si possible
 //    une photo / un son différent à chaque fois.
-//  - Une espèce est "acquise" quand elle a été reconnue sur 2 photos (ou sons)
+//  - Une espèce est "acquise" quand elle a été reconnue sur 3 photos (ou sons)
 //    différents sans erreur entre les deux : elle ne retombe plus.
 //  - Les espèces ratées ont plus de chances d'être tirées.
 //  - Après chaque série : score, progression, série suivante ou arrêter.
 // =====================================================================
-const SERIE_LONGUEUR = 10, SERIE_MAX_REPETITIONS = 3, MEDIAS_POUR_ACQUIS = 2;
-// Une espèce est acquise quand elle a été reconnue sur 2 photos (ou sons)
+const SERIE_LONGUEUR = 20, SERIE_MAX_REPETITIONS = 3, MEDIAS_POUR_ACQUIS = 3;
+// Une espèce est acquise quand elle a été reconnue sur 3 photos (ou sons)
 // DIFFÉRENTS, sans aucune erreur entre les deux. Une erreur remet à zéro.
-// Si l'espèce n'a qu'une seule photo, 1 bonne réponse suffit.
+// Si l'espèce a moins de 3 photos, il en faut autant que de photos disponibles.
 function acquise(s, e) {
   const tous = s.exo === 'photo' ? e.photos : e.sons;
   return new Set(s.bonnes[e.id] || []).size >= Math.min(MEDIAS_POUR_ACQUIS, tous.length);
@@ -1152,6 +1343,7 @@ function choisirMedia(s, e) {
 }
 
 function finDeSerie(s, arretAnticipe = false) {
+  if (arretAnticipe) oublierQuiz(); else sauverQuiz(s, { fin: 'serie' });
   vider();
   const reste = nonAcquises(s).length, total = s.aReviser.length;
   app.append(el('div', { class: 'carte', style: 'text-align:center' },
@@ -1273,12 +1465,16 @@ function ouvrirVisionneuse(src) {
 
   const doigts = new Map();
   let depart = null, dernierTap = 0;
+  // Un simple clic (ou toucher) à côté de la photo ferme le zoom
+  let clicDehors = null;
   fond.addEventListener('pointerdown', ev => {
     if (ev.target.closest('.fermer')) return;
+    clicDehors = (doigts.size === 0 && ev.target !== img) ? { id: ev.pointerId, x: ev.clientX, y: ev.clientY } : null;
     fond.setPointerCapture(ev.pointerId);
     doigts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     depart = null;
-    if (doigts.size === 1) {
+    if (doigts.size > 1) clicDehors = null;
+    if (doigts.size === 1 && !clicDehors) {
       const maintenant = Date.now();
       if (maintenant - dernierTap < 300) { zoomer(z > 1.2 ? 1 : 2.5, ev.clientX, ev.clientY); dernierTap = 0; }
       else dernierTap = maintenant;
@@ -1301,7 +1497,12 @@ function ouvrirVisionneuse(src) {
       x += apres[i].x - avant[i].x; y += apres[i].y - avant[i].y; appliquer();
     }
   });
-  const lever = ev => { doigts.delete(ev.pointerId); };
+  const lever = ev => {
+    doigts.delete(ev.pointerId);
+    if (ev.type === 'pointerup' && clicDehors && clicDehors.id === ev.pointerId
+        && Math.hypot(ev.clientX - clicDehors.x, ev.clientY - clicDehors.y) < 10) { clicDehors = null; history.back(); return; }
+    clicDehors = null;
+  };
   fond.addEventListener('pointerup', lever);
   fond.addEventListener('pointercancel', lever);
   fond.addEventListener('wheel', ev => { ev.preventDefault(); zoomer(z * (ev.deltaY < 0 ? 1.25 : 0.8), ev.clientX, ev.clientY); }, { passive: false });
@@ -1407,7 +1608,8 @@ function questionSuivante(s) {
   if (s.toucheEntree) { document.removeEventListener('keydown', s.toucheEntree); s.toucheEntree = null; }
   if (s.series) {
     // Mode séries : on tire la prochaine espèce au moment de la poser
-    const suivante = s.faites < s.total ? tirerEspece(s) : null;
+    // (après un rafraîchissement de la page : on remet la question qui était affichée)
+    const suivante = s.reprise ? parId[s.reprise.id] : s.faites < s.total ? tirerEspece(s) : null;
     if (!suivante) return finDeSerie(s);
     s.file = [suivante];
   }
@@ -1432,7 +1634,10 @@ function questionSuivante(s) {
   const q = el('div', { class: 'carte question' });
   if (s.exo === 'fr2latin') q.append(el('div', { class: 'consigne', text: 'Quel est le nom latin de…' }), el('div', { class: 'enonce', text: e.fr }));
   if (s.exo === 'latin2fr') q.append(el('div', { class: 'consigne', text: 'Quel est le nom français de…' }), el('div', { class: 'enonce latin-q', text: e.latin }));
-  const media = s.series ? choisirMedia(s, e) : null;
+  const tousMedias = s.exo === 'photo' ? e.photos : e.sons;
+  const media = !s.series ? null : (s.reprise && tousMedias.includes(s.reprise.media)) ? s.reprise.media : choisirMedia(s, e);
+  s.reprise = null;
+  sauverQuiz(s, { courante: s.series ? { id: e.id, media } : null });
   const cadre = s.exo === 'photo' ? el('div', { class: 'cadre-photo' }, el('img', { src: media, alt: 'Photo à identifier' }), credit(media), infosPhoto(media)) : null;
   if (s.exo === 'photo') q.append(el('div', { class: 'consigne', text: 'Quelle est cette espèce ?' }), cadre);
   // Sur ordinateur, quiz photo : photo à gauche, carte + date en haut à droite, réponses en bas à droite
@@ -1466,6 +1671,7 @@ function questionSuivante(s) {
       if (juste) (s.bonnes[e.id] = s.bonnes[e.id] || []).push(media);   // on retient sur quelle photo c'était juste
       else { s.bonnes[e.id] = []; s.ratees[e.id] = (s.ratees[e.id] || 0) + 1; }   // une erreur remet à zéro
     }
+    sauverQuiz(s);
     // surligner les boutons
     zoneRep.querySelectorAll('button[data-id]').forEach(b => {
       b.disabled = true;
@@ -1575,6 +1781,7 @@ function questionSuivante(s) {
 }
 
 function finDeTour(s, arretAnticipe = false) {
+  if (arretAnticipe) oublierQuiz(); else sauverQuiz(s, { fin: 'tour' });
   vider();
   const vus = s.total - s.file.length;
   app.append(el('div', { class: 'carte', style: 'text-align:center' },
@@ -1814,6 +2021,7 @@ function audioDepuisCache(src) {
 }
 
 document.getElementById('logo').addEventListener('click', ecranAccueil);
+document.getElementById('bouton-menu').addEventListener('click', basculerMenu);
 // Bouton mode nuit / mode jour
 const boutonNuit = document.getElementById('bouton-nuit');
 function majBoutonNuit() { boutonNuit.textContent = document.documentElement.classList.contains('nuit') ? '☀️' : '🌙'; }
@@ -1823,7 +2031,7 @@ boutonNuit.addEventListener('click', () => {
   majBoutonNuit();
 });
 majBoutonNuit();
-ecranAccueil();
+if (!(sessionStorage.getItem('oizo_quiz_onglet') && reprendreQuiz())) ecranAccueil();
 </script>
 </body>
 </html>
