@@ -550,7 +550,7 @@ const trouverListe = id => listesProposees().find(l => l.id === id) || chargerLi
 //  Chaque écran est noté dans l'historique du navigateur. Pendant un quiz,
 //  le retour est bloqué pour ne pas perdre la série en cours par erreur.
 // =====================================================================
-const PROFONDEUR = { accueil: 0, editeur: 1, config: 1, jeu: 1, apropos: 1, avis: 1, photos: 1, galerie: 2, quiz: 2 };
+const PROFONDEUR = { accueil: 0, editeur: 1, config: 1, jeu: 1, apropos: 1, avis: 1, photos: 1, telechargements: 1, galerie: 2, quiz: 2 };
 let depuisHistorique = false, enQuiz = false;
 function noterEcran(etat) {
   if (depuisHistorique) return;
@@ -581,6 +581,7 @@ window.addEventListener('popstate', ev => {
     else if (etat.ecran === 'apropos') ecranAPropos();
     else if (etat.ecran === 'avis') ecranAvis();
     else if (etat.ecran === 'photos') ecranPhotosEspeces();
+    else if (etat.ecran === 'telechargements') ecranTelechargements();
     else if (etat.ecran === 'galerie' && parId[etat.id]) ecranGalerie(parId[etat.id]);
     else ecranAccueil();
   } finally { depuisHistorique = false; }
@@ -1156,6 +1157,7 @@ function basculerMenu(ev) {
   const choix = (texte, ecran) => el('button', { text: texte, onclick: () => { fermerMenu(); ecran(); } });
   menuOuvert = el('div', { class: 'menu-principal' },
     choix('📷  Photos par espèce', ecranPhotosEspeces),
+    choix('⬇️  Téléchargements hors ligne', ecranTelechargements),
     choix('ℹ️  À propos du site', ecranAPropos),
     choix('✉️  Donner ton avis', ecranAvis));
   document.querySelector('header').append(menuOuvert);
@@ -1192,6 +1194,33 @@ function ecranAvis() {
       el('p', { text: 'Une erreur dans un nom, une photo mal identifiée, une idée pour améliorer le site ? Tes retours sont les bienvenus.' }),
       el('p', { class: 'petit', text: 'L’adresse pour envoyer tes retours sera bientôt ajoutée ici.' })),
     el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Retour', onclick: revenir })));
+}
+
+// Téléchargements hors ligne : ce qui est gardé sur le téléphone, et le retirer
+function ecranTelechargements() {
+  noterEcran({ ecran: 'telechargements' });
+  vider();
+  const hl = chargerHL();
+  const listes = [...chargerListes(), ...listesProposees()].filter(l => hl[l.id]);
+  app.append(el('h2', { text: 'Téléchargements hors ligne' }),
+    el('div', { class: 'carte' },
+      el('div', { class: 'ligne' }, el('span', { text: 'Place prise par l’application' }), el('b', { text: formaterPoids(poidsApplication(hl)) })),
+      el('div', { class: 'petit', style: 'margin-top:4px', text: 'Les listes téléchargées marchent sans réseau, avec leurs photos. Retirer une liste libère de la place ; tu pourras la retélécharger quand tu veux.' })));
+  if (!HORS_LIGNE_POSSIBLE) app.append(el('div', { class: 'carte petit', text: 'Le hors ligne n’est possible que sur le site en ligne.' }));
+  else if (!listes.length) app.append(el('div', { class: 'carte vide-listes petit', text: 'Aucune liste n’est téléchargée sur ce téléphone. Utilise le bouton « ⬇ Hors ligne » d’une liste sur l’accueil.' }));
+  for (const l of listes) {
+    const fichiers = hl[l.id], propres = somme(fichiersLiberes(l, hl)), etat = etatHorsLigne(l);
+    const nbP = fichiers.filter(f => f.includes('/photo/')).length, nbS = fichiers.length - nbP;
+    app.append(el('div', { class: 'carte ligne' },
+      el('div', { class: 'tete-liste' }, iconeListe(l.icone), el('div', {}, el('b', { text: l.nom }),
+        el('div', { class: 'petit', text: [nbP ? `${nbP} photo${nbP > 1 ? 's' : ''}` : '', nbS ? `${nbS} son${nbS > 1 ? 's' : ''}` : ''].filter(Boolean).join(' et ') + ` · ${formaterPoids(somme(fichiers))}` +
+          (propres < somme(fichiers) ? ` · ${formaterPoids(propres)} libérés si retirée` : '') }),
+        etat.manquants.length ? el('div', { class: 'petit', style: 'color:var(--vert-texte)', text: `${etat.manquants.length} nouveaux fichiers à télécharger` }) : null)),
+      el('div', { class: 'boutons' },
+        etat.manquants.length ? el('button', { class: 'lien', text: '⬇ Mettre à jour', onclick: () => fenetreHorsLigne(l) }) : null,
+        el('button', { text: 'Retirer', onclick: () => fenetreRetrait(l, ecranTelechargements) }))));
+  }
+  app.append(el('div', { class: 'bas' }, el('button', { class: 'lien', text: '← Retour', onclick: revenir })));
 }
 
 // Photos par espèce : recherche, puis les photos une par une
@@ -2048,7 +2077,7 @@ async function retirerHorsLigne(l) {
   if (HORS_LIGNE_POSSIBLE) { const cache = await caches.open(CACHE_MEDIAS); for (const f of liberes) await cache.delete(f); }
   delete hl[l.id]; sauverHL(hl);
 }
-function fenetreRetrait(l) {
+function fenetreRetrait(l, apres = ecranAccueil) {
   const liberes = somme(fichiersLiberes(l));
   const avant = poidsApplication();
   const f = ouvrirFenetre([
@@ -2062,7 +2091,7 @@ function fenetreRetrait(l) {
     el('div', { class: 'bas' },
       el('button', { class: 'lien', text: 'Garder', onclick: () => f.fermer() }),
       el('button', { class: 'lien', text: 'Changer photos / sons', onclick: () => { f.fermer(); fenetreHorsLigne(l, true); } }),
-      el('button', { text: 'Retirer du téléphone', onclick: async () => { await retirerHorsLigne(l); f.fermer(); ecranAccueil(); } }))]);
+      el('button', { text: 'Retirer du téléphone', onclick: async () => { await retirerHorsLigne(l); f.fermer(); apres(); } }))]);
 }
 
 // Son : lu depuis les fichiers téléchargés si possible (plus fiable hors ligne)
