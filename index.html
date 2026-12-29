@@ -1952,12 +1952,23 @@ async function telecharger(l, aTelecharger, tous, zoneBas, f) {
   maj();
   try {
     const cache = await caches.open(CACHE_MEDIAS);
-    for (const fichier of aTelecharger) {
-      const r = await fetch(fichier);
-      if (!r.ok) throw new Error(fichier);
-      await cache.put(fichier, r);
-      fait++; poidsFait += taille(fichier); maj();
-    }
+    // 8 fichiers à la fois (au lieu d'un par un) : beaucoup plus rapide,
+    // car chaque photo demande un aller-retour avec le serveur
+    const file = [...aTelecharger];
+    let erreur = null;
+    const ouvrier = async () => {
+      while (file.length && !erreur) {
+        const fichier = file.shift();
+        try {
+          const r = await fetch(fichier);
+          if (!r.ok) throw new Error(fichier);
+          await cache.put(fichier, r);
+          fait++; poidsFait += taille(fichier); maj();
+        } catch (e) { erreur = erreur || e; }
+      }
+    };
+    await Promise.all(Array.from({ length: 8 }, ouvrier));
+    if (erreur) throw erreur;
     const hl = chargerHL();
     // Si on télécharge moins qu'avant (ex. photos seules au lieu de photos + sons),
     // on efface du téléphone les fichiers qui ne servent plus à aucune liste
