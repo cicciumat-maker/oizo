@@ -269,6 +269,8 @@
     display: inline-flex; align-items: center; justify-content: center; --fond-icone: var(--vert-clair); }
   .icone-liste svg { width: 34px; height: 34px; fill: currentColor; }
   .tete-liste { display: flex; align-items: center; gap: 12px; }
+  .carte.ligne > .boutons { margin-left: auto; justify-content: flex-end; }   /* boutons des listes (Réviser…) toujours à droite */
+  @media (min-width: 600px) { .carte.ligne:has(> .tete-liste) { flex-wrap: nowrap; } .carte.ligne > .tete-liste { flex: 1; min-width: 0; } .carte.ligne > .boutons { flex-wrap: nowrap; flex-shrink: 0; } }
   .bouton-icone { position: relative; flex: none; padding: 3px; border-radius: 14px; line-height: 0; }
   .bouton-icone .crayon { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--vert);
     color: white; font-size: 11px; line-height: 18px; text-align: center; }
@@ -619,12 +621,12 @@ function ecranAccueil() {
 
   // Une ligne de liste (proposée ou personnelle)
   const ligne = (l, i, proposee) => {
-    const esp = especesDeListe(l), nb = esp.length, nbPhotos = esp.filter(e => e.photos.length).length;
+    const esp = especesDeListe(l), nb = esp.length;
     const hl = etatHorsLigne(l);
     return el('div', { class: 'carte ligne' + (proposee ? ' proposee' : '') },
       el('div', { class: 'tete-liste' }, iconeListe(l.icone), el('div', {}, el('b', { text: l.nom }), hl.telechargee ? el('span', { class: 'badge', text: '✓ Hors ligne' }) : null,
         l.desc ? el('div', { class: 'petit desc', text: l.desc }) : null,
-        el('div', { class: 'petit', text: `${nb} espèces · ${nbPhotos} en photo` }))),
+        el('div', { class: 'petit', text: `${nb} espèces` }))),
       el('div', { class: 'boutons' },
         // Listes créées : « Supprimer » est dans la page Modifier
         proposee ? null : el('button', { class: 'lien', text: 'Modifier', onclick: () => ecranEditeur(i) }),
