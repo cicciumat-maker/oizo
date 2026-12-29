@@ -540,6 +540,9 @@ const LISTES_PROPOSEES = [
   { id: 'p-hiboux', icone: 'hibou', nom: 'Hiboux et chouettes', desc: 'Les 9 rapaces nocturnes de France',
     ids: ['Tyto_alba', 'Strix_aluco', 'Athene_noctua', 'Aegolius_funereus', 'Glaucidium_passerinum',
           'Bubo_bubo', 'Asio_otus', 'Asio_flammeus', 'Otus_scops'] },
+  { id: 'p-hirondelles', icone: 'hirondelle', nom: 'Hirondelles et martinets', desc: 'Les 5 hirondelles et les 3 martinets de France',
+    ids: ['Hirundo_rustica', 'Delichon_urbicum', 'Riparia_riparia', 'Ptyonoprogne_rupestris', 'Cecropis_rufula',
+          'Apus_apus', 'Apus_pallidus', 'Tachymarptis_melba'] },
 ];
 const listesProposees = () => [{ ...listeToutes(), icone: 'moineau' },
   ...LISTES_PROPOSEES.map(p => ({ id: p.id, icone: p.icone, nom: p.nom, desc: p.desc, type: 'main', ids: p.ids, fixe: true }))];
