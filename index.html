@@ -58,6 +58,14 @@
   tr.coche { background: var(--vert-clair); }
   .latin { font-style: italic; color: var(--gris); }
   .quiz-haut { display: flex; justify-content: space-between; color: var(--gris); font-size: .9rem; margin-bottom: 10px; }
+  .carte.progression { margin-top: 12px; }
+  .progression .chiffre { font-size: 1.6rem; font-weight: 700; color: var(--vert-texte); }
+  .progression .tendance { font-size: .9rem; font-weight: 600; }
+  .progression .tendance.monte { color: var(--vert-texte); } .progression .tendance.baisse { color: var(--rouge-texte); }
+  .histo { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin-top: 12px; border-bottom: 1px solid var(--bord); }
+  .histo div { flex: 1; max-width: 28px; min-height: 3px; background: var(--vert); opacity: .45; border-radius: 4px 4px 0 0; }
+  .histo div.dernier { opacity: 1; }
+  .histo-legende { display: flex; justify-content: space-between; font-size: .75rem; color: var(--gris); margin-top: 4px; }
   .barre { height: 6px; background: var(--bord); border-radius: 3px; overflow: hidden; margin-bottom: 18px; }
   .barre div { height: 100%; background: var(--vert); transition: width .3s; }
   .question { text-align: center; padding: 18px 10px; }
@@ -1117,6 +1125,7 @@ function ecranConfig(liste) {
         el('button', { class: 'exo' + (categorie === c.k ? ' actif' : ''), disabled: c.actif ? false : '',
           onclick: () => { categorie = c.k; dessiner(); } },
           el('span', { class: 'icone', html: c.icone }), el('b', { text: c.titre }), el('span', { class: 'petit', text: c.note })))),
+      carteProgression(liste.id, exo),
       ...(categorie === 'noms' ? [el('h3', { text: 'Dans quel sens ?' }),
         el('div', { class: 'puces' }, [['fr2latin', 'Français → latin'], ['latin2fr', 'Latin → français']].map(([k, t]) =>
           el('button', { class: 'puce' + (sens === k ? ' actif' : ''), text: t, onclick: () => { sens = k; dessiner(); } })))] : []),
@@ -1287,7 +1296,7 @@ function sauverQuiz(s, extra = {}) {
     stockageQuiz.setItem(CLE_QUIZ, JSON.stringify({ v: 1, liste: s.liste, exo: s.exo, mode: s.mode, langue: s.langue,
       especes: ids(s.especes), aReviser: ids(s.aReviser), file: ids(s.file), erreurs: ids(s.erreurs),
       total: s.total, justes: s.justes, tour: s.tour, series: !!s.series, bonnes: s.bonnes, ratees: s.ratees, vus: s.vus,
-      numeroSerie: s.numeroSerie, faites: s.faites, dansSerie: s.dansSerie, derniere: s.derniere, ...extra }));
+      numeroSerie: s.numeroSerie, faites: s.faites, session: s.session, dansSerie: s.dansSerie, derniere: s.derniere, ...extra }));
   } catch { /* stockage plein ou interdit : tant pis, le quiz continue */ }
 }
 function oublierQuiz() { try { stockageQuiz.removeItem(CLE_QUIZ); sessionStorage.removeItem('oizo_quiz_onglet'); } catch {} }
@@ -1296,7 +1305,7 @@ function reprendreQuiz() {
   if (!d) return false;
   const esp = ids => (ids || []).map(id => parId[id]).filter(Boolean);
   const s = { liste: d.liste, exo: d.exo, mode: d.mode, langue: d.langue, especes: esp(d.especes), aReviser: esp(d.aReviser),
-    file: esp(d.file), erreurs: esp(d.erreurs), total: d.total, justes: d.justes, tour: d.tour };
+    file: esp(d.file), erreurs: esp(d.erreurs), total: d.total, justes: d.justes, tour: d.tour, session: d.session };
   if (d.series) Object.assign(s, { series: true, bonnes: d.bonnes || {}, ratees: d.ratees || {}, vus: d.vus || {},
     numeroSerie: d.numeroSerie, faites: d.faites, dansSerie: d.dansSerie || {}, derniere: d.derniere });
   if (!s.aReviser.length) { oublierQuiz(); return false; }
@@ -1312,8 +1321,64 @@ function reprendreQuiz() {
   return true;
 }
 
+// =====================================================================
+//  SCORES : on garde les 30 derniers scores de chaque liste, pour chaque exercice
+//  (photos, français → latin, latin → français, chants), pour voir sa progression.
+//  Photos / chants : un score par série. Noms latins : le score du premier tour.
+// =====================================================================
+const CLE_SCORES = 'oizo_scores', SCORES_GARDES = 30;
+function chargerScores() { try { return JSON.parse(localStorage.getItem(CLE_SCORES)) || {}; } catch { return {}; } }
+const scoresDe = (listeId, exo) => ((chargerScores()[listeId] || {})[exo]) || [];
+function noterScore(s, cle) {
+  if (!s.liste || !s.faitesPourScore) return;
+  const tous = chargerScores();
+  const parExo = tous[s.liste.id] || (tous[s.liste.id] = {});
+  const l = parExo[s.exo] || (parExo[s.exo] = []);
+  if (l.some(x => x.k === cle)) return;   // déjà noté (par ex. page rechargée sur l'écran de fin)
+  l.push({ k: cle, d: Date.now(), j: s.justes, n: s.faitesPourScore, m: s.mode });
+  if (l.length > SCORES_GARDES) l.splice(0, l.length - SCORES_GARDES);
+  try { localStorage.setItem(CLE_SCORES, JSON.stringify(tous)); } catch {}
+}
+const pourcent = x => Math.round(100 * x.j / x.n);
+function dateCourte(ms) {
+  const jours = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(ms).setHours(0, 0, 0, 0)) / 864e5);
+  if (jours <= 0) return 'aujourd’hui';
+  if (jours === 1) return 'hier';
+  if (jours < 7) return `il y a ${jours} jours`;
+  return 'le ' + new Date(ms).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
+// Carte « Ta progression » de l'écran Réviser
+function carteProgression(listeId, exo) {
+  const nomExo = { photo: 'les photos', son: 'les chants', fr2latin: 'français → latin', latin2fr: 'latin → français' }[exo];
+  const l = scoresDe(listeId, exo);
+  if (!l.length) return el('div', { class: 'carte progression' },
+    el('b', { text: 'Ta progression' }),
+    el('div', { class: 'petit', text: `Pas encore de score sur ${nomExo} pour cette liste. Ton score s’affichera ici à la fin de ta première ${exo === 'photo' || exo === 'son' ? 'série' : 'révision'}.` }));
+  const der = l[l.length - 1], avant = l[l.length - 2];
+  const ecart = avant ? pourcent(der) - pourcent(avant) : null;
+  const tendance = ecart === null ? null : ecart > 0 ? ['monte', `▲ +${ecart} points par rapport à la fois d’avant`]
+    : ecart < 0 ? ['baisse', `▼ ${ecart} points par rapport à la fois d’avant`] : ['', '= Pareil que la fois d’avant'];
+  const derniers = l.slice(-10);
+  const meilleur = Math.max(...l.map(pourcent));
+  return el('div', { class: 'carte progression' },
+    el('div', { class: 'ligne', style: 'justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px' },
+      el('b', { text: `Ton dernier score sur ${nomExo}` }), el('span', { class: 'petit', text: dateCourte(der.d) })),
+    el('div', { class: 'ligne', style: 'align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px' },
+      el('span', { class: 'chiffre', text: `${pourcent(der)} %` }),
+      el('span', { class: 'petit', text: `${der.j} / ${der.n} bonnes réponses` + (der.m && MODES[der.m] ? ` · ${MODES[der.m].titre.toLowerCase()}` : '') })),
+    ...(tendance ? [el('div', { class: 'tendance ' + tendance[0], text: tendance[1] })] : []),
+    ...(derniers.length > 1 ? [
+      el('div', { class: 'histo', 'aria-label': 'Tes derniers scores : ' + derniers.map(pourcent).join(' %, ') + ' %' },
+        derniers.map((x, i) => el('div', { class: i === derniers.length - 1 ? 'dernier' : '', style: `height:${Math.max(4, pourcent(x))}%`,
+          title: `${pourcent(x)} % (${x.j} / ${x.n}), ${dateCourte(x.d)}` }))),
+      el('div', { class: 'histo-legende' },
+        el('span', { text: derniers.length < l.length ? `Tes ${derniers.length} derniers scores` : `Tes ${derniers.length} scores` }),
+        el('span', { text: `Meilleur : ${meilleur} %` }))] : []));
+}
+
 function lancerQuiz(cfg) {
   noterEcran({ ecran: 'quiz' });
+  cfg.session = Date.now();
   // Photos et sons : fonctionnement en séries (voir plus bas)
   if (cfg.exo === 'photo' || cfg.exo === 'son') return lancerSeries(cfg);
   const session = { ...cfg, file: melanger(cfg.aReviser), total: cfg.aReviser.length, erreurs: [], justes: 0, tour: 1 };
@@ -1340,7 +1405,7 @@ function acquise(s, e) {
 }
 
 function lancerSeries(cfg) {
-  const s = { ...cfg, series: true, bonnes: {}, ratees: {}, vus: {}, numeroSerie: 0 };
+  const s = { ...cfg, series: true, bonnes: {}, ratees: {}, vus: {}, numeroSerie: 0, session: Date.now() };
   nouvelleSerie(s);
 }
 const nonAcquises = s => s.aReviser.filter(e => !acquise(s, e));
@@ -1381,6 +1446,8 @@ function choisirMedia(s, e) {
 
 function finDeSerie(s, arretAnticipe = false) {
   if (arretAnticipe) oublierQuiz(); else sauverQuiz(s, { fin: 'serie' });
+  // Série arrêtée avant la fin : on ne garde le score que si au moins 5 questions ont été faites
+  if (!arretAnticipe || s.faites >= 5) { s.faitesPourScore = s.faites; noterScore(s, `${s.session}-${s.numeroSerie}`); }
   vider();
   const reste = nonAcquises(s).length, total = s.aReviser.length;
   app.append(el('div', { class: 'carte', style: 'text-align:center' },
@@ -1824,6 +1891,7 @@ function finDeTour(s, arretAnticipe = false) {
   if (arretAnticipe) oublierQuiz(); else sauverQuiz(s, { fin: 'tour' });
   vider();
   const vus = s.total - s.file.length;
+  if (s.tour === 1 && (!arretAnticipe || vus >= 5)) { s.faitesPourScore = vus; noterScore(s, `${s.session}-1`); }   // seul le premier tour compte : les suivants ne reprennent que les erreurs
   app.append(el('div', { class: 'carte', style: 'text-align:center' },
     el('h2', { text: arretAnticipe ? 'Révision arrêtée' : `Fin du tour ${s.tour}` }),
     el('div', { class: 'score', text: `${s.justes} / ${vus}` }),
